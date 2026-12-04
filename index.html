@@ -4415,7 +4415,9 @@ function editProduct(productId){
       precioVenta:parsePriceInput(document.getElementById('editPrecioVenta')),
     };
     updated.categoria=generateCategory(updated.descripcion,updated.genero);
+    const enFacturas=invoiceItemsOfProduct(p);
     currentProducts[idx]=updated;
+    syncInvoiceItems(enFacturas,updated);
     filteredProducts=[...currentProducts];
     saveToLocalStorage();updateProductsDisplay();populateFilterOptions();updateCounter();
     queueSupabaseSync('products');
@@ -4423,6 +4425,31 @@ function editProduct(productId){
     SFX.editProduct();
     showToast('Actualizado',`${updated.marca} — ${updated.descripcion}`,'success');
   };
+}
+
+// Las facturas guardan su propia copia de cada producto: al editar el producto en el inventario,
+// se copian los cambios a los ítems de factura que apuntan a él (así la factura muestra lo mismo
+// que el editor, y al reenviarla se actualiza en la hoja). La cantidad de la factura no se toca.
+function invoiceItemsOfProduct(prod){
+  const out = [];
+  invoices.forEach(inv => (inv.items || []).forEach(it => { if (findProductForInvoiceItem(it) === prod) out.push(it); }));
+  return out;
+}
+function syncInvoiceItems(items, prod){
+  if (!items.length) return;
+  items.forEach(it => {
+    it.productId = prod.id;
+    ['codigo','marca','descripcion','genero','estilo','color','talla','precioCompra','precioVenta'].forEach(k => {
+      if (prod[k] !== undefined) it[k] = prod[k];
+    });
+  });
+  saveInvoices();
+  renderInvoices();
+  refreshAllInvoiceBars();
+  const det = document.getElementById('invoiceDetailOverlay');
+  const invId = det?.dataset?.invId;
+  const inv = invId && invoices.find(i => String(i.id) === String(invId));
+  if (det && inv) renderInvoiceDetailContent(det, inv);
 }
 
 // Editar campos compartidos de todas las variaciones de un grupo
@@ -4480,6 +4507,7 @@ function editSharedFields(marcaOrig, descripcionOrig, generoOrig) {
     const newDesc    = document.getElementById('sharedDesc').value.toUpperCase().trim();
     const newCompra  = parsePriceInput(document.getElementById('sharedCompra'));
     const newVenta   = parsePriceInput(document.getElementById('sharedVenta'));
+    const enFacturas = new Map(groupVars.map(p => [p.id, invoiceItemsOfProduct(p)]));
     groupVars.forEach(p => {
       const idx = currentProducts.findIndex(x => x.id === p.id);
       if (idx === -1) return;
@@ -4489,6 +4517,7 @@ function editSharedFields(marcaOrig, descripcionOrig, generoOrig) {
         categoria: generateCategory(newDesc, currentProducts[idx].genero)
       };
     });
+    groupVars.forEach(p => { const np = currentProducts.find(x => x.id === p.id); if (np) syncInvoiceItems(enFacturas.get(p.id) || [], np); });
     filteredProducts = [...currentProducts];
     saveToLocalStorage(); updateProductsDisplay(); populateFilterOptions(); updateCounter();
     queueSupabaseSync('products');
@@ -6238,6 +6267,7 @@ function openInvoiceDetail(invId) {
   if (!inv) return;
   const overlay = document.createElement('div');
   overlay.id = 'invoiceDetailOverlay';
+  overlay.dataset.invId = invId;
   overlay.className = 'modal-overlay'; overlay.style.zIndex = '1500';
   renderInvoiceDetailContent(overlay, inv);
   document.body.appendChild(overlay);
