@@ -981,7 +981,7 @@
     @media (prefers-reduced-motion: reduce) { .tk-hero, .tk-hint svg, #tkDrawer.ready .tk-ring { animation: none; } #tkView { transition: none; } }
 
     /* ══════════ VERSIÓN DE COMPUTADOR (pantallas de 1024 px o más) ══════════ */
-    .nav-brand, .nav-keys, .nav-caja { display: none; }
+    .nav-brand, .nav-keys, .nav-caja, .nav-uni { display: none; }
     kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--border2, rgba(255,255,255,.18)); border-bottom-width: 2px; background: rgba(255,255,255,.06); color: var(--text2); font: 600 11.5px 'Inter', sans-serif; }
     @media (min-width: 1024px) {
       #app { max-width: none; margin: 0 0 0 240px; padding: 0 0 48px; }
@@ -1002,6 +1002,8 @@
       .nav-item:active { transform: none; }
       .nav-item::after { content: attr(data-key); margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); border-bottom-width: 2px; display: inline-flex; align-items: center; justify-content: center; font: 600 11px 'Inter', sans-serif; color: var(--text3); }
       .nav-caja { display: flex; margin-top: 10px; }
+      .nav-uni { display: flex; }
+      #fabUni { display: none !important; }   /* en PC está en el menú lateral */
       .nav-keys { display: flex; align-items: center; gap: 9px; margin-top: auto; padding: 11px 12px; border-radius: 12px; border: 1px dashed var(--border); background: transparent; color: var(--text3); font: 500 12.5px 'Inter', sans-serif; cursor: pointer; }
       .nav-keys:hover { color: var(--text); border-color: rgba(108,99,255,.5); }
       .nav-keys svg { width: 17px; height: 17px; }
@@ -1140,7 +1142,7 @@
     .lg-btn { height: 50px; border: none; border-radius: 16px; color: #fff; font: 700 16px 'DM Sans', sans-serif; cursor: pointer; background: linear-gradient(135deg, #6c63ff, #8b5cf6); box-shadow: 0 10px 26px rgba(108,99,255,.4); }
 
     /* ── Modo solo Ticket (https://…/ticket): sin panel, sin menús, sin X ni forma de salir ── */
-    html.tk-only #app, html.tk-only .bottom-nav, html.tk-only #fabCaja, html.tk-only #fabInvoice, html.tk-only #cajaApp,
+    html.tk-only #app, html.tk-only .bottom-nav, html.tk-only #fabCaja, html.tk-only #fabUni, html.tk-only #uniApp, html.tk-only #fabInvoice, html.tk-only #cajaApp,
     html.tk-only #tkDrawer, html.tk-only #tkShield, html.tk-only .header, html.tk-only #tkBack { display: none !important; }
     html.tk-only #tkView { transition: none; }
     html.tk-only .tk-view-in { padding-top: calc(18px + env(safe-area-inset-top)); }
@@ -1307,6 +1309,10 @@
     @keyframes ivcIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
     .ivc-top { display: flex; align-items: center; gap: 8px; }
     .ivc-num { font: 700 12px 'Space Grotesk', sans-serif; letter-spacing: .06em; padding: 4px 9px; border-radius: 8px; background: rgba(255,255,255,.07); color: var(--text2); }
+    .ivc-uni { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .ivc-uni svg { width: 12px; height: 12px; }
+    .ivc-uni.nor { color: #ff9aa9; background: rgba(200,16,46,.2); border: 1px solid rgba(200,16,46,.5); }
+    .ivc-uni.ind { color: #7fe0a8; background: rgba(18,136,74,.22); border: 1px solid rgba(18,136,74,.55); }
     .ivc-active { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #c4bfff; background: rgba(108,99,255,.2); border: 1px solid rgba(108,99,255,.45); }
     .ivc-active svg { width: 11px; height: 11px; }
     .ivc-top .invoice-badge { margin-left: auto; }
@@ -1322,6 +1328,7 @@
     .ivc-actions { display: flex; gap: 8px; }
     .ivc-actions .inv-btn { flex: 1; min-height: 40px; font-size: 12.5px; }
     .ivc-opts { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 40px; gap: 8px; }
+    .ivc-opts.uni { grid-template-columns: minmax(0,1fr) 40px; }
     .ivc-opts .inv-tg, .ivc-opts .inv-btn { min-height: 36px; font-size: 11.5px; }
     @media (min-width: 1024px) { #page-invoices { max-width: 1400px; } .ivg { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; } }
     .ivc.ivc-new { animation: ivcIn .4s cubic-bezier(.2,.9,.3,1) both; animation-delay: var(--d, 0ms); }
@@ -1580,6 +1587,445 @@
       .inv-switch-thumb, .inv-mtile-chev { transition: none; }
       .inv-mdetail.opening, .inv-mdetail.closing { animation: none; }
     }
+
+    /* ══════════ UNIFORMES COLEGIOS (modo claro, como Caja) ══════════
+       La Normal = rojo · La Industrial = verde: toda la interfaz toma el color del colegio. */
+    .fab-uni {
+      position: fixed; bottom: 148px; right: 20px; z-index: 160;   /* encima del botón de Caja */
+      width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #2F5BD3, #1B2F7A);
+      box-shadow: 0 6px 22px rgba(27,47,122,0.5);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.45s cubic-bezier(.34,1.56,.64,1), opacity 0.3s ease, visibility 0s;
+      transition-delay: 0.1s, 0.1s, 0s;
+    }
+    .fab-uni i, .fab-uni svg { width: 23px; height: 23px; color: #fff; }
+    .un-love { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; background: rgba(10,14,40,0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: unLoveBg 0.3s ease both; cursor: pointer; }
+    .un-love.out { animation: unLoveBgOut 0.28s ease both; }
+    .un-love-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 34px 22px; border-radius: 28px; background: #fff; box-shadow: 0 24px 60px rgba(10,14,40,0.35); animation: unLovePop 0.5s cubic-bezier(.2,1.4,.4,1) both; }
+    .un-love.out .un-love-card { animation: unLoveOut 0.28s ease both; }
+    .un-love-heart { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #FF4D7E, #E11D48); box-shadow: 0 10px 26px rgba(225,29,72,0.4); animation: unLoveBeat 0.9s ease-in-out 0.25s both; }
+    .un-love-heart svg { width: 32px; height: 32px; color: #fff; fill: #fff; }
+    .un-love-card b { font-size: 22px; font-weight: 800; color: #17172B; letter-spacing: -0.01em; }
+    .un-love-card small { font-size: 12.5px; font-weight: 600; color: #6B6B85; display: inline-flex; align-items: center; gap: 5px; }
+    .un-love-card small svg { width: 14px; height: 14px; color: #8B5A2B; }
+    @keyframes unLoveBg { from { opacity: 0; } }
+    @keyframes unLoveBgOut { to { opacity: 0; } }
+    @keyframes unLovePop { from { opacity: 0; transform: translateY(14px) scale(0.85); } }
+    @keyframes unLoveOut { to { opacity: 0; transform: scale(0.94); } }
+    @keyframes unLoveBeat { 0%,100% { transform: scale(1); } 25% { transform: scale(1.18); } 45% { transform: scale(0.96); } 65% { transform: scale(1.1); } }
+    @media (prefers-reduced-motion: reduce) { .un-love, .un-love *, .un-love-card { animation-duration: 0.01ms !important; } }
+    .fab-uni:active { transform: scale(0.92); transition-duration: 0.12s; transition-delay: 0s; }
+    .fab-uni.fab-out {
+      transform: translateY(210px) scale(0.55); opacity: 0; visibility: hidden; pointer-events: none;
+      transition: transform 0.42s cubic-bezier(.6,-0.28,.74,.05), opacity 0.3s ease-in 0.08s, visibility 0s linear 0.42s;
+    }
+    @media (prefers-reduced-motion: reduce) { .fab-uni, .fab-uni.fab-out { transform: none; transition: opacity 0.2s, visibility 0s linear 0.2s; } }
+
+    #uniApp {
+      --u-bg: #F3F4F8; --u-card: #FFFFFF; --u-ink: #17172B; --u-ink2: #5C5F76; --u-ink3: #9597AE; --u-line: #E5E6EF;
+      --u-c: #C8102E; --u-c2: #9C0B22; --u-soft: #FDECEF; --u-glow: rgba(200,16,46,0.30); --u-ok: #0E9F6E; --u-warn: #C98A00; --u-bad: #D93636;
+      position: fixed; inset: 0; z-index: 1300; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      background: var(--u-bg); color: var(--u-ink); font-family: 'Inter', sans-serif;
+    }
+    #uniApp.sc-industrial { --u-c: #12884A; --u-c2: #0A6535; --u-soft: #E3F4EA; --u-glow: rgba(18,136,74,0.30); }
+    #uniApp.open { display: block; animation: cjIn 0.25s ease; }
+    #uniApp button, #uniApp input, #uniApp textarea { font-family: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+    #uniApp button { cursor: pointer; }
+    #uniApp svg { flex-shrink: 0; }
+    #uniApp :focus-visible { outline: 3px solid var(--u-c); outline-offset: 2px; }
+    .un-wrap { max-width: 1180px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 16px 120px; min-height: 100%; }
+
+    .un-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .un-top-mid { flex: 1; min-width: 0; }
+    .un-kicker { font-size: 13px; color: var(--u-ink2); }
+    .un-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(21px, 6.4vw, 27px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .un-round { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--u-card); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(23,23,43,0.07); flex-shrink: 0; }
+    .un-round svg { width: 19px; height: 19px; }
+    .un-sync { font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; background: var(--u-card); color: var(--u-ink2); white-space: nowrap; }
+    .un-sync svg { width: 13px; height: 13px; }
+    .un-sync.ok svg { color: var(--u-ok); }
+    .un-sync.local svg { color: var(--u-warn); }
+    @media (max-width: 560px) { .un-sync .t { display: none; } .un-sync { padding: 9px; } .un-sync svg { width: 16px; height: 16px; } }
+
+    /* Selector de colegio */
+    .un-school { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; border-radius: 20px; background: var(--u-card); box-shadow: 0 4px 16px rgba(23,23,43,0.06); margin-bottom: 14px; }
+    .un-school button { border: none; border-radius: 15px; padding: 11px 10px; min-height: 48px; background: transparent; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--u-ink2) !important; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
+    .un-school button .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .un-school button[data-c="Normal"] .dot { background: #C8102E; }
+    .un-school button[data-c="Industrial"] .dot { background: #12884A; }
+    .un-school button.on { background: var(--u-c); color: #fff !important; box-shadow: 0 8px 20px var(--u-glow); }
+    .un-school button.on .dot { background: #fff; }
+
+    .un-tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--u-line); margin-bottom: 18px; padding: 0 4px; }
+    .un-tabs button { border: none; background: none; padding: 10px 0 12px; font-size: 15px; font-weight: 600; color: var(--u-ink3) !important; position: relative; display: flex; align-items: center; gap: 7px; min-height: 44px; }
+    .un-tabs button svg { width: 17px; height: 17px; }
+    .un-tabs button.on { color: var(--u-ink) !important; }
+    .un-tabs button.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 3px; background: var(--u-c); }
+    .un-count { font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--u-c); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Tarjeta principal */
+    .un-hero { position: relative; overflow: hidden; border-radius: 26px; padding: 20px; color: #fff; background: linear-gradient(135deg, var(--u-c), var(--u-c2)); box-shadow: 0 14px 30px var(--u-glow); transition: background 0.3s; }
+    .un-hero::after { content: ''; position: absolute; right: -40px; top: -40px; width: 170px; height: 170px; border-radius: 50%; background: rgba(255,255,255,0.10); }
+    .un-hero-k { font-size: 13px; opacity: 0.88; position: relative; z-index: 1; }
+    .un-hero-v { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 9vw, 36px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin: 2px 0 14px; position: relative; z-index: 1; }
+    .un-hero-v small { font-size: 15px; font-weight: 600; opacity: 0.85; }
+    .un-hero-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; position: relative; z-index: 1; }
+    .un-hero-row > div { background: rgba(255,255,255,0.15); border-radius: 14px; padding: 8px 10px; min-width: 0; }
+    .un-hero-row small { display: block; font-size: 10.5px; opacity: 0.88; }
+    .un-hero-row b { display: block; font-size: 14px; overflow-wrap: anywhere; }
+    @media (max-width: 440px) { .un-hero-row { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+    .un-btns { display: flex; gap: 10px; margin: 14px 0 22px; flex-wrap: wrap; }
+    .un-btn { border: none; border-radius: 16px; min-height: 48px; padding: 0 18px; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--u-card); color: var(--u-ink) !important; box-shadow: 0 3px 12px rgba(23,23,43,0.06); transition: transform 0.12s; }
+    .un-btn:active { transform: scale(0.97); }
+    .un-btn svg { width: 18px; height: 18px; }
+    .un-btn.primary { background: var(--u-c); color: #fff !important; box-shadow: 0 8px 20px var(--u-glow); }
+    .un-btn.soft { background: var(--u-soft); color: var(--u-c) !important; box-shadow: none; }
+    .un-btn.danger { background: #FDECEB; color: var(--u-bad) !important; box-shadow: none; }
+    .un-btn.ok { background: var(--u-ok); color: #fff !important; }
+    .un-btn.grow { flex: 1; }
+    .un-btn[disabled] { opacity: 0.45; pointer-events: none; }
+
+    .un-sec { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 4px 2px 12px; }
+    .un-sec h3 { font-size: 17px; font-weight: 700; }
+    .un-sec span { font-size: 12.5px; color: var(--u-ink3); }
+
+    /* Tarjetas de uniformes */
+    .un-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-bottom: 26px; }
+    .un-card { border: 1px solid var(--u-line); background: var(--u-card); border-radius: 22px; padding: 10px; text-align: left; display: flex; flex-direction: column; gap: 8px; transition: transform 0.15s, box-shadow 0.2s; min-width: 0; }
+    .un-card:hover { box-shadow: 0 10px 26px rgba(23,23,43,0.08); }
+    .un-card:active { transform: scale(0.98); }
+    .un-card-img { height: 230px; border-radius: 16px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .un-card-img img { width: 100%; height: 100%; object-fit: contain; }
+    .un-card b { font-size: 14px; line-height: 1.2; }
+    .un-card small { font-size: 11.5px; color: var(--u-ink2); display: block; }
+    .un-card .un-pill { align-self: flex-start; }
+    @media (max-width: 520px) {
+      .un-cards { grid-template-columns: 1fr; gap: 10px; }
+      .un-card { flex-direction: row; align-items: center; gap: 12px; }
+      .un-card-img { width: 74px; height: 96px; flex-shrink: 0; border-radius: 14px; }
+      .un-card-txt { flex: 1; min-width: 0; }
+    }
+    .un-card-txt { display: flex; flex-direction: column; gap: 4px; }
+    @media (min-width: 1000px) {
+      .un-inv { display: grid; grid-template-columns: minmax(0,1fr) 360px; gap: 24px; align-items: start; }
+      .un-inv-side { position: sticky; top: 12px; }
+      .un-inv .un-cards { margin-bottom: 0; }
+    }
+    .un-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--u-soft); color: var(--u-c); white-space: nowrap; }
+    .un-pill.gray { background: #EEEFF5; color: var(--u-ink2); }
+    .un-pill.ok { background: #E3F6EE; color: var(--u-ok); }
+    .un-pill.warn { background: #FFF4D6; color: #8A5E00; }
+    .un-pill.bad { background: #FDECEB; color: var(--u-bad); }
+
+    /* Listas */
+    .un-list { display: flex; flex-direction: column; gap: 10px; }
+    .un-row { width: 100%; border: 1px solid var(--u-line); background: var(--u-card); border-radius: 18px; padding: 12px; display: flex; align-items: center; gap: 12px; text-align: left; }
+    .un-date { width: 52px; height: 56px; border-radius: 14px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--u-soft); color: var(--u-c); }
+    .un-date b { font-size: 19px; line-height: 1; }
+    .un-date span { font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .un-row-mid { flex: 1; min-width: 0; }
+    .un-row-mid b { display: block; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .un-row-mid small { display: block; font-size: 12px; color: var(--u-ink2); margin-top: 2px; }
+    .un-row-end { text-align: right; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .un-row-end small { display: block; font-size: 11px; font-weight: 500; color: var(--u-ink3); }
+    .un-empty { border: 1.5px dashed var(--u-line); border-radius: 20px; padding: 28px 18px; text-align: center; color: var(--u-ink3); font-size: 13.5px; background: rgba(255,255,255,0.5); }
+    .un-empty svg { width: 30px; height: 30px; margin-bottom: 8px; color: var(--u-c); opacity: 0.7; }
+
+    /* Detalle de un uniforme */
+    .un-detail { display: grid; grid-template-columns: 320px minmax(0,1fr); gap: 22px; align-items: start; }
+    .un-photo { background: #fff; border-radius: 24px; border: 1px solid var(--u-line); overflow: hidden; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; position: sticky; top: 12px; }
+    .un-photo img { width: 100%; height: 100%; object-fit: contain; }
+    @media (max-width: 760px) {
+      .un-detail { grid-template-columns: 1fr; gap: 14px; }
+      .un-photo { position: static; aspect-ratio: auto; height: 240px; }
+    }
+    .un-back-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .un-back-row button { border: none; background: var(--u-card); border-radius: 999px; padding: 8px 14px 8px 10px; min-height: 40px; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 3px 10px rgba(23,23,43,0.05); }
+    .un-back-row button svg { width: 16px; height: 16px; }
+    .un-det-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+    .un-det-sub { font-size: 13px; color: var(--u-ink2); margin: 2px 0 14px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    /* Matriz prenda × talla */
+    .un-matrix-wrap { background: var(--u-card); border: 1px solid var(--u-line); border-radius: 20px; padding: 6px; overflow-x: auto; }
+    .un-matrix { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+    .un-matrix col.c0 { width: 22%; }
+    .un-matrix th { font-size: 11px; font-weight: 700; color: var(--u-ink3); text-transform: uppercase; letter-spacing: 0.02em; padding: 6px 2px; text-align: center; white-space: nowrap; }
+    .un-matrix th:first-child, .un-matrix td:first-child { text-align: left; padding-left: 8px; }
+    .un-matrix td:first-child { font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .un-matrix td:first-child small { display: block; font-size: 10.5px; font-weight: 500; color: var(--u-ink3); }
+    .un-cell { text-align: center; border-radius: 12px; background: #F6F7FB; padding: 7px 2px; }
+    @media (max-width: 520px) {
+      .un-matrix-wrap { padding: 4px; border-radius: 16px; }
+      .un-matrix { border-spacing: 3px; }
+      .un-matrix col.c0 { width: 25%; }
+      .un-matrix th { font-size: 9.5px; padding: 4px 0; letter-spacing: 0; }
+      .un-matrix th:first-child, .un-matrix td:first-child { padding-left: 4px; }
+      .un-matrix td:first-child { font-size: 11.5px; white-space: normal; }
+      .un-cell { padding: 6px 0; border-radius: 10px; }
+      .un-cell b { font-size: 15px; }
+      .un-cell small, .un-cell em { font-size: 9px; }
+    }
+    .un-cell b { display: block; font-size: 17px; line-height: 1.1; }
+    .un-cell small { display: block; font-size: 10px; color: var(--u-ink3); }
+    .un-cell em { display: block; font-style: normal; font-size: 10px; font-weight: 700; color: var(--u-warn); }
+    .un-cell.zero b { color: var(--u-ink3); }
+    .un-cell.low { background: #FFF6DE; }
+    .un-cell.neg { background: #FDECEB; }
+    .un-cell.neg b { color: var(--u-bad); }
+    .un-cell.has { background: var(--u-soft); }
+    .un-cell.has b { color: var(--u-c); }
+    .un-matrix tr.conj td { border-top: 1px dashed var(--u-line); }
+    .un-matrix tr.conj .un-cell { background: var(--u-c); color: #fff; }
+    .un-matrix tr.conj .un-cell b { color: #fff; }
+    .un-matrix tr.conj .un-cell small { color: rgba(255,255,255,0.85); }
+    .un-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--u-ink2); margin: 10px 4px 0; }
+    .un-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+
+    /* Apartados */
+    .un-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+    .un-stat { background: var(--u-card); border-radius: 18px; padding: 12px 14px; border: 1px solid var(--u-line); min-width: 0; }
+    .un-stat small { display: block; font-size: 11.5px; color: var(--u-ink2); }
+    .un-stat b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 21px; overflow-wrap: anywhere; }
+    .un-stat.main { background: var(--u-c); border-color: transparent; color: #fff; box-shadow: 0 10px 24px var(--u-glow); }
+    .un-stat.main small { color: rgba(255,255,255,0.88); }
+    .un-search { display: flex; align-items: center; gap: 8px; background: var(--u-card); border: 1px solid var(--u-line); border-radius: 16px; padding: 0 14px; min-height: 48px; margin-bottom: 10px; }
+    .un-search svg { width: 18px; height: 18px; color: var(--u-ink3); }
+    .un-search input { flex: 1; border: none; outline: none; background: none; font-size: 15px; min-width: 0; }
+    .un-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: none; }
+    .un-chips::-webkit-scrollbar { display: none; }
+    .un-chip { flex-shrink: 0; border: 1px solid var(--u-line); background: var(--u-card); border-radius: 999px; padding: 9px 15px; min-height: 40px; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; color: var(--u-ink) !important; }
+    .un-chip.on { background: var(--u-c); border-color: var(--u-c); color: #fff !important; }
+    .un-chip img { width: 22px; height: 28px; object-fit: contain; border-radius: 4px; background: #fff; }
+    .un-chip.dis { opacity: 0.4; }
+    #uniApp .un-chip, #uniApp .un-talla { box-shadow: 0 1px 2px rgba(23,23,43,0.06), 0 3px 10px rgba(23,23,43,0.05); }
+    #uniApp .un-chip.on, #uniApp .un-talla.on { box-shadow: 0 6px 16px var(--u-glow); }
+    #uniApp .un-chips.un-prendas { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); overflow: visible; gap: 8px; padding: 2px 0 12px; }
+    #uniApp .un-prendas .un-chip { justify-content: center; text-align: center; padding: 9px 10px; line-height: 1.15; }
+    #uniApp .un-builder .un-chips:not(.un-prendas) { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); overflow: visible; gap: 8px; }
+    #uniApp .un-builder .un-chips:not(.un-prendas) .un-chip { flex-direction: column; justify-content: center; gap: 4px; border-radius: 18px; padding: 8px 4px; min-height: 76px; text-align: center; line-height: 1.15; font-size: 13px; }
+    #uniApp .un-builder .un-chips:not(.un-prendas) .un-chip img { width: 30px; height: 36px; }
+    .un-aps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .un-ap-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .un-avatar { width: 42px; height: 42px; border-radius: 14px; background: var(--u-soft); color: var(--u-c); font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .un-ap-name b { display: block; font-size: 15px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .un-ap-name small { display: block; font-size: 12px; color: var(--u-ink2); margin-top: 2px; }
+    .un-ap-thumbs { display: flex; align-items: center; gap: 4px; min-height: 34px; }
+    .un-ap-thumbs img { width: 26px; height: 34px; object-fit: contain; background: #F6F7FB; border-radius: 8px; padding: 2px; }
+    .un-ap-thumbs span { font-size: 11.5px; color: var(--u-ink2); margin-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .un-ap-money .saldo { text-align: right; }
+    .un-fxs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .un-fx { border: 1px solid var(--u-line); background: var(--u-card); border-radius: 18px; padding: 12px; text-align: left; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .un-fx-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .un-fx-num { font: 700 11.5px 'Space Grotesk', sans-serif; letter-spacing: .05em; padding: 3px 8px; border-radius: 8px; background: var(--u-soft); color: var(--u-c); }
+    .un-fx b { font-size: 14px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .un-fx small { font-size: 11.5px; color: var(--u-ink2); }
+    .un-fx-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
+    .un-fx-thumbs { display: flex; gap: 3px; }
+    .un-fx-thumbs img { width: 22px; height: 28px; object-fit: contain; background: #F6F7FB; border-radius: 6px; }
+    .un-fx-tot { font-weight: 800; font-size: 14px; }
+    .un-chg { color: var(--u-c); font-weight: 800; }
+    .un-chglist { margin: 0 0 12px 18px; font-size: 13.5px; line-height: 1.7; }
+    .un-code { font-family: 'Space Grotesk', monospace; font-weight: 700; color: var(--u-c); }
+    @media (max-width: 560px) {
+      .un-aps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .un-ap { padding: 12px; gap: 8px; border-radius: 18px; }
+      .un-avatar { width: 36px; height: 36px; border-radius: 12px; font-size: 13px; }
+      .un-ap-head .un-pill { font-size: 10px; padding: 3px 7px; }
+      .un-ap-name b { font-size: 14px; }
+      .un-ap-thumbs span { display: none; }
+      #uniApp .un-ap-money { flex-direction: column; align-items: stretch; gap: 2px; font-size: 11px; }
+      #uniApp .un-ap-money > div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; text-align: left; }
+      #uniApp .un-ap-money b { display: inline; font-size: 13.5px; }
+    }
+    .un-ap { border: 1px solid var(--u-line); background: var(--u-card); border-radius: 20px; padding: 14px; text-align: left; display: flex; flex-direction: column; gap: 10px; transition: box-shadow 0.2s; }
+    .un-ap:hover { box-shadow: 0 10px 26px rgba(23,23,43,0.08); }
+    .un-ap-top { display: flex; align-items: flex-start; gap: 10px; }
+    .un-ap-top > div { flex: 1; min-width: 0; }
+    .un-ap-top b { display: block; font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .un-ap-top small { display: block; font-size: 12px; color: var(--u-ink2); margin-top: 1px; }
+    .un-ap-items { display: flex; flex-wrap: wrap; gap: 5px; }
+    .un-ap-items span { font-size: 11.5px; padding: 4px 8px; border-radius: 8px; background: #F3F4F8; color: var(--u-ink2); font-weight: 600; }
+    .un-ap-money { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; font-size: 12px; color: var(--u-ink2); }
+    .un-ap-money b { display: block; font-size: 16px; color: var(--u-ink); }
+    .un-ap-money .saldo b { color: var(--u-c); }
+    .un-bar { height: 6px; border-radius: 6px; background: #ECEDF3; overflow: hidden; }
+    .un-bar span { display: block; height: 100%; background: var(--u-c); border-radius: 6px; transition: width 0.3s; }
+    .un-bar.full span { background: var(--u-ok); }
+    /* Barra flotante de secciones (abajo, como los botones flotantes) */
+    .un-dock { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 10px; }
+    @keyframes unDockIn { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .un-dock-bar { display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(23,23,43,0.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 14px 34px rgba(23,23,43,0.28); }
+    .un-dock-bar button { position: relative; border: none; border-radius: 999px; min-height: 50px; padding: 0 18px; background: transparent; color: rgba(255,255,255,0.62) !important; display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; transition: background 0.25s, color 0.25s, padding 0.25s; }
+    .un-dock-bar button svg { width: 20px; height: 20px; }
+    .un-dock-bar button.on { background: var(--u-c); color: #fff !important; box-shadow: 0 6px 16px var(--u-glow); }
+    .un-dock-bar .un-count { position: absolute; top: 4px; right: 6px; min-width: 18px; height: 18px; font-size: 10.5px; background: #fff; color: var(--u-c); }
+    .un-dock-bar button.on .un-count { background: #fff; color: var(--u-c); }
+    .un-dock-add { width: 62px; height: 62px; border-radius: 50%; border: none; background: var(--u-c); color: #fff !important; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px var(--u-glow); transition: transform 0.15s, background 0.3s; }
+    .un-dock-add:active { transform: scale(0.92); }
+    .un-dock-add svg { width: 26px; height: 26px; }
+    @media (max-width: 560px) {
+      .un-dock { gap: 8px; }
+      #uniApp .un-dock-bar button:not(.on) { padding: 0; }
+      .un-dock-add { width: 58px; height: 58px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .un-dock { animation: none; } }
+    /* ── Animaciones ── */
+    @property --u-c    { syntax: '<color>'; inherits: true; initial-value: #C8102E; }
+    @property --u-c2   { syntax: '<color>'; inherits: true; initial-value: #9C0B22; }
+    @property --u-soft { syntax: '<color>'; inherits: true; initial-value: #FDECEF; }
+    @property --u-glow { syntax: '<color>'; inherits: true; initial-value: rgba(200,16,46,0.30); }
+    #uniApp { transition: --u-c 0.3s ease, --u-c2 0.3s ease, --u-soft 0.3s ease, --u-glow 0.3s ease; }
+    #uniApp .un-count[hidden] { display: none; }
+    .un-school { position: relative; }
+    .un-school-ind { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 9px); border-radius: 15px; background: var(--u-c); box-shadow: 0 8px 20px var(--u-glow); transition: transform 0.5s cubic-bezier(.65,0,.35,1); }
+    #uniApp.sc-industrial .un-school-ind { transform: translateX(calc(100% + 6px)); }
+    #uniApp .un-school button { position: relative; z-index: 1; background: transparent; box-shadow: none; transition: color 0.35s ease; }
+    #uniApp .un-school button .dot { transition: background 0.35s ease, transform 0.35s ease; }
+    #uniApp .un-school button.on .dot { transform: scale(1.15); }
+    .un-dock-bar { position: relative; }
+    /* Barra: dos pestañas de ancho fijo; la píldora (.un-dock-ind) se mueve con la MISMA curva que las pestañas */
+    #uniApp { --dk-on: 158px; --dk-off: 158px; --dk-ease: cubic-bezier(.5,0,.2,1); --dk-t: 0.42s; }
+    @media (max-width: 560px) { #uniApp { --dk-on: 134px; --dk-off: 134px; } }
+    .un-dock-ind { position: absolute; left: 6px; top: 6px; bottom: 6px; width: var(--dk-on); border-radius: 999px; background: var(--u-c); box-shadow: 0 6px 16px var(--u-glow);
+      transform: translateX(0); transition: transform var(--dk-t) var(--dk-ease), background 0.3s ease; will-change: transform; }
+    .un-dock-bar.tab-aps .un-dock-ind { transform: translateX(calc(var(--dk-off) + 4px)); }
+    #uniApp .un-dock-bar button { width: var(--dk-off); flex: none; justify-content: center; overflow: hidden; }
+    #uniApp .un-dock-bar button.on { width: var(--dk-on); }
+    .un-dock.un-noanim .un-dock-ind, .un-dock.un-noanim .un-dock-bar button, .un-dock.un-noanim .un-dock-bar button span { transition: none !important; }
+    #uniApp .un-dock-bar button { z-index: 1; gap: 0; padding: 0 12px; background: transparent; box-shadow: none; transition: color 0.3s ease, width var(--dk-t) var(--dk-ease); }
+    #uniApp .un-dock-bar button span { display: inline-block; max-width: 110px; margin-left: 8px; overflow: hidden; white-space: nowrap; opacity: 1;
+      transition: max-width var(--dk-t) var(--dk-ease), margin var(--dk-t) var(--dk-ease), opacity 0.25s ease; }
+    #uniApp .un-dock-bar button.on span { transition-delay: 0s, 0s, 0.12s; }
+    #uniApp .un-dock-bar .un-count { margin: 0; top: 3px; right: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+    .un-dock-bar button svg { transition: transform 0.35s cubic-bezier(.34,1.56,.64,1); }
+    .un-dock-bar button.on svg { transform: scale(1.08); }
+    .un-dock-add svg { transition: transform 0.45s cubic-bezier(.34,1.56,.64,1); }
+    .un-dock-add.alt svg { transform: rotate(180deg); }
+    .un-dock-add:hover { transform: translateY(-2px); }
+
+    #unBody.un-anim > * { animation: unFadeUp 0.5s cubic-bezier(.2,.8,.2,1) both; }
+    #unBody.un-in-r > * { animation-name: unInR; }
+    #unBody.un-in-l > * { animation-name: unInL; }
+    #unBody.un-in-school > * { animation-name: unInSchool; }
+    #unBody.un-anim > *:nth-child(2) { animation-delay: 0.05s; } #unBody.un-anim > *:nth-child(3) { animation-delay: 0.1s; }
+    #unBody.un-anim > *:nth-child(4) { animation-delay: 0.15s; } #unBody.un-anim > *:nth-child(5) { animation-delay: 0.2s; }
+    #unBody.un-anim > *:nth-child(n+6) { animation-delay: 0.25s; }
+    #unBody.un-anim .un-card, #unBody.un-anim .un-ap, #unBody.un-anim .un-row, #unBody.un-anim .un-stat, #unBody.un-anim .un-matrix tbody tr { animation: unPop 0.5s cubic-bezier(.2,.8,.2,1) both; }
+    #unBody.un-anim :is(.un-card, .un-ap, .un-fx, .un-row, .un-stat, .un-matrix tbody tr):nth-child(1) { animation-delay: 0.12s; }
+    #unBody.un-anim :is(.un-card, .un-ap, .un-fx, .un-row, .un-stat, .un-matrix tbody tr):nth-child(2) { animation-delay: 0.19s; }
+    #unBody.un-anim :is(.un-card, .un-ap, .un-fx, .un-row, .un-stat, .un-matrix tbody tr):nth-child(3) { animation-delay: 0.26s; }
+    #unBody.un-anim :is(.un-card, .un-ap, .un-fx, .un-row, .un-stat, .un-matrix tbody tr):nth-child(4) { animation-delay: 0.33s; }
+    #unBody.un-anim :is(.un-card, .un-ap, .un-fx, .un-row, .un-stat, .un-matrix tbody tr):nth-child(5) { animation-delay: 0.4s; }
+    #unBody.un-anim :is(.un-card, .un-ap, .un-fx, .un-row, .un-stat, .un-matrix tbody tr):nth-child(n+6) { animation-delay: 0.46s; }
+    #unBody.un-anim .un-bar span { animation: unGrow 0.9s cubic-bezier(.2,.8,.2,1) 0.3s both; }
+    #unBody.un-in-up .un-photo img { animation: unPhoto 0.6s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes unFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes unInR { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: none; } }
+    @keyframes unInL { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: none; } }
+    @keyframes unInSchool { from { opacity: 0; transform: scale(0.985); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+    @keyframes unPop { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+    @keyframes unGrow { from { width: 0; } }
+    @keyframes unPhoto { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+
+    /* Toques y hover */
+    #uniApp :is(.un-card, .un-ap, .un-row, .un-chip, .un-talla, .un-btn, .un-round, .un-back-row button, .un-x) { transition: transform 0.18s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
+    #uniApp :is(.un-card, .un-ap, .un-row, .un-chip, .un-talla, .un-btn, .un-round, .un-back-row button, .un-x):active { transform: scale(0.97); }
+    @media (hover: hover) {
+      #uniApp :is(.un-card, .un-ap, .un-row):hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(23,23,43,0.09); }
+      #uniApp .un-card:hover .un-card-img img { transform: scale(1.04); }
+    }
+    .un-card-img img { transition: transform 0.5s cubic-bezier(.2,.8,.2,1); }
+    .un-sheet .un-item, .un-sheet .un-total { animation: unPop 0.35s cubic-bezier(.2,.8,.2,1) both; }
+
+    /* Hojas: entrar y salir */
+    .un-sheet-ov.closing { animation: unOvOut 0.23s ease forwards; pointer-events: none; }
+    .un-sheet-ov.closing .un-sheet { animation: unSheetOut 0.23s cubic-bezier(.4,0,1,1) forwards; }
+    @keyframes unOvOut { to { opacity: 0; } }
+    @keyframes unSheetOut { to { transform: translateY(100%); } }
+    @keyframes unSheetIn { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+    @keyframes unSheetOutC { to { opacity: 0; transform: translateY(12px) scale(0.97); } }
+    @media (min-width: 761px) {
+      .un-sheet { animation: unSheetIn 0.3s cubic-bezier(.2,.9,.3,1); }
+      .un-sheet-ov.closing .un-sheet { animation-name: unSheetOutC; }
+    }
+    .un-sheet.center { animation: unSheetIn 0.26s cubic-bezier(.2,.9,.3,1); }
+    .un-sheet-ov.closing .un-sheet.center { animation-name: unSheetOutC; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #uniApp, #uniApp *, .un-sheet-ov, .un-sheet-ov * { animation: none !important; transition: none !important; }
+    }
+    .un-fab { position: fixed; right: 20px; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 5; border: none; border-radius: 999px; min-height: 54px; padding: 0 22px 0 18px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; background: var(--u-c); color: #fff !important; box-shadow: 0 12px 28px var(--u-glow); }
+    .un-fab svg { width: 20px; height: 20px; }
+    @media (min-width: 1000px) { .un-fab { right: max(20px, calc((100vw - 1180px) / 2 + 16px)); } }
+
+    /* Hojas (formularios) */
+    .un-sheet-ov { position: fixed; inset: 0; z-index: 1320; background: rgba(23,23,43,0.42); display: flex; align-items: flex-end; justify-content: center; animation: overlayIn 0.2s ease; }
+    .un-sheet { width: 100%; max-width: 560px; max-height: 94dvh; overflow-y: auto; background: var(--u-card); color: var(--u-ink); border-radius: 26px 26px 0 0; padding: 10px 18px calc(18px + env(safe-area-inset-bottom)); animation: slideUp 0.28s cubic-bezier(.2,.9,.3,1); }
+    .un-sheet.wide { max-width: 760px; }
+    .un-sheet.center { border-radius: 24px; margin: auto 16px; max-width: 380px; padding-top: 18px; }
+    @media (min-width: 761px) { .un-sheet-ov { align-items: center; } .un-sheet { border-radius: 26px; max-height: 90dvh; padding-top: 18px; } .un-handle { display: none; } }
+    .un-handle { width: 42px; height: 5px; border-radius: 5px; background: #DADBE6; margin: 0 auto 12px; }
+    .un-sheet h4 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .un-sheet .un-h-sub { font-size: 13px; color: var(--u-ink2); margin-bottom: 14px; }
+    .un-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; min-width: 0; }
+    .un-field label, .un-lbl { font-size: 12px; font-weight: 700; color: var(--u-ink2); }
+    .un-input { width: 100%; border: 1.5px solid var(--u-line); background: #FAFAFD; border-radius: 14px; padding: 0 14px; min-height: 48px; font-size: 16px; outline: none; transition: border-color 0.15s; }
+    .un-input:focus { border-color: var(--u-c); background: #fff; }
+    textarea.un-input { padding: 12px 14px; min-height: 70px; resize: vertical; }
+    .un-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .un-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .un-actions .un-btn { flex: 1; }
+    .un-step { display: flex; align-items: center; border: 1.5px solid var(--u-line); border-radius: 14px; overflow: hidden; background: #FAFAFD; }
+    .un-step button { border: none; background: none; width: 46px; height: 46px; font-size: 20px; font-weight: 700; color: var(--u-c) !important; }
+    .un-step input { width: 46px; text-align: center; border: none; background: none; font-size: 17px; font-weight: 700; outline: none; }
+    .un-builder { border: 1.5px solid var(--u-line); border-radius: 20px; padding: 12px; margin-bottom: 14px; background: #FBFBFE; }
+    .un-builder .un-chips { padding-bottom: 8px; }
+    .un-tallas { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin-bottom: 10px; }
+    .un-talla { border: 1.5px solid var(--u-line); background: #fff; border-radius: 12px; min-height: 52px; padding: 4px 2px; font-size: 12.5px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--u-ink) !important; }
+    .un-talla small { font-size: 10px; font-weight: 600; color: var(--u-ink3); }
+    .un-talla.on { border-color: var(--u-c); background: var(--u-c); color: #fff !important; }
+    .un-talla.on small { color: rgba(255,255,255,0.85); }
+    .un-talla.out small { color: var(--u-bad); }
+    .un-addline { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+    .un-addline .un-field { margin-bottom: 0; }
+    .un-addline .price { flex: 1; min-width: 120px; }
+    .un-hint { font-size: 12px; color: var(--u-ink2); margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+    .un-hint svg { width: 14px; height: 14px; }
+    .un-hint.bad { color: var(--u-bad); }
+    .un-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .un-item { display: flex; align-items: center; gap: 10px; border: 1px solid var(--u-line); border-radius: 14px; padding: 8px 8px 8px 10px; background: #fff; }
+    .un-item img { width: 34px; height: 44px; object-fit: contain; flex-shrink: 0; }
+    .un-item > div { flex: 1; min-width: 0; }
+    .un-item b { display: block; font-size: 13.5px; }
+    .un-item small { display: block; font-size: 11.5px; color: var(--u-ink2); }
+    .un-item .amt { font-weight: 700; font-size: 14px; white-space: nowrap; }
+    .un-x { width: 36px; height: 36px; border-radius: 10px; border: none; background: #F3F4F8; display: flex; align-items: center; justify-content: center; color: var(--u-ink2) !important; flex-shrink: 0; }
+    .un-x svg { width: 16px; height: 16px; }
+    .un-total { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 16px; background: var(--u-soft); color: var(--u-c); font-weight: 700; margin-bottom: 12px; }
+    .un-total b { font-family: 'Space Grotesk', sans-serif; font-size: 22px; }
+    .un-kv { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 12px 0; }
+    .un-kv > div { background: #F6F7FB; border-radius: 14px; padding: 9px 11px; }
+    .un-kv small { display: block; font-size: 11px; color: var(--u-ink2); }
+    .un-kv b { display: block; font-size: 15px; overflow-wrap: anywhere; }
+    .un-kv .c b { color: var(--u-c); }
+    .un-contact { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .un-contact a { text-decoration: none; }
+    /* Matriz editable (cargar inventario y precios) */
+    .un-emx { width: 100%; border-collapse: separate; border-spacing: 4px; }
+    .un-emx th { font-size: 10.5px; font-weight: 700; color: var(--u-ink3); text-transform: uppercase; text-align: center; padding: 2px; white-space: nowrap; }
+    .un-emx th:first-child { text-align: left; }
+    .un-emx td:first-child { font-size: 12.5px; font-weight: 700; white-space: nowrap; padding-right: 4px; }
+    .un-emx td:first-child small { display: block; font-size: 10px; font-weight: 500; color: var(--u-ink3); }
+    .un-emx input { width: 100%; min-width: 44px; border: 1.5px solid var(--u-line); border-radius: 10px; background: #FAFAFD; height: 42px; text-align: center; font-size: 15px; font-weight: 700; outline: none; }
+    .un-emx input:focus { border-color: var(--u-c); background: #fff; }
+    .un-emx input.filled { border-color: var(--u-c); background: var(--u-soft); color: var(--u-c); }
+    .un-emx input.money { font-size: 12.5px; }
+    .un-emx tr.sep td { padding-top: 8px; }
+    .un-mx-scroll { overflow-x: auto; margin: 0 -6px 10px; padding: 0 6px; }
+    @media (max-width: 420px) { .un-sheet { padding-left: 12px; padding-right: 12px; } .un-emx { border-spacing: 3px; } .un-emx input { min-width: 40px; font-size: 14px; } }
 
     /* ══════════ CAJA DE VIAJES (módulo en modo claro) ══════════ */
     .fab-caja {
@@ -2645,6 +3091,8 @@
 </div><!-- /app -->
 
 <!-- FAB nueva factura (solo visible en tab facturas) -->
+<button class="fab-uni" id="fabUni" onclick="unLoveOpen()" aria-label="Uniformes colegios" title="Uniformes colegios"><i data-lucide="shirt"></i></button>
+<div id="uniApp" class="sc-normal" role="dialog" aria-label="Uniformes colegios"><div class="un-wrap" id="unMain"></div><div id="unSheetHost"></div></div>
 <button class="fab-caja" id="fabCaja" onclick="openCaja()" aria-label="Caja de viajes" title="Caja de viajes"><i data-lucide="wallet"></i></button>
 <div id="cajaApp" role="dialog" aria-label="Caja de viajes"><div class="cj-wrap" id="cjMain"></div><div id="cjSheetHost"></div><div id="cjTip"></div></div>
 <!-- ══ TICKET: función oculta (desliza Inicio a la izquierda) ══ -->
@@ -2739,6 +3187,10 @@
     <i data-lucide="wallet"></i>
     <span>Caja de viajes</span>
   </button>
+  <button type="button" class="nav-item nav-uni" onclick="unLoveOpen()">
+    <i data-lucide="shirt"></i>
+    <span>Uniformes colegios</span>
+  </button>
   <button type="button" class="nav-keys" onclick="kbShowHelp()"><i data-lucide="keyboard"></i> Atajos de teclado <kbd>?</kbd></button>
 </nav>
 
@@ -2760,12 +3212,13 @@ function switchPage(name, el) {
   if (name === 'products') { renderProductsPage(); }
   if (name === 'home')     { updateStats(); renderInvoiceBar('homeInvoiceBar'); }
   if (name === 'add')      renderInvoiceBar('addInvoiceBar');
-  if (name === 'invoices') { renderInvoices(); }
+  if (name === 'invoices') { renderInvoices(); if (typeof unOnInvoicesChanged === 'function') unOnInvoicesChanged(); }
   const fab = document.getElementById('fabInvoice');
   if (fab) fab.style.display = name === 'invoices' ? 'flex' : 'none';
   // Botones de IA y Caja: solo en Inicio (salen hacia abajo al cambiar de panel)
   document.getElementById('fabAI')?.classList.toggle('fab-out', name !== 'home');
   document.getElementById('fabCaja')?.classList.toggle('fab-out', name !== 'home');
+  document.getElementById('fabUni')?.classList.toggle('fab-out', name !== 'home');
   tkOnPage(name);
 }
 
@@ -5843,6 +6296,7 @@ let invoiceCounter = 1;
 function saveInvoices() {
   try { localStorage.setItem('jahdiel_invoices', JSON.stringify(invoices)); } catch {}
   queueSupabaseSync('invoices');
+  if (typeof unOnInvoicesChanged === 'function') unOnInvoicesChanged();
 }
 function loadInvoices() {
   try {
@@ -6162,6 +6616,7 @@ function renderInvoicesList() {
     return '<article class="ivc ' + (sent ? 'is-sent' : 'is-pend') + (active ? ' is-active' : '') + (nuevo ? ' ivc-new' : '') + '" style="--d:' + Math.min(idx, 10) * 35 + 'ms">'
       + '<div class="ivc-top"><span class="ivc-num">#' + String(inv.number).padStart(4, '0') + '</span>'
       + (active ? '<span class="ivc-active"><i data-lucide="zap"></i>Activa</span>' : '')
+      + (inv.uniformes ? '<span class="ivc-uni ' + (inv.uniformes === 'Industrial' ? 'ind' : 'nor') + '"><i data-lucide="shirt"></i>Uniformes · ' + esc(inv.uniformes) + '</span>' : '')
       + '<span class="invoice-badge ' + (sent ? 'sent' : 'pending') + '">' + (sent ? 'Enviada' : 'Pendiente') + '</span></div>'
       + '<button type="button" class="ivc-main" onclick="openInvoiceDetail(\'' + inv.id + '\')" title="Ver detalle">'
       + '<span class="ivc-name">' + esc(inv.name || 'Sin nombre') + '</span>'
@@ -6172,9 +6627,9 @@ function renderInvoicesList() {
       + '<button type="button" class="inv-btn ghost" onclick="openInvoiceDetail(\'' + inv.id + '\')"><i data-lucide="list"></i><span>Detalle</span></button>'
       + '<button type="button" class="inv-btn ' + (sent ? 'sent' : 'send') + '" onclick="confirmSendInvoice(\'' + inv.id + '\')"><i data-lucide="' + (sent ? 'refresh-cw' : 'upload-cloud') + '"></i><span>' + (sent ? 'Re-enviar' : 'Enviar') + '</span></button>'
       + '</div>'
-      + '<div class="ivc-opts">'
+      + '<div class="ivc-opts' + (inv.uniformes ? ' uni' : '') + '">'
       + '<button class="inv-tg qty ' + (inv.withQty !== false ? 'on' : '') + '" id="btn-qty-' + inv.id + '" onclick="toggleInvoiceQty(\'' + inv.id + '\')" aria-pressed="' + (inv.withQty !== false) + '" title="Enviar con cantidad o con 0"><i data-lucide="package"></i><span class="inv-tg-label">' + (inv.withQty !== false ? 'Con cantidad' : 'Sin cantidad') + '</span></button>'
-      + '<button class="inv-tg shoe ' + (inv.shoeDelivered ? 'on' : '') + '" id="btn-shoe-' + inv.id + '" onclick="toggleShoeStatus(\'' + inv.id + '\')" aria-pressed="' + !!inv.shoeDelivered + '" title="¿Se entregaron los zapatos?"><i data-lucide="footprints"></i><span>Zapatos: <b class="inv-tg-state">' + (inv.shoeDelivered ? 'Sí' : 'No') + '</b></span></button>'
+      + (inv.uniformes ? '' : '<button class="inv-tg shoe ' + (inv.shoeDelivered ? 'on' : '') + '" id="btn-shoe-' + inv.id + '" onclick="toggleShoeStatus(\'' + inv.id + '\')" aria-pressed="' + !!inv.shoeDelivered + '" title="¿Se entregaron los zapatos?"><i data-lucide="footprints"></i><span>Zapatos: <b class="inv-tg-state">' + (inv.shoeDelivered ? 'Sí' : 'No') + '</b></span></button>')
       + '<button class="inv-btn danger" onclick="deleteInvoice(\'' + inv.id + '\')" aria-label="Eliminar factura" title="Eliminar factura"><i data-lucide="trash-2"></i></button>'
       + '</div></article>';
   };
@@ -6377,7 +6832,7 @@ function renderInvoiceDetailContent(overlay, inv) {
                 <input type="date" value="${inv.date || ''}" aria-label="Fecha de la factura" onclick="try{this.showPicker()}catch(e){}" onchange="changeInvoiceDate('${inv.id}', this.value)"></label>
               <span class="invoice-badge ${sent ? 'sent' : 'pending'}">${sent ? 'Enviada' : 'Pendiente'}</span>
               <span class="inv-flag qty ${inv.withQty !== false ? 'on' : ''}"><i data-lucide="package"></i>${inv.withQty !== false ? 'Con cantidad' : 'Sin cantidad'}</span>
-              <span class="inv-flag shoe ${inv.shoeDelivered ? 'on' : ''}"><i data-lucide="footprints"></i>Zapatos: ${inv.shoeDelivered ? 'Sí' : 'No'}</span>
+              ${inv.uniformes ? '' : `<span class="inv-flag shoe ${inv.shoeDelivered ? 'on' : ''}"><i data-lucide="footprints"></i>Zapatos: ${inv.shoeDelivered ? 'Sí' : 'No'}</span>`}
             </div>
           </div>
           <button class="btn-icon" onclick="this.closest('.modal-overlay').remove()" aria-label="Cerrar"><i data-lucide="x"></i></button>
@@ -6884,7 +7339,7 @@ function tkCanStart(e) {
   if (e.pointerType === 'mouse' && e.button !== 0) return false;
   if (TK.open) return true;
   if (!TK.home.classList.contains('active')) return false;
-  if (document.querySelector('.modal-overlay, .loader-ov, #cajaApp.open')) return false;
+  if (document.querySelector('.modal-overlay, .loader-ov, #cajaApp.open, #uniApp.open')) return false;
   if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"], video')) return false;
   return true;
 }
@@ -6945,7 +7400,7 @@ function initTicketGesture() {
   TK.viewEl = document.getElementById('tkView');
   TK.home = document.getElementById('page-home');
   if (!TK.app || !TK.drawer || !TK.shield || !TK.viewEl || !TK.home) return;
-  TK.els = [TK.app, document.querySelector('.bottom-nav'), document.getElementById('fabAI'), document.getElementById('fabCaja'), document.getElementById('fabInvoice')];
+  TK.els = [TK.app, document.querySelector('.bottom-nav'), document.getElementById('fabAI'), document.getElementById('fabCaja'), document.getElementById('fabUni'), document.getElementById('fabInvoice')];
   TK.max = tkMax();
   TK.ready = true;
   document.body.classList.toggle('tk-on-home', TK.home.classList.contains('active'));
@@ -8037,6 +8492,983 @@ function initCaja(){
   cjPull();
   window.addEventListener('popstate', cjOnBack);
 }
+
+// ══════════ UNIFORMES COLEGIOS ══════════
+// Inventario y apartados de uniformes de dos colegios: La Normal (rojo) y La Industrial (verde).
+// Todo se guarda como documentos { id, data } en la tabla jahdiel_uniformes (supabase_uniformes.sql):
+//   · entrada  → una carga de inventario (factura o carga manual): suma unidades por prenda y talla.
+//   · apartado → un pedido de un cliente: reserva unidades; al entregarlo se descuentan de la bodega.
+//   · cfg      → precios de venta y costos editados (si no, se usan los de las tablas de precios).
+const UN_TABLE = 'jahdiel_uniformes';
+const UN_KEY = 'jahdiel_uniformes', UN_SYNCED_KEY = 'jahdiel_uniformes_sync', UN_DELETED_KEY = 'jahdiel_uniformes_del';
+const UN_TALLAS = ['6 - 8', '10 - 12', '14 - 16', 'S - M', 'L - XL'];
+const UN_COLEGIOS = { Normal: 'Normal', Industrial: 'Industrial' };
+const UN_TIPOS = ['fisica', 'nina', 'nino'];
+const UN_TIPO = {
+  fisica: { nombre: 'Educación física', corto: 'Física', para: 'Niño y niña' },
+  nina:   { nombre: 'Diario niña',      corto: 'Diario niña', para: 'Niña' },
+  nino:   { nombre: 'Diario niño',      corto: 'Diario niño', para: 'Niño' },
+};
+const UN_NUL = [null, null, null, null, null];
+// Precios de venta de las tablas "Precios de venta Normal / Industrial" (tallas 6-8, 10-12, 14-16, S-M, L-XL)
+const UN_BASE = {
+  Industrial: {
+    fisica: { 'Camiseta': [37000,39000,42000,45000,48000], 'Esqueleto': [25000,27000,29000,31000,33000],
+              'Pantaloneta': [25000,27000,29000,31000,33000], 'Pantalón': [50000,52000,54000,56000,58000] },
+    nina:   { 'Blusa': [30000,32000,34000,38000,42000], 'Jardinera': [83000,88000,92000,100000,105000], 'Blusa gala': UN_NUL },
+    nino:   { 'Camisa': [41000,43000,45000,48000,50000], 'Pantalón': [68000,70000,72000,75000,78000], 'Camisa gala': UN_NUL },
+  },
+  Normal: {
+    fisica: { 'Camiseta': [38000,40000,43000,46000,50000], 'Pantaloneta': [26000,28000,30000,33000,36000],
+              'Pantalón': [50000,52000,54000,56000,58000] },
+    nina:   { 'Blusa': [35000,38000,41000,43000,45000], 'Jardinera': [82000,85000,88000,95000,98000], 'Blusa gala': UN_NUL },
+    nino:   { 'Camisa': [41000,43000,45000,48000,50000], 'Pantalón': [70000,72000,75000,78000,80000], 'Camisa gala': UN_NUL },
+  },
+};
+// "Conjunto completo" de cada tabla (= las prendas sin la gala)
+const UN_CONJ = {
+  Industrial: { fisica: [137000,145000,154000,163000,172000], nina: [113000,120000,126000,138000,147000], nino: [109000,113000,117000,123000,128000] },
+  Normal:     { fisica: [114000,120000,127000,135000,144000], nina: [117000,123000,129000,138000,143000], nino: [111000,115000,120000,126000,130000] },
+};
+const UN_CONJ_NAME = 'Conjunto';
+const UN_ESTADOS = { apartado: 'Apartado', entregado: 'Entregado', cancelado: 'Cancelado' };
+
+let unDocs = [];
+let un = { open: false, colegio: localStorage.getItem('jahdiel_uni_colegio') === 'Industrial' ? 'Industrial' : 'Normal', tab: 'inv', tipo: null, filtro: 'activos', q: '' };
+let unSyncState = 'local', unSyncTimer = null;
+const unDirty = new Set();
+let unCarga = null, unAp = null, unPx = null;
+
+// ── Utilidades ──
+const unEsc = v => cjEsc(v);
+const unMoney = n => cjMoney(n);
+function unFoto(col, tipo){ return `uniformes/${col.toLowerCase()}-${tipo}.jpg`; }
+function unPrendas(col, tipo){ return Object.keys(UN_BASE[col][tipo]); }
+function unConjPrendas(col, tipo){ return unPrendas(col, tipo).filter(p => !/gala/i.test(p)); }
+function unTalla(tipo, prenda, i){
+  if(tipo === 'nino' && prenda === 'Pantalón' && i >= 3) return ['28 - 30', '32 - 34'][i - 3];   // pantalón de niño en tallas grandes va por cintura
+  return UN_TALLAS[i];
+}
+function unNum(v){ return Math.max(0, parseInt(String(v ?? '').replace(/[^0-9]/g, ''), 10) || 0); }
+function unFmtIn(el){ const n = unNum(el.value); el.value = n ? n.toLocaleString('es-CO') : ''; }
+function unDay(iso){ const p = cjParts(iso); return { d: p.d, m: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][p.m] }; }
+function unCfg(){
+  let c = unDocs.find(d => d.kind === 'cfg');
+  if(!c){ c = { id: 'uni_cfg', kind: 'cfg', precios: {} }; unDocs.push(c); }
+  c.precios = c.precios || {};
+  return c;
+}
+function unPrecio(col, tipo, prenda){
+  const o = (unDocs.find(d => d.kind === 'cfg')?.precios || {})[`${col}|${tipo}|${prenda}`] || {};
+  const base = prenda === UN_CONJ_NAME ? UN_CONJ[col][tipo] : UN_BASE[col][tipo][prenda];
+  return {
+    venta: UN_TALLAS.map((_, i) => (o.venta && o.venta[i] != null) ? o.venta[i] : base[i]),
+    costo: UN_TALLAS.map((_, i) => (o.costo && o.costo[i] != null) ? o.costo[i] : null),
+  };
+}
+function unSetPrecio(col, tipo, prenda, campo, i, valor){
+  const c = unCfg(), k = `${col}|${tipo}|${prenda}`;
+  c.precios[k] = c.precios[k] || {};
+  c.precios[k][campo] = c.precios[k][campo] || [null, null, null, null, null];
+  c.precios[k][campo][i] = valor;
+}
+// Prendas que salen del inventario por una línea del pedido (el conjunto = todas sus prendas)
+function unExpand(it, col){
+  if(it.prenda === UN_CONJ_NAME) return unConjPrendas(col, it.tipo).map(p => ({ tipo: it.tipo, prenda: p, talla: it.talla, cant: it.cant }));
+  return [{ tipo: it.tipo, prenda: it.prenda, talla: it.talla, cant: it.cant }];
+}
+// Existencias por "tipo|prenda|talla": entradas, entregadas (salieron) y apartadas (reservadas)
+function unStock(col, excluirId){
+  const m = {};
+  const g = k => m[k] || (m[k] = { ent: 0, sal: 0, res: 0 });
+  unDocs.forEach(d => {
+    if(d.colegio !== col || d.id === excluirId) return;
+    if(d.kind === 'entrada') (d.items || []).forEach(it => { g(`${it.tipo}|${it.prenda}|${it.talla}`).ent += Number(it.cant) || 0; });
+    if(d.kind === 'apartado' && d.estado !== 'cancelado') (d.items || []).forEach(it => unExpand(it, col).forEach(x => {
+      const c = g(`${x.tipo}|${x.prenda}|${x.talla}`);
+      if(d.estado === 'entregado') c.sal += Number(x.cant) || 0; else c.res += Number(x.cant) || 0;
+    }));
+  });
+  unInvoices(col).forEach(inv => (inv.items || []).forEach(it => { const u = it.uni; if(u) g(`${u.tipo}|${u.prenda}|${u.talla}`).ent += Number(it.qty) || 0; }));
+  return m;
+}
+function unCell(st, tipo, prenda, i){
+  const c = st[`${tipo}|${prenda}|${i}`] || { ent: 0, sal: 0, res: 0 };
+  return { bodega: c.ent - c.sal, res: c.res, disp: c.ent - c.sal - c.res };
+}
+function unDispLinea(st, col, tipo, prenda, i){
+  if(prenda === UN_CONJ_NAME) return Math.min(...unConjPrendas(col, tipo).map(p => unCell(st, tipo, p, i).disp));
+  return unCell(st, tipo, prenda, i).disp;
+}
+function unApTotal(a){ return (a.items || []).reduce((s, it) => s + (Number(it.precio) || 0) * (Number(it.cant) || 0), 0); }
+function unApAbonado(a){ return (a.abonos || []).reduce((s, x) => s + (Number(x.valor) || 0), 0); }
+function unItemLabel(it){ return it.prenda === UN_CONJ_NAME ? `Conjunto ${UN_TIPO[it.tipo].corto.toLowerCase()}` : `${it.prenda} ${it.tipo === 'fisica' ? 'física' : ''}`.trim(); }
+
+// ── Guardado local + nube (igual que Caja de viajes) ──
+function unLoadLocal(){
+  try{ unDocs = JSON.parse(localStorage.getItem(UN_KEY) || '[]'); }catch{ unDocs = []; }
+  if(!Array.isArray(unDocs)) unDocs = [];
+}
+function unSaveLocal(){ try{ localStorage.setItem(UN_KEY, JSON.stringify(unDocs)); }catch{ showToast('Error', 'No se pudo guardar en el dispositivo.', 'error'); } }
+function unTouch(d){
+  d.updatedAt = new Date().toISOString();
+  unSaveLocal();
+  unDirty.add(d.id);
+  clearTimeout(unSyncTimer);
+  unSyncTimer = setTimeout(unPush, 700);
+}
+function unSyncBadge(){
+  return unSyncState === 'ok'
+    ? `<span class="un-sync ok" id="unSync"><i data-lucide="cloud"></i><span class="t">Guardado en la nube</span></span>`
+    : `<span class="un-sync local" id="unSync" title="Se guarda en este dispositivo y se sube apenas haya conexión"><i data-lucide="cloud-off"></i><span class="t">En este equipo</span></span>`;
+}
+function unSetSync(state, err){
+  unSyncState = state;
+  if(err) console.warn('Uniformes · Supabase:', err);
+  const el = document.getElementById('unSync');
+  if(el){ el.outerHTML = unSyncBadge(); lucide.createIcons({ nodes: [document.getElementById('unSync')] }); }
+}
+async function unPush(){
+  const db = getSupabaseDb();
+  if(!db || !unDirty.size) return;
+  const ids = [...unDirty]; unDirty.clear();
+  const rows = unDocs.filter(d => ids.includes(d.id)).map(d => ({ id: d.id, data: d, updated_at: d.updatedAt || new Date().toISOString() }));
+  if(!rows.length) return;
+  const { error } = await db.from(UN_TABLE).upsert(rows, { onConflict: 'id' });
+  if(error){ ids.forEach(id => unDirty.add(id)); unSetSync('local', error); return; }
+  const synced = cjGetSet(UN_SYNCED_KEY); ids.forEach(id => synced.add(id)); cjPutSet(UN_SYNCED_KEY, synced);
+  unSetSync('ok');
+}
+async function unDeleteDoc(id){
+  unDocs = unDocs.filter(d => d.id !== id);
+  unSaveLocal();
+  unDirty.delete(id);
+  const deleted = cjGetSet(UN_DELETED_KEY); deleted.add(id); cjPutSet(UN_DELETED_KEY, deleted);
+  const db = getSupabaseDb(); if(!db) return;
+  const { error } = await db.from(UN_TABLE).delete().eq('id', id);
+  if(error){ unSetSync('local', error); return; }
+  deleted.delete(id); cjPutSet(UN_DELETED_KEY, deleted);
+  const synced = cjGetSet(UN_SYNCED_KEY); synced.delete(id); cjPutSet(UN_SYNCED_KEY, synced);
+}
+async function unPull(){
+  const db = getSupabaseDb();
+  if(!db){ unSetSync('local'); return; }
+  let data;
+  try{ data = await fetchAllRows(db, UN_TABLE); }catch(error){ unSetSync('local', error); return; }
+  const deleted = cjGetSet(UN_DELETED_KEY), synced = cjGetSet(UN_SYNCED_KEY);
+  for(const id of [...deleted]){
+    const r = await db.from(UN_TABLE).delete().eq('id', id);
+    if(!r.error){ deleted.delete(id); synced.delete(id); }
+  }
+  const remote = new Map((data || []).filter(r => !deleted.has(r.id)).map(r => [r.id, { ...(r.data || {}), id: r.id }]));
+  const merged = [];
+  unDocs.forEach(local => {
+    const rem = remote.get(local.id);
+    if(rem){
+      if((local.updatedAt || '') > (rem.updatedAt || '')){ merged.push(local); unDirty.add(local.id); }
+      else merged.push(rem);
+      remote.delete(local.id);
+    } else if(!synced.has(local.id)){ merged.push(local); unDirty.add(local.id); }
+  });
+  remote.forEach(r => merged.push(r));
+  (data || []).forEach(r => { if(!deleted.has(r.id)) synced.add(r.id); });
+  cjPutSet(UN_DELETED_KEY, deleted); cjPutSet(UN_SYNCED_KEY, synced);
+  const cambio = JSON.stringify(merged) !== JSON.stringify(unDocs);
+  unDocs = merged;
+  unSaveLocal();
+  unSetSync('ok');
+  if(unDirty.size) unPush();
+  if(cambio && un.open && !document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)')) unRender();
+}
+
+// ── Abrir / cerrar / atrás ──
+// Mensajito antes de entrar a Uniformes
+function unLoveOpen(){
+  if(document.getElementById("unLove") || un.open) return;
+  const ov = document.createElement("div");
+  ov.id = "unLove"; ov.className = "un-love"; ov.setAttribute("role", "status");
+  ov.innerHTML = '<div class="un-love-card"><span class="un-love-heart"><i data-lucide="heart"></i></span><b>Tú me encantas</b><small><i data-lucide="coffee"></i>mi tinto</small></div>';
+  document.body.appendChild(ov);
+  if(window.lucide) lucide.createIcons();
+  let done = false;
+  const go = () => { if(done) return; done = true; clearTimeout(t); ov.classList.add("out"); setTimeout(() => { ov.remove(); openUniformes(); }, 260); };
+  const t = setTimeout(go, 1300);
+  ov.addEventListener("click", go);
+}
+function openUniformes(){
+  un.open = true; un.tipo = null;
+  const el = document.getElementById('uniApp');
+  el.classList.add('open');
+  document.body.classList.add('cj-lock');
+  history.pushState({ uni: 1 }, '');
+  unRender('open');
+  el.scrollTop = 0;
+  unPull();
+}
+function uniClose(){
+  un.open = false;
+  unCloseSheet();
+  document.getElementById('uniApp').classList.remove('open');
+  document.body.classList.remove('cj-lock');
+}
+function uniExit(){ if(history.state && history.state.uni) history.back(); else uniClose(); }
+function unOnBack(){
+  if(!un.open) return;
+  if(document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)')){ unCloseSheet(); history.pushState({ uni: 1 }, ''); return; }
+  if(un.tipo){ un.tipo = null; unRender('l'); history.pushState({ uni: 1 }, ''); return; }
+  uniClose();
+}
+function unEscape(){
+  if(document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)')) unCloseSheet();
+  else if(un.tipo){ un.tipo = null; unRender('l'); }
+  else uniExit();
+}
+window.addEventListener('popstate', unOnBack);
+function unSetColegio(c){
+  if(c === un.colegio) return;
+  un.colegio = c;
+  try{ localStorage.setItem('jahdiel_uni_colegio', c); }catch{}
+  unRender('school');
+}
+function unSetTab(t){
+  if(t === un.tab && !un.tipo) return;
+  const dir = t === un.tab ? 'l' : (t === 'aps' ? 'r' : 'l');
+  un.tab = t; un.tipo = null;
+  unRender(dir);
+  document.getElementById('uniApp').scrollTo({ top: 0, behavior: UN_RM() ? 'auto' : 'smooth' });
+}
+function unGoTipo(t){ un.tipo = t; unRender('up'); document.getElementById('uniApp').scrollTo({ top: 0, behavior: UN_RM() ? 'auto' : 'smooth' }); }
+
+// ── Pantalla principal ──
+// El encabezado, el selector de colegio y la barra de abajo se crean una sola vez (así se pueden animar:
+// la píldora se desliza y el color cambia suave); en cada cambio solo se reemplaza el contenido (#unBody).
+const UN_RM = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function unShell(){
+  const main = document.getElementById('unMain');
+  if(main.dataset.shell) return;
+  main.dataset.shell = '1';
+  main.innerHTML = `
+    <header class="un-top">
+      <button class="un-round" onclick="uniExit()" aria-label="Volver a la tienda"><i data-lucide="arrow-left"></i></button>
+      <div class="un-top-mid"><div class="un-kicker">Tienda Jahdiel</div><div class="un-title">Uniformes colegios</div></div>
+      <span id="unSyncSlot"></span>
+    </header>
+    <div class="un-school" role="tablist" aria-label="Colegio"><span class="un-school-ind" aria-hidden="true"></span>
+      ${Object.entries(UN_COLEGIOS).map(([k, n]) => `<button role="tab" data-c="${k}" onclick="unSetColegio('${k}')"><span class="dot"></span>${n}</button>`).join('')}
+    </div>
+    <div id="unBody"></div>
+    <nav class="un-dock un-noanim" aria-label="Secciones de uniformes">
+      <div class="un-dock-bar" role="tablist"><span class="un-dock-ind" aria-hidden="true"></span>
+        <button role="tab" data-t="inv" onclick="unSetTab('inv')"><i data-lucide="boxes"></i><span>Inventario</span></button>
+        <button role="tab" data-t="aps" onclick="unSetTab('aps')"><i data-lucide="clipboard-list"></i><span>Apartados</span><b class="un-count" hidden></b></button>
+      </div>
+      <button class="un-dock-add" id="unDockAdd" onclick="un.tab === 'aps' ? unOpenAp() : unOpenFactura()"><i data-lucide="plus"></i></button>
+    </nav>`;
+  lucide.createIcons({ nodes: [main] });
+}
+function unCountUp(root){
+  if(UN_RM()) return;
+  root.querySelectorAll('[data-count]').forEach(el => {
+    const end = Number(el.dataset.count) || 0, fmt = el.dataset.fmt;
+    if(!end) return;
+    const show = v => el.textContent = fmt === 'short' ? cjShort(v) : String(v);
+    const t0 = performance.now(), dur = 750;
+    show(0);
+    const step = now => { const p = Math.min(1, (now - t0) / dur); show(Math.round(end * (1 - Math.pow(1 - p, 3)))); if(p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+// anim: 'open' | 'r' | 'l' | 'up' | 'school' | undefined (sin animación: solo actualizar)
+function unRender(anim){
+  const app = document.getElementById('uniApp');
+  if(!app) return;
+  unShell();
+  const col = un.colegio;
+  app.classList.toggle('sc-industrial', col === 'Industrial');
+  app.classList.toggle('sc-normal', col === 'Normal');
+  app.querySelectorAll('.un-school button').forEach(b => { const on = b.dataset.c === col; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  app.querySelectorAll('.un-dock-bar button').forEach(b => { const on = b.dataset.t === un.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  app.querySelector('.un-dock-bar').classList.toggle('tab-aps', un.tab === 'aps');
+  const activos = unDocs.filter(d => d.kind === 'apartado' && d.colegio === col && d.estado === 'apartado').length;
+  const cnt = app.querySelector('.un-dock-bar .un-count');
+  cnt.hidden = !activos; cnt.textContent = activos || '';
+  const add = document.getElementById('unDockAdd');
+  const addLbl = un.tab === 'aps' ? 'Nuevo apartado' : 'Nueva factura';
+  add.setAttribute('aria-label', addLbl); add.title = addLbl;
+  add.classList.toggle('alt', un.tab === 'aps');
+  const slot = document.getElementById('unSyncSlot');
+  slot.innerHTML = unSyncBadge(); lucide.createIcons({ nodes: [slot] });
+
+  const body = document.getElementById('unBody');
+  body.innerHTML = un.tab === 'inv' ? (un.tipo ? unViewTipo() : unViewInv()) : unViewAps();
+  lucide.createIcons({ nodes: [body] });
+  body.className = '';
+  if(anim && !UN_RM()){
+    void body.offsetWidth;
+    body.className = 'un-anim un-in-' + anim;
+    unCountUp(body);
+  }
+  requestAnimationFrame(() => {
+    const dock = app.querySelector('.un-dock');
+    if(dock.classList.contains('un-noanim')) requestAnimationFrame(() => dock.classList.remove('un-noanim'));
+  });
+}
+
+function unViewInv(){
+  const col = un.colegio, st = unStock(col);
+  let disp = 0, bodega = 0, res = 0, valVenta = 0, valCosto = 0;
+  UN_TIPOS.forEach(t => unPrendas(col, t).forEach(p => {
+    const px = unPrecio(col, t, p);
+    UN_TALLAS.forEach((_, i) => {
+      const c = unCell(st, t, p, i);
+      bodega += Math.max(0, c.bodega); res += c.res; disp += Math.max(0, c.disp);
+      valVenta += Math.max(0, c.bodega) * (px.venta[i] || 0);
+      valCosto += Math.max(0, c.bodega) * (px.costo[i] || 0);
+    });
+  }));
+  const cards = UN_TIPOS.map(t => {
+    let u = 0; unPrendas(col, t).forEach(p => UN_TALLAS.forEach((_, i) => u += Math.max(0, unCell(st, t, p, i).disp)));
+    const conj = UN_TALLAS.reduce((s, _, i) => s + Math.max(0, unDispLinea(st, col, t, UN_CONJ_NAME, i)), 0);
+    return `<button class="un-card" onclick="unGoTipo('${t}')">
+      <div class="un-card-img"><img src="${unFoto(col, t)}" alt="Uniforme ${UN_TIPO[t].nombre} ${UN_COLEGIOS[col]}" loading="lazy"></div>
+      <div class="un-card-txt">
+        <b>${UN_TIPO[t].nombre}</b>
+        <small>${UN_TIPO[t].para}</small>
+        <span class="un-pill ${u ? '' : 'gray'}">${u} disponible${u !== 1 ? 's' : ''}${conj ? ` · ${conj} conj.` : ''}</span>
+      </div>
+    </button>`;
+  }).join('');
+  const facts = unInvoices(col).map(inv => ({ inv, fecha: inv.date || '', orden: inv.createdAt || '' }))
+    .concat(unDocs.filter(d => d.kind === 'entrada' && d.colegio === col).map(e => ({ ent: e, fecha: e.fecha || '', orden: e.createdAt || '' })))
+    .sort((a, b) => b.fecha.localeCompare(a.fecha) || b.orden.localeCompare(a.orden));
+  const lista = facts.length ? facts.map(f => {
+    if(f.ent){
+      const e = f.ent, u = (e.items || []).reduce((s, x) => s + (Number(x.cant) || 0), 0), dd = unDay(e.fecha);
+      return `<button class="un-fx" onclick="unOpenEntrada('${e.id}')"><div class="un-fx-top"><span class="un-fx-num">Carga</span><span class="un-pill gray">Manual</span></div>
+        <b>${unEsc(e.ref || 'Carga de inventario')}</b><small>${dd.d} ${dd.m} · ${u} prenda${u !== 1 ? 's' : ''}</small></button>`;
+    }
+    const inv = f.inv, u = unInvUnits(inv), dd = unDay(inv.date), sent = inv.status === 'sent';
+    const tipos = [...new Set((inv.items || []).map(it => it.uni && it.uni.tipo).filter(Boolean))];
+    return `<button class="un-fx" onclick="unOpenFxDetalle('${inv.id}')">
+      <div class="un-fx-top"><span class="un-fx-num">#${String(inv.number).padStart(4, '0')}</span><span class="un-pill ${sent ? 'ok' : 'warn'}">${sent ? 'Enviada' : 'Pendiente'}</span></div>
+      <b>${unEsc(inv.name || 'Factura')}</b>
+      <small>${dd.d} ${dd.m} · ${u} prenda${u !== 1 ? 's' : ''}</small>
+      <div class="un-fx-foot"><span class="un-fx-thumbs">${tipos.map(t => `<img src="${unFoto(col, t)}" alt="">`).join('')}</span><span class="un-fx-tot">${unMoney(invoiceCost(inv))}</span></div>
+    </button>`;
+  }).join('') : `<div class="un-empty" style="grid-column:1/-1"><i data-lucide="receipt"></i><div>Aún no hay facturas de ${UN_COLEGIOS[col]}.<br>Toca <b>+</b> para crear la primera.</div></div>`;
+  return `<div class="un-inv"><div>
+    <section class="un-hero">
+      <div class="un-hero-k">Disponibles en ${UN_COLEGIOS[col]}</div>
+      <div class="un-hero-v"><span data-count="${disp}">${disp}</span> <small>prenda${disp !== 1 ? 's' : ''}</small></div>
+      <div class="un-hero-row">
+        <div><small>En bodega</small><b data-count="${bodega}">${bodega}</b></div>
+        <div><small>Apartadas</small><b data-count="${res}">${res}</b></div>
+        <div><small>Valor venta</small><b data-count="${valVenta}" data-fmt="short">${cjShort(valVenta)}</b></div>
+        <div><small>Costo</small><b>${valCosto ? cjShort(valCosto) : '—'}</b></div>
+      </div>
+    </section>
+    <div class="un-btns">
+      <button class="un-btn primary grow" onclick="unOpenFactura()"><i data-lucide="receipt"></i>Nueva factura</button>
+      <button class="un-btn" onclick="unOpenPrecios()"><i data-lucide="tag"></i>Precios y costos</button>
+    </div>
+    <div class="un-sec"><h3>Uniformes</h3><span>Toca uno para ver tallas</span></div>
+    <div class="un-cards">${cards}</div></div>
+    <div class="un-inv-side"><div class="un-sec"><h3>Facturas</h3><span>${facts.length ? facts.length + ' factura' + (facts.length !== 1 ? 's' : '') : ''}</span></div>
+    <div class="un-fxs">${lista}</div></div></div>`;
+}
+
+function unViewTipo(){
+  const col = un.colegio, t = un.tipo, st = unStock(col);
+  const prendas = unPrendas(col, t);
+  const fila = p => {
+    const px = unPrecio(col, t, p);
+    return `<tr><td>${p}</td>${UN_TALLAS.map((_, i) => {
+      const c = unCell(st, t, p, i);
+      const cls = c.disp < 0 ? 'neg' : c.disp === 0 ? 'zero' : c.disp <= 2 ? 'low' : 'has';
+      const tl = unTalla(t, p, i) !== UN_TALLAS[i] ? `<small>T ${unTalla(t, p, i)}</small>` : '';
+      return `<td><div class="un-cell ${cls}" title="Bodega ${c.bodega} · apartadas ${c.res}"><b>${c.disp}</b>${c.res ? `<em>${c.res} apart.</em>` : ''}${tl}<small>${px.venta[i] ? cjShort(px.venta[i]) : 'sin precio'}</small></div></td>`;
+    }).join('')}</tr>`;
+  };
+  const conjPx = unPrecio(col, t, UN_CONJ_NAME);
+  const conj = `<tr class="conj"><td>Conjunto<small>${unConjPrendas(col, t).length} prendas</small></td>${UN_TALLAS.map((_, i) => {
+    const n = Math.max(0, unDispLinea(st, col, t, UN_CONJ_NAME, i));
+    return `<td><div class="un-cell"><b>${n}</b><small>${conjPx.venta[i] ? cjShort(conjPx.venta[i]) : '—'}</small></div></td>`;
+  }).join('')}</tr>`;
+  return `
+    <div class="un-back-row"><button onclick="un.tipo=null;unRender('l')"><i data-lucide="chevron-left"></i>Inventario</button></div>
+    <div class="un-detail">
+      <div class="un-photo"><img src="${unFoto(col, t)}" alt="Uniforme ${UN_TIPO[t].nombre} ${UN_COLEGIOS[col]}"></div>
+      <div>
+        <div class="un-det-title">${UN_TIPO[t].nombre}</div>
+        <div class="un-det-sub"><span class="un-pill">${UN_COLEGIOS[col]}</span><span class="un-pill gray">${UN_TIPO[t].para}</span></div>
+        <div class="un-matrix-wrap"><table class="un-matrix"><colgroup><col class="c0">${UN_TALLAS.map(() => '<col>').join('')}</colgroup>
+          <thead><tr><th>Prenda</th>${UN_TALLAS.map(x => `<th>${x}</th>`).join('')}</tr></thead>
+          <tbody>${prendas.map(fila).join('')}${conj}</tbody>
+        </table></div>
+        <div class="un-legend">
+          <span><i style="background:var(--u-soft)"></i>Disponibles</span>
+          <span><i style="background:#FFF6DE"></i>Quedan pocas</span>
+          <span><i style="background:#FDECEB"></i>Faltan (pedido sin stock)</span>
+          <span>“apart.” = apartadas para clientes</span>
+        </div>
+        <div class="un-btns">
+          <button class="un-btn primary grow" onclick="unOpenFactura('${t}')"><i data-lucide="receipt"></i>Nueva factura</button>
+          <button class="un-btn soft grow" onclick="unOpenAp(null,'${t}')"><i data-lucide="clipboard-plus"></i>Nuevo apartado</button>
+          <button class="un-btn" onclick="unOpenPrecios('${t}')"><i data-lucide="tag"></i>Precios</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function unViewAps(){
+  const col = un.colegio;
+  const all = unDocs.filter(d => d.kind === 'apartado' && d.colegio === col);
+  const activos = all.filter(a => a.estado === 'apartado');
+  const porCobrar = activos.reduce((s, a) => s + Math.max(0, unApTotal(a) - unApAbonado(a)), 0);
+  const entregados = all.filter(a => a.estado === 'entregado').length;
+  const q = cjUp(un.q);
+  const filtros = { activos: 'Activos', entregado: 'Entregados', cancelado: 'Cancelados', todos: 'Todos' };
+  const list = all.filter(a => {
+    if(un.filtro === 'activos' && a.estado !== 'apartado') return false;
+    if(un.filtro === 'entregado' && a.estado !== 'entregado') return false;
+    if(un.filtro === 'cancelado' && a.estado !== 'cancelado') return false;
+    if(q && !cjUp(`${a.cliente} ${a.estudiante} ${a.telefono} ${a.curso}`).includes(q)) return false;
+    return true;
+  }).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
+  const cards = list.length ? list.map(a => {
+    const total = unApTotal(a), ab = unApAbonado(a), saldo = Math.max(0, total - ab), pct = cjPct(ab, total);
+    const badge = a.estado === 'entregado' ? '<span class="un-pill ok">Entregado</span>' : a.estado === 'cancelado' ? '<span class="un-pill gray">Cancelado</span>' : saldo === 0 && total > 0 ? '<span class="un-pill ok">Pagado</span>' : '<span class="un-pill">Apartado</span>';
+    const dd = unDay(a.fecha);
+    const ini = String(a.cliente || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    const uds = (a.items || []).reduce((s, it) => s + (Number(it.cant) || 0), 0);
+    const tipos = [...new Set((a.items || []).map(it => it.tipo))];
+    return `<button class="un-ap" onclick="unOpenApDetalle('${a.id}')">
+      <div class="un-ap-head"><span class="un-avatar">${unEsc(ini)}</span>${badge}</div>
+      <div class="un-ap-name"><b>${unEsc(a.cliente)}</b><small>${dd.d} ${dd.m} · ${uds} prenda${uds !== 1 ? 's' : ''}</small></div>
+      <div class="un-ap-thumbs">${tipos.map(t => `<img src="${unFoto(col, t)}" alt="">`).join('')}<span>${(a.items || []).map(it => unItemLabel(it)).slice(0, 2).join(', ')}${(a.items || []).length > 2 ? '…' : ''}</span></div>
+      <div class="un-bar ${pct >= 100 ? 'full' : ''}"><span style="width:${Math.min(100, pct)}%"></span></div>
+      <div class="un-ap-money"><div>Total<b>${unMoney(total)}</b></div><div class="saldo">${saldo ? 'Saldo' : 'Pagado'}<b>${unMoney(saldo || ab)}</b></div></div>
+    </button>`;
+  }).join('') : `<div class="un-empty" style="grid-column:1/-1"><i data-lucide="clipboard-list"></i><div>${all.length ? 'No hay apartados con ese filtro.' : `Aún no hay apartados de ${UN_COLEGIOS[col]}.<br>Toca <b>Nuevo apartado</b> para registrar el pedido de un cliente.`}</div></div>`;
+  return `
+    <div class="un-stats">
+      <div class="un-stat main"><small>Apartados activos</small><b data-count="${activos.length}">${activos.length}</b></div>
+      <div class="un-stat"><small>Por cobrar</small><b data-count="${porCobrar}" data-fmt="short">${cjShort(porCobrar)}</b></div>
+      <div class="un-stat"><small>Entregados</small><b data-count="${entregados}">${entregados}</b></div>
+    </div>
+    <label class="un-search"><i data-lucide="search"></i><input type="search" placeholder="Buscar cliente o teléfono" value="${unEsc(un.q)}" oninput="un.q=this.value;unRefreshAps()" aria-label="Buscar apartados"></label>
+    <div class="un-chips">${Object.entries(filtros).map(([k, n]) => `<button class="un-chip ${un.filtro === k ? 'on' : ''}" onclick="un.filtro='${k}';unRender()">${n}</button>`).join('')}</div>
+    <div class="un-aps" id="unApsGrid">${cards}</div>`;
+}
+// Al buscar se refresca solo la lista (para no perder el foco del buscador)
+function unRefreshAps(){
+  const tmp = document.createElement('div');
+  tmp.innerHTML = unViewAps();
+  const grid = document.getElementById('unApsGrid');
+  if(grid){ grid.innerHTML = tmp.querySelector('#unApsGrid').innerHTML; lucide.createIcons({ nodes: [grid] }); }
+}
+
+// ── Hojas ──
+function unOpenSheet(html, opts = {}){
+  const host = document.getElementById('unSheetHost');
+  host.querySelectorAll('.un-sheet-ov.closing').forEach(x => x.remove());
+  host.insertAdjacentHTML('beforeend', `<div class="un-sheet-ov"><div class="un-sheet ${opts.center ? 'center' : ''} ${opts.wide ? 'wide' : ''}" role="dialog">${opts.center ? '' : '<div class="un-handle"></div>'}${html}</div></div>`);
+  host.querySelectorAll('.un-sheet-ov:not(:last-child)').forEach(x => x.remove());
+  const ov = host.lastElementChild;
+  if(opts.center) ov.style.alignItems = 'center';
+  ov.addEventListener('click', e => { if(e.target === ov) unCloseSheet(); });
+  lucide.createIcons({ nodes: [ov] });
+  const first = ov.querySelector('[data-autofocus]');
+  if(first && !opts.keepScroll) setTimeout(() => first.focus(), 250);
+  return ov;
+}
+function unReplaceSheet(html, opts = {}){
+  const sh = document.querySelector('#unSheetHost .un-sheet-ov:not(.closing) .un-sheet');
+  if(!sh) return unOpenSheet(html, opts);
+  const top = sh.scrollTop;
+  sh.innerHTML = (opts.center ? '' : '<div class="un-handle"></div>') + html;
+  lucide.createIcons({ nodes: [sh] });
+  sh.scrollTop = top;
+}
+function unCloseSheet(){
+  const ov = document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)');
+  if(!ov) return;
+  if(UN_RM()){ ov.remove(); return; }
+  ov.classList.add('closing');
+  setTimeout(() => ov.remove(), 230);
+}
+function unConfirm(title, msg, onOk, okLabel = 'Eliminar', cls = 'danger'){
+  unOpenSheet(`<h4>${title}</h4><p style="font-size:14px;color:var(--u-ink2);line-height:1.5;">${msg}</p>
+    <div class="un-actions"><button class="un-btn" onclick="unCloseSheet()">Cancelar</button><button class="un-btn ${cls}" id="unOk">${okLabel}</button></div>`, { center: true });
+  document.getElementById('unOk').onclick = () => { unCloseSheet(); onOk(); };
+}
+function unTipoChips(sel, fn, conFoto = true){
+  return `<div class="un-chips">${UN_TIPOS.map(t => `<button type="button" class="un-chip ${sel === t ? 'on' : ''}" onclick="${fn}('${t}')">${conFoto ? `<img src="${unFoto(un.colegio, t)}" alt="">` : ''}${UN_TIPO[t].corto}</button>`).join('')}</div>`;
+}
+
+// ── Cargar inventario (factura o carga manual) ──
+function unOpenCarga(tipo){
+  unCarga = { fecha: cjToday(), ref: '', tipo: tipo || un.tipo || 'fisica', qty: {}, costo: {} };
+  unRenderCarga(true);
+}
+function unCargaTotales(){
+  let u = 0, c = 0;
+  Object.entries(unCarga.qty).forEach(([k, n]) => {
+    if(!n) return;
+    const [t, p, i] = k.split('|');
+    u += n;
+    c += n * (unCarga.costo[`${t}|${p}|${i}`] ?? unPrecio(un.colegio, t, p).costo[i] ?? 0);
+  });
+  return { u, c };
+}
+function unRenderCarga(first){
+  const col = un.colegio, t = unCarga.tipo;
+  const rows = unPrendas(col, t).map(p => {
+    const px = unPrecio(col, t, p);
+    const qty = UN_TALLAS.map((_, i) => { const n = unCarga.qty[`${t}|${p}|${i}`] || ''; return `<td><input inputmode="numeric" aria-label="${p} talla ${unTalla(t, p, i)}" class="${n ? 'filled' : ''}" value="${n}" oninput="unCargaQty(this,'${t}','${p}',${i})"></td>`; }).join('');
+    const cost = UN_TALLAS.map((_, i) => { const k = `${t}|${p}|${i}`; const v = unCarga.costo[k] ?? px.costo[i]; return `<td><input class="money" inputmode="numeric" aria-label="Costo ${p} talla ${unTalla(t, p, i)}" placeholder="costo" value="${v ? Number(v).toLocaleString('es-CO') : ''}" oninput="unFmtIn(this);unCarga.costo['${k}']=unNum(this.value)||null;unCargaFoot()"></td>`; }).join('');
+    const tallasEsp = t === 'nino' && p === 'Pantalón' ? '<small>S-M = 28-30 · L-XL = 32-34</small>' : '';
+    return `<tr class="sep"><td>${p}${tallasEsp}</td>${qty}</tr><tr><td><small>Costo c/u</small></td>${cost}</tr>`;
+  }).join('');
+  const html = `
+    <h4><i data-lucide="package-plus"></i>Cargar inventario</h4>
+    <div class="un-h-sub">${UN_COLEGIOS[col]} · escribe cuántas llegaron de cada talla. Puedes pasar por los tres uniformes antes de guardar.</div>
+    <div class="un-grid2">
+      <div class="un-field"><label for="unCgRef">Factura o proveedor</label><input id="unCgRef" class="un-input" placeholder="Ej. Factura 0231 · Confecciones X" value="${unEsc(unCarga.ref)}" oninput="unCarga.ref=this.value"></div>
+      <div class="un-field"><label for="unCgFecha">Fecha</label><input id="unCgFecha" type="date" class="un-input" value="${unCarga.fecha}" onchange="unCarga.fecha=this.value"></div>
+    </div>
+    ${unTipoChips(t, 'unCargaTipo')}
+    <div class="un-mx-scroll"><table class="un-emx">
+      <thead><tr><th>Cantidad</th>${UN_TALLAS.map(x => `<th>${x}</th>`).join('')}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <div class="un-total" id="unCgFoot"></div>
+    <div class="un-actions"><button class="un-btn" onclick="unCloseSheet()">Cancelar</button><button class="un-btn primary" id="unCgSave" onclick="unSaveCarga()"><i data-lucide="check"></i>Guardar carga</button></div>`;
+  if(first) unOpenSheet(html, { wide: true }); else unReplaceSheet(html);
+  unCargaFoot();
+}
+function unCargaTipo(t){ unCarga.tipo = t; unRenderCarga(false); }
+function unCargaQty(el, t, p, i){
+  const n = unNum(el.value);
+  el.value = n || '';
+  el.classList.toggle('filled', !!n);
+  unCarga.qty[`${t}|${p}|${i}`] = n;
+  unCargaFoot();
+}
+function unCargaFoot(){
+  const { u, c } = unCargaTotales();
+  const el = document.getElementById('unCgFoot');
+  if(el) el.innerHTML = `<span>${u} prenda${u !== 1 ? 's' : ''}${c ? ' · costo ' + unMoney(c) : ''}</span><b>${u}</b>`;
+  const b = document.getElementById('unCgSave'); if(b) b.disabled = !u;
+}
+function unSaveCarga(){
+  const col = un.colegio;
+  const items = Object.entries(unCarga.qty).filter(([, n]) => n > 0).map(([k, n]) => {
+    const [t, p, i] = k.split('|');
+    const costo = unCarga.costo[k] ?? unPrecio(col, t, p).costo[i] ?? null;
+    return { tipo: t, prenda: p, talla: Number(i), cant: n, costo: costo || null };
+  });
+  if(!items.length) return;
+  // El costo escrito queda como costo de esa prenda y talla
+  let cfgCambio = false;
+  Object.entries(unCarga.costo).forEach(([k, v]) => { if(v){ const [t, p, i] = k.split('|'); unSetPrecio(col, t, p, 'costo', Number(i), v); cfgCambio = true; } });
+  if(cfgCambio) unTouch(unCfg());
+  const doc = { id: cjUid('une'), kind: 'entrada', colegio: col, fecha: unCarga.fecha || cjToday(), ref: unCarga.ref.trim(), items, createdAt: new Date().toISOString() };
+  unDocs.push(doc);
+  unTouch(doc);
+  unCloseSheet();
+  unRender();
+  const u = items.reduce((s, x) => s + x.cant, 0);
+  showToast('Inventario cargado', `${u} prenda${u !== 1 ? 's' : ''} · ${UN_COLEGIOS[col]}`, 'success');
+}
+function unOpenEntrada(id){
+  const e = unDocs.find(d => d.id === id); if(!e) return;
+  const col = e.colegio;
+  const u = (e.items || []).reduce((s, x) => s + x.cant, 0);
+  const costo = (e.items || []).reduce((s, x) => s + x.cant * (x.costo || 0), 0);
+  const filas = (e.items || []).slice().sort((a, b) => UN_TIPOS.indexOf(a.tipo) - UN_TIPOS.indexOf(b.tipo) || a.talla - b.talla).map(x => `
+    <div class="un-item"><img src="${unFoto(col, x.tipo)}" alt=""><div><b>${x.cant}× ${x.prenda}</b><small>${UN_TIPO[x.tipo].corto} · talla ${unTalla(x.tipo, x.prenda, x.talla)}${x.costo ? ' · ' + unMoney(x.costo) + ' c/u' : ''}</small></div>${x.costo ? `<span class="amt">${unMoney(x.costo * x.cant)}</span>` : ''}</div>`).join('');
+  const dd = cjParts(e.fecha);
+  unOpenSheet(`
+    <h4><i data-lucide="package"></i>${unEsc(e.ref || 'Carga de inventario')}</h4>
+    <div class="un-h-sub">${UN_COLEGIOS[col]} · ${dd.d} ${unDay(e.fecha).m} ${dd.y}</div>
+    <div class="un-kv"><div><small>Prendas</small><b>${u}</b></div><div><small>Costo total</small><b>${costo ? unMoney(costo) : '—'}</b></div><div><small>Líneas</small><b>${e.items.length}</b></div></div>
+    <div class="un-items">${filas}</div>
+    <div class="un-actions"><button class="un-btn danger" onclick="unDelEntrada('${e.id}')"><i data-lucide="trash-2"></i>Eliminar carga</button><button class="un-btn" onclick="unCloseSheet()">Cerrar</button></div>`);
+}
+function unDelEntrada(id){
+  unConfirm('¿Eliminar esta carga?', 'Las prendas de esta carga se quitarán del inventario.', async () => {
+    await unDeleteDoc(id); unRender(); showToast('Carga eliminada', '', 'info');
+  });
+}
+
+// ── Factura de uniformes ──
+// El botón + de Inventario crea una factura REAL de la app (con productos de marca JAHDIEL): se ve en
+// Facturas con la etiqueta "Uniformes", se envía a Sheets igual que las demás y recibe códigos únicos.
+// El inventario de uniformes se calcula con los ítems de esas facturas (it.uni = colegio, tipo, prenda, talla).
+const UN_GENERO = { fisica: 'UNISEX', nina: 'NIÑA', nino: 'NIÑO' };
+let unFx = null, unFxCambios = [];
+function unProdInfo(col, tipo, prenda, i){
+  const up = s => String(s || '').toUpperCase();
+  return {
+    marca: 'JAHDIEL',
+    descripcion: `${up(prenda)} UNIFORME ${tipo === 'fisica' ? 'EDUCACIÓN FÍSICA' : 'DIARIO'} ${up(col)}`,
+    genero: UN_GENERO[tipo],
+    estilo: `UNIFORME ${tipo === 'fisica' ? 'FÍSICA' : 'DIARIO'} ${up(col)}`,
+    color: '',
+    talla: unTalla(tipo, prenda, i).replace(/\s+/g, ''),
+  };
+}
+function unInvoices(col){ return (typeof invoices !== 'undefined' && Array.isArray(invoices) ? invoices : []).filter(inv => inv && inv.uniformes === col); }
+function unInvUnits(inv){ return (inv.items || []).reduce((s, it) => s + (Number(it.qty) || 0), 0); }
+function unOnInvoicesChanged(){
+  if(typeof un === 'undefined' || !un.open) return;
+  clearTimeout(unOnInvoicesChanged.t);
+  unOnInvoicesChanged.t = setTimeout(() => {
+    const ov = document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)');
+    if(ov){ if(ov.dataset.fx) unOpenFxDetalle(ov.dataset.fx, true); return; }
+    unRender();
+  }, 60);
+}
+
+function unOpenFactura(tipo){
+  unFx = { colegio: un.colegio, name: '', fecha: cjToday(), lines: [], sel: { tipo: tipo || un.tipo || 'fisica', prenda: UN_CONJ_NAME, talla: null, cant: 1, costo: null, venta: null } };
+  unRenderFactura(true);
+}
+function unFxDefaults(){
+  const s = unFx.sel, col = unFx.colegio;
+  if(s.talla == null) return { costo: null, venta: null };
+  if(s.prenda === UN_CONJ_NAME){
+    const costos = unConjPrendas(col, s.tipo).map(p => unPrecio(col, s.tipo, p).costo[s.talla]);
+    return { costo: costos.every(c => c) ? costos.reduce((a, b) => a + b, 0) : null, venta: unPrecio(col, s.tipo, UN_CONJ_NAME).venta[s.talla] };
+  }
+  const px = unPrecio(col, s.tipo, s.prenda);
+  return { costo: px.costo[s.talla], venta: px.venta[s.talla] };
+}
+function unRenderFactura(first){
+  const col = unFx.colegio, s = unFx.sel, st = unStock(col);
+  const esConj = s.prenda === UN_CONJ_NAME;
+  const def = unFxDefaults();
+  const costo = s.costo ?? def.costo, venta = esConj ? def.venta : (s.venta ?? def.venta);
+  const prendaChips = [UN_CONJ_NAME, ...unPrendas(col, s.tipo)].map(p => `<button type="button" class="un-chip ${s.prenda === p ? 'on' : ''}" onclick="unFxSel('prenda','${p}')">${p === UN_CONJ_NAME ? 'Conjunto completo' : p}</button>`).join('');
+  const tallas = UN_TALLAS.map((_, i) => {
+    const b = esConj ? Math.min(...unConjPrendas(col, s.tipo).map(p => unCell(st, s.tipo, p, i).bodega)) : unCell(st, s.tipo, s.prenda, i).bodega;
+    return `<button type="button" class="un-talla ${s.talla === i ? 'on' : ''}" onclick="unFxSel('talla',${i})">${unTalla(s.tipo, s.prenda, i)}<small>${b > 0 ? b + ' en bodega' : 'nueva'}</small></button>`;
+  }).join('');
+  const lines = unFx.lines.map((l, k) => {
+    const base = unPrecio(col, l.tipo, l.prenda).venta[l.talla];
+    const cambio = base != null && l.venta !== base;
+    return `<div class="un-item"><img src="${unFoto(col, l.tipo)}" alt=""><div><b>${l.cant}× ${l.prenda}</b><small>${UN_TIPO[l.tipo].corto} · talla ${unTalla(l.tipo, l.prenda, l.talla)} · costo ${unMoney(l.costo)} · venta <span class="${cambio ? 'un-chg' : ''}">${unMoney(l.venta)}</span></small></div><span class="amt">${unMoney(l.costo * l.cant)}</span><button type="button" class="un-x" aria-label="Quitar" onclick="unFxDel(${k})"><i data-lucide="x"></i></button></div>`;
+  }).join('');
+  const u = unFx.lines.reduce((a, l) => a + l.cant, 0), tot = unFx.lines.reduce((a, l) => a + l.cant * l.costo, 0);
+  const html = `
+    <h4><i data-lucide="receipt"></i>Nueva factura · ${UN_COLEGIOS[col]}</h4>
+    <div class="un-h-sub">Se crea en Facturas con la etiqueta <b>Uniformes</b> y se envía a Sheets como las demás (con código único).</div>
+    <div class="un-grid2">
+      <div class="un-field"><label for="unFxName">Nombre de la factura</label><input id="unFxName" class="un-input" placeholder="UNIFORMES ${col.toUpperCase()}" value="${unEsc(unFx.name)}" oninput="unFx.name=this.value"></div>
+      <div class="un-field"><label for="unFxFecha">Fecha</label><input id="unFxFecha" type="date" class="un-input" value="${unFx.fecha}" onchange="unFx.fecha=this.value"></div>
+    </div>
+    <div class="un-lbl" style="margin:4px 0 8px">Agregar prendas</div>
+    <div class="un-builder">
+      ${unTipoChips(s.tipo, 'unFxTipo')}
+      <div class="un-chips un-prendas">${prendaChips}</div>
+      <div class="un-tallas">${tallas}</div>
+      <div class="un-addline">
+        <div class="un-field"><label>Cantidad</label><div class="un-step"><button type="button" onclick="unFxSel('cant',Math.max(1,unFx.sel.cant-1))" aria-label="Menos">−</button><input inputmode="numeric" aria-label="Cantidad" value="${s.cant}" onchange="unFxSel('cant',Math.max(1,unNum(this.value)))"><button type="button" onclick="unFxSel('cant',unFx.sel.cant+1)" aria-label="Más">+</button></div></div>
+        <div class="un-field price"><label for="unFxCosto">Costo c/u${esConj ? ' (conjunto)' : ''}</label><input id="unFxCosto" class="un-input" inputmode="numeric" placeholder="${s.talla == null ? 'elige talla' : '$ costo'}" value="${costo ? Number(costo).toLocaleString('es-CO') : ''}" oninput="unFmtIn(this);unFx.sel.costo=unNum(this.value)||null"></div>
+        <div class="un-field price"><label for="unFxVenta">Precio venta${esConj ? ' (por prenda)' : ''}</label><input id="unFxVenta" class="un-input" inputmode="numeric" ${esConj ? 'disabled' : ''} placeholder="${s.talla == null ? 'elige talla' : '$ venta'}" value="${venta ? Number(venta).toLocaleString('es-CO') : ''}" oninput="unFmtIn(this);unFx.sel.venta=unNum(this.value)||null"></div>
+        <button type="button" class="un-btn primary" ${s.talla == null ? 'disabled' : ''} onclick="unFxAdd()"><i data-lucide="plus"></i>Agregar</button>
+      </div>
+      ${esConj && s.talla != null ? `<div class="un-hint"><i data-lucide="info"></i>El conjunto entra como ${unConjPrendas(col, s.tipo).length} prendas separadas, cada una con su precio de la tabla; el costo se reparte entre ellas.</div>` : ''}
+    </div>
+    ${lines ? `<div class="un-items">${lines}</div>` : ''}
+    <div class="un-total"><span>${u} prenda${u !== 1 ? 's' : ''} · costo de la factura</span><b>${unMoney(tot)}</b></div>
+    <div class="un-actions"><button class="un-btn" onclick="unCloseSheet()">Cancelar</button><button class="un-btn primary" ${unFx.lines.length ? '' : 'disabled'} onclick="unFxSave()"><i data-lucide="check"></i>Crear factura</button></div>`;
+  if(first) unOpenSheet(html, { wide: true }); else unReplaceSheet(html);
+}
+function unFxTipo(t){ unFx.sel = { tipo: t, prenda: UN_CONJ_NAME, talla: unFx.sel.talla, cant: 1, costo: null, venta: null }; unRenderFactura(false); }
+function unFxSel(k, v){ unFx.sel[k] = v; if(k !== 'cant'){ unFx.sel.costo = null; unFx.sel.venta = null; } unRenderFactura(false); }
+function unFxDel(k){ unFx.lines.splice(k, 1); unRenderFactura(false); }
+function unFxPush(line){
+  const igual = unFx.lines.find(l => l.tipo === line.tipo && l.prenda === line.prenda && l.talla === line.talla && l.costo === line.costo && l.venta === line.venta);
+  if(igual) igual.cant += line.cant; else unFx.lines.push(line);
+}
+function unFxAdd(){
+  const s = unFx.sel, col = unFx.colegio;
+  if(s.talla == null) return;
+  const def = unFxDefaults();
+  const costo = s.costo ?? def.costo;
+  if(!costo){ showToast('Falta el costo', 'Escribe cuánto te costó cada una.', 'warning'); document.getElementById('unFxCosto')?.focus(); return; }
+  if(s.prenda === UN_CONJ_NAME){
+    const ps = unConjPrendas(col, s.tipo);
+    const ventas = ps.map(p => unPrecio(col, s.tipo, p).venta[s.talla] || 0);
+    const cfgCostos = ps.map(p => unPrecio(col, s.tipo, p).costo[s.talla]);
+    const usarCfg = def.costo && costo === def.costo && cfgCostos.every(c => c);
+    const sumV = ventas.reduce((a, b) => a + b, 0) || ps.length;
+    let resto = costo;
+    ps.forEach((p, k) => {
+      let c = usarCfg ? cfgCostos[k] : (k === ps.length - 1 ? resto : Math.round(costo * (ventas[k] || 1) / sumV));
+      resto -= c;
+      unFxPush({ tipo: s.tipo, prenda: p, talla: s.talla, cant: s.cant, costo: c, venta: ventas[k] || 0 });
+    });
+  } else {
+    const venta = s.venta ?? def.venta;
+    if(!venta){ showToast('Falta el precio de venta', 'Esta prenda no tiene precio en la tabla: escríbelo.', 'warning'); document.getElementById('unFxVenta')?.focus(); return; }
+    unFxPush({ tipo: s.tipo, prenda: s.prenda, talla: s.talla, cant: s.cant, costo, venta });
+  }
+  unFx.sel = { ...s, cant: 1, costo: null, venta: null };
+  unRenderFactura(false);
+}
+function unFxSave(){
+  if(!unFx.lines.length) return;
+  const col = unFx.colegio;
+  unFxCambios = unFx.lines.filter(l => { const b = unPrecio(col, l.tipo, l.prenda).venta[l.talla]; return b != null && l.venta !== b; });
+  if(!unFxCambios.length){ unFxCommit(false); return; }
+  const lista = unFxCambios.map(l => `<li><b>${l.prenda}</b> talla ${unTalla(l.tipo, l.prenda, l.talla)}: ${unMoney(unPrecio(col, l.tipo, l.prenda).venta[l.talla])} → <b>${unMoney(l.venta)}</b></li>`).join('');
+  unReplaceSheet(`<h4><i data-lucide="tag"></i>¿Actualizar el precio de venta?</h4>
+    <div class="un-h-sub">Cambiaste el precio de venta de:</div>
+    <ul class="un-chglist">${lista}</ul>
+    <p style="font-size:13.5px;color:var(--u-ink2);line-height:1.5;margin-bottom:4px">¿Quieres usar este precio <b>para todos</b> (tabla de precios y productos de uniformes ya creados) o <b>solo en esta factura</b>?</p>
+    <div class="un-actions"><button class="un-btn" onclick="unFxCommit(false)">Solo esta factura</button><button class="un-btn primary" onclick="unFxCommit(true)"><i data-lucide="check"></i>Actualizar para todos</button></div>`);
+}
+function unFxCommit(paraTodos){
+  const col = unFx.colegio;
+  if(paraTodos) unFxCambios.forEach(l => {
+    unSetPrecio(col, l.tipo, l.prenda, 'venta', l.talla, l.venta);
+    currentProducts.forEach(p => { const u = p.uni; if(u && u.colegio === col && u.tipo === l.tipo && u.prenda === l.prenda && u.talla === l.talla) p.precioVenta = l.venta; });
+  });
+  unFx.lines.forEach(l => unSetPrecio(col, l.tipo, l.prenda, 'costo', l.talla, l.costo));   // el último costo queda como referencia
+  unTouch(unCfg());
+  const now = new Date().toISOString();
+  const inv = { id: `INV_${Date.now()}`, number: invoiceCounter++, name: (unFx.name.trim() || `UNIFORMES ${col}`).toUpperCase(), date: unFx.fecha || localISODate(),
+    items: [], status: 'pending', createdAt: now, uniformes: col };
+  unFx.lines.forEach((l, k) => {
+    const info = unProdInfo(col, l.tipo, l.prenda, l.talla);
+    const uni = { colegio: col, tipo: l.tipo, prenda: l.prenda, talla: l.talla };
+    const prod = { id: `PROD_${Date.now()}_${k}_${Math.floor(Math.random() * 9999)}`, tipo: 'variation', ...info, cantidad: l.cant,
+      precioCompra: l.costo, precioVenta: l.venta, fechaCreacion: now, categoria: generateCategory(info.descripcion, info.genero), uni };
+    currentProducts.push(prod);
+    inv.items.push({ productId: prod.id, ...info, precioCompra: l.costo, precioVenta: l.venta, qty: l.cant, uni: { ...uni } });
+  });
+  invoices.push(inv);
+  filteredProducts = [...currentProducts];
+  saveToLocalStorage();
+  queueSupabaseSync('products');
+  saveInvoices();
+  try{ updateProductsDisplay(); updateCounter(); populateFilterOptions(); updateStats(); refreshAllInvoiceBars(); renderInvoices(); }catch(e){ console.warn(e); }
+  unCloseSheet();
+  unRender();
+  SFX.create && SFX.create();
+  showToast('Factura creada', `#${String(inv.number).padStart(4, '0')} ${inv.name} · ${unInvUnits(inv)} prendas`, 'success');
+}
+function unOpenFxDetalle(id, refresh){
+  const inv = (invoices || []).find(i => i.id === id); if(!inv){ if(refresh) unCloseSheet(); return; }
+  const col = inv.uniformes, sent = inv.status === 'sent';
+  const u = unInvUnits(inv), costo = invoiceCost(inv), venta = (inv.items || []).reduce((s, it) => s + (Number(it.precioVenta) || 0) * (Number(it.qty) || 0), 0);
+  const items = (inv.items || []).map(it => {
+    const x = it.uni;
+    const nombre = x ? x.prenda : (it.descripcion || '');
+    const talla = x ? unTalla(x.tipo, x.prenda, x.talla) : (it.talla || '');
+    return `<div class="un-item">${x ? `<img src="${unFoto(col, x.tipo)}" alt="">` : ''}<div><b>${it.qty}× ${unEsc(nombre)}</b><small>${x ? UN_TIPO[x.tipo].corto + ' · ' : ''}talla ${unEsc(talla)} · ${it.codigo ? `<span class="un-code">${unEsc(it.codigo)}</span>` : 'sin código'}</small></div><span class="amt">${unMoney(invoiceItemCost(it) * it.qty)}</span></div>`;
+  }).join('');
+  const dd = cjParts(inv.date);
+  const html = `
+    <h4><i data-lucide="receipt"></i>${unEsc(inv.name || 'Factura')}</h4>
+    <div class="un-h-sub" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="un-pill ${sent ? 'ok' : 'warn'}">${sent ? 'Enviada a Sheets' : 'Pendiente de enviar'}</span><span>#${String(inv.number).padStart(4, '0')} · ${UN_COLEGIOS[col] || ''} · ${dd.d} ${unDay(inv.date).m} ${dd.y}</span></div>
+    <div class="un-kv"><div><small>Prendas</small><b>${u}</b></div><div><small>Costo</small><b>${unMoney(costo)}</b></div><div class="c"><small>Venta</small><b>${unMoney(venta)}</b></div></div>
+    <div class="un-items">${items}</div>
+    <div class="un-actions"><button class="un-btn primary" onclick="unCloseSheet();confirmSendInvoice('${inv.id}')"><i data-lucide="${sent ? 'refresh-cw' : 'upload-cloud'}"></i>${sent ? 'Re-enviar a Sheets' : 'Enviar a Sheets'}</button></div>
+    <div class="un-actions" style="margin-top:8px"><button class="un-btn" onclick="openInvoiceDetail('${inv.id}')"><i data-lucide="list"></i>Editar en Facturas</button><button class="un-btn danger" onclick="unCloseSheet();deleteInvoice('${inv.id}')"><i data-lucide="trash-2"></i>Eliminar</button></div>`;
+  const ov = refresh ? (unReplaceSheet(html), document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)')) : unOpenSheet(html, { wide: true });
+  if(ov) ov.dataset.fx = inv.id;
+}
+
+// ── Precios y costos ──
+function unOpenPrecios(tipo){
+  unPx = { tipo: tipo || un.tipo || 'fisica' };
+  unRenderPrecios(true);
+}
+function unRenderPrecios(first){
+  const col = un.colegio, t = unPx.tipo;
+  const fila = (p, label) => {
+    const px = unPrecio(col, t, p);
+    const ins = campo => UN_TALLAS.map((_, i) => `<td><input class="money" inputmode="numeric" aria-label="${campo} ${label} talla ${UN_TALLAS[i]}" placeholder="—" value="${px[campo][i] ? Number(px[campo][i]).toLocaleString('es-CO') : ''}" onchange="unFmtIn(this);unPxSet('${t}','${p}','${campo}',${i},this.value)" oninput="unFmtIn(this)"></td>`).join('');
+    return `<tr class="sep"><td>${label}</td>${ins('venta')}</tr>${p === UN_CONJ_NAME ? '' : `<tr><td><small>Costo</small></td>${ins('costo')}</tr>`}`;
+  };
+  const html = `
+    <h4><i data-lucide="tag"></i>Precios y costos</h4>
+    <div class="un-h-sub">${UN_COLEGIOS[col]} · precio de venta (arriba) y costo (abajo) por talla. Los cambios se guardan solos.</div>
+    ${unTipoChips(t, 'unPxTipo')}
+    <div class="un-mx-scroll"><table class="un-emx">
+      <thead><tr><th>Venta / costo</th>${UN_TALLAS.map(x => `<th>${x}</th>`).join('')}</tr></thead>
+      <tbody>${unPrendas(col, t).map(p => fila(p, p)).join('')}${fila(UN_CONJ_NAME, 'Conjunto')}</tbody>
+    </table></div>
+    <div class="un-hint"><i data-lucide="info"></i>El conjunto completo trae: ${unConjPrendas(col, t).join(', ').toLowerCase()}.</div>
+    <div class="un-actions"><button class="un-btn primary" onclick="unCloseSheet();unRender()"><i data-lucide="check"></i>Listo</button></div>`;
+  if(first) unOpenSheet(html, { wide: true }); else unReplaceSheet(html);
+}
+function unPxTipo(t){ unPx.tipo = t; unRenderPrecios(false); }
+function unPxSet(t, p, campo, i, v){
+  const n = unNum(v) || null;
+  unSetPrecio(un.colegio, t, p, campo, i, n);
+  unTouch(unCfg());
+}
+
+// ── Apartados ──
+function unOpenAp(id, tipo){
+  const a = id ? unDocs.find(d => d.id === id) : null;
+  unAp = a ? JSON.parse(JSON.stringify(a)) : { id: null, colegio: un.colegio, fecha: cjToday(), cliente: '', telefono: '', estudiante: '', curso: '', nota: '', items: [], abonos: [], estado: 'apartado', abonoIni: '' };
+  unAp.sel = { tipo: tipo || un.tipo || 'fisica', prenda: UN_CONJ_NAME, talla: null, cant: 1, precio: null };
+  unRenderAp(true);
+}
+function unApPrecio(){
+  const s = unAp.sel;
+  if(s.talla == null) return null;
+  return unPrecio(unAp.colegio, s.tipo, s.prenda).venta[s.talla];
+}
+function unRenderAp(first){
+  const col = unAp.colegio, s = unAp.sel, st = unStock(col, unAp.id);
+  // lo que ya está en este pedido también ocupa inventario
+  const enPedido = {};
+  unAp.items.forEach(it => unExpand(it, col).forEach(x => { const k = `${x.tipo}|${x.prenda}|${x.talla}`; enPedido[k] = (enPedido[k] || 0) + x.cant; }));
+  const disp = (p, i) => {
+    if(p === UN_CONJ_NAME) return Math.min(...unConjPrendas(col, s.tipo).map(q => unCell(st, s.tipo, q, i).disp - (enPedido[`${s.tipo}|${q}|${i}`] || 0)));
+    return unCell(st, s.tipo, p, i).disp - (enPedido[`${s.tipo}|${p}|${i}`] || 0);
+  };
+  const prendaChips = [UN_CONJ_NAME, ...unPrendas(col, s.tipo)].map(p => `<button type="button" class="un-chip ${s.prenda === p ? 'on' : ''}" onclick="unApSel('prenda','${p}')">${p === UN_CONJ_NAME ? 'Conjunto completo' : p}</button>`).join('');
+  const tallas = UN_TALLAS.map((_, i) => { const d = disp(s.prenda, i); return `<button type="button" class="un-talla ${s.talla === i ? 'on' : ''} ${d <= 0 ? 'out' : ''}" onclick="unApSel('talla',${i})">${unTalla(s.tipo, s.prenda, i)}<small>${d > 0 ? d + ' disp.' : 'sin stock'}</small></button>`; }).join('');
+  const precio = s.precio ?? unApPrecio();
+  const dSel = s.talla == null ? null : disp(s.prenda, s.talla);
+  const hint = s.talla == null ? `<div class="un-hint"><i data-lucide="hand"></i>Elige la talla</div>`
+    : dSel >= s.cant ? `<div class="un-hint"><i data-lucide="circle-check"></i>Hay ${dSel} disponible${dSel !== 1 ? 's' : ''} en bodega</div>`
+    : `<div class="un-hint bad"><i data-lucide="triangle-alert"></i>${dSel > 0 ? `Solo hay ${dSel}` : 'No hay en bodega'}: queda como pedido pendiente</div>`;
+  const items = unAp.items.map((it, k) => `
+    <div class="un-item"><img src="${unFoto(col, it.tipo)}" alt=""><div><b>${it.cant}× ${unItemLabel(it)}</b><small>${UN_TIPO[it.tipo].corto} · talla ${unTalla(it.tipo, it.prenda, it.talla)} · ${unMoney(it.precio)} c/u</small></div><span class="amt">${unMoney(it.precio * it.cant)}</span><button type="button" class="un-x" aria-label="Quitar" onclick="unApDel(${k})"><i data-lucide="x"></i></button></div>`).join('');
+  const total = unApTotal(unAp);
+  const html = `
+    <h4><i data-lucide="${unAp.id ? 'pencil' : 'clipboard-plus'}"></i>${unAp.id ? 'Editar apartado' : 'Nuevo apartado'}</h4>
+    <div class="un-h-sub">${UN_COLEGIOS[col]}</div>
+    <div class="un-grid2">
+      <div class="un-field"><label for="unApCli">Cliente *</label><input id="unApCli" class="un-input" data-autofocus placeholder="Nombre de quien aparta" value="${unEsc(unAp.cliente)}" oninput="unAp.cliente=this.value"></div>
+      <div class="un-field"><label for="unApTel">Teléfono</label><input id="unApTel" class="un-input" inputmode="tel" placeholder="300 000 0000" value="${unEsc(unAp.telefono)}" oninput="unAp.telefono=this.value"></div>
+    </div>
+    <div class="un-lbl" style="margin:4px 0 8px">Agregar al pedido</div>
+    <div class="un-builder">
+      ${unTipoChips(s.tipo, 'unApTipo')}
+      <div class="un-chips un-prendas">${prendaChips}</div>
+      <div class="un-tallas">${tallas}</div>
+      <div class="un-addline">
+        <div class="un-field"><label>Cantidad</label><div class="un-step"><button type="button" onclick="unApSel('cant',Math.max(1,unAp.sel.cant-1))" aria-label="Menos">−</button><input inputmode="numeric" aria-label="Cantidad" value="${s.cant}" onchange="unApSel('cant',Math.max(1,unNum(this.value)))"><button type="button" onclick="unApSel('cant',unAp.sel.cant+1)" aria-label="Más">+</button></div></div>
+        <div class="un-field price"><label for="unApPx">Precio c/u</label><input id="unApPx" class="un-input" inputmode="numeric" placeholder="${s.talla == null ? 'elige talla' : 'sin precio: escríbelo'}" value="${precio ? Number(precio).toLocaleString('es-CO') : ''}" oninput="unFmtIn(this);unAp.sel.precio=unNum(this.value)||null"></div>
+        <button type="button" class="un-btn primary" ${s.talla == null ? 'disabled' : ''} onclick="unApAdd()"><i data-lucide="plus"></i>Agregar</button>
+      </div>
+      ${hint}
+    </div>
+    ${items ? `<div class="un-items">${items}</div>` : ''}
+    <div class="un-total"><span>Total del pedido</span><b>${unMoney(total)}</b></div>
+    ${unAp.id ? '' : `<div class="un-field"><label for="unApAbono">Abono inicial</label><input id="unApAbono" class="un-input" inputmode="numeric" placeholder="$ 0" value="${unAp.abonoIni ? Number(unAp.abonoIni).toLocaleString('es-CO') : ''}" oninput="unFmtIn(this);unAp.abonoIni=unNum(this.value)"></div>`}
+    <div class="un-field"><label for="unApNota">Nota</label><textarea id="unApNota" class="un-input" placeholder="Ej. entregar el sábado, bordar nombre…" oninput="unAp.nota=this.value">${unEsc(unAp.nota)}</textarea></div>
+    <div class="un-actions"><button class="un-btn" onclick="unCloseSheet()">Cancelar</button><button class="un-btn primary" onclick="unSaveAp()"><i data-lucide="check"></i>${unAp.id ? 'Guardar cambios' : 'Guardar apartado'}</button></div>`;
+  if(first) unOpenSheet(html, { wide: true }); else unReplaceSheet(html);
+}
+function unApTipo(t){ unAp.sel = { tipo: t, prenda: UN_CONJ_NAME, talla: unAp.sel.talla, cant: 1, precio: null }; unRenderAp(false); }
+function unApSel(k, v){ unAp.sel[k] = v; if(k !== 'cant') unAp.sel.precio = null; unRenderAp(false); }
+function unApAdd(){
+  const s = unAp.sel;
+  if(s.talla == null) return;
+  const precio = s.precio ?? unApPrecio();
+  if(!precio){ showToast('Falta el precio', 'Escribe el precio de esta prenda.', 'warning'); document.getElementById('unApPx')?.focus(); return; }
+  const igual = unAp.items.find(it => it.tipo === s.tipo && it.prenda === s.prenda && it.talla === s.talla && it.precio === precio);
+  if(igual) igual.cant += s.cant;
+  else unAp.items.push({ tipo: s.tipo, prenda: s.prenda, talla: s.talla, cant: s.cant, precio });
+  unAp.sel = { ...s, cant: 1, precio: null };
+  unRenderAp(false);
+}
+function unApDel(k){ unAp.items.splice(k, 1); unRenderAp(false); }
+function unSaveAp(){
+  if(!unAp.cliente.trim()){ showToast('Falta el cliente', 'Escribe el nombre de quien aparta.', 'warning'); document.getElementById('unApCli')?.focus(); return; }
+  if(!unAp.items.length){ showToast('Pedido vacío', 'Agrega al menos una prenda o conjunto.', 'warning'); return; }
+  const { sel, abonoIni, ...data } = unAp;
+  data.cliente = data.cliente.trim(); data.telefono = (data.telefono || '').trim(); data.estudiante = (data.estudiante || '').trim(); data.curso = (data.curso || '').trim();
+  let doc;
+  if(data.id){
+    doc = unDocs.find(d => d.id === data.id);
+    Object.assign(doc, data);
+  } else {
+    doc = { ...data, id: cjUid('una'), kind: 'apartado', createdAt: new Date().toISOString() };
+    if(abonoIni) doc.abonos = [{ id: cjUid('ab'), fecha: cjToday(), valor: abonoIni }];
+    unDocs.push(doc);
+  }
+  unTouch(doc);
+  unCloseSheet();
+  if(un.tab !== 'aps'){ un.tab = 'aps'; un.tipo = null; }
+  un.filtro = 'activos';
+  unRender();
+  showToast(data.id ? 'Apartado actualizado' : 'Apartado guardado', `${doc.cliente} · ${unMoney(unApTotal(doc))}`, 'success');
+}
+function unOpenApDetalle(id){
+  const a = unDocs.find(d => d.id === id); if(!a) return;
+  const col = a.colegio;
+  const total = unApTotal(a), ab = unApAbonado(a), saldo = Math.max(0, total - ab), pct = cjPct(ab, total);
+  const tel = String(a.telefono || '').replace(/\D/g, '');
+  const wa = tel ? (tel.length === 10 ? '57' + tel : tel) : '';
+  const items = (a.items || []).map(it => `<div class="un-item"><img src="${unFoto(col, it.tipo)}" alt=""><div><b>${it.cant}× ${unItemLabel(it)}</b><small>${UN_TIPO[it.tipo].corto} · talla ${unTalla(it.tipo, it.prenda, it.talla)} · ${unMoney(it.precio)} c/u</small></div><span class="amt">${unMoney(it.precio * it.cant)}</span></div>`).join('');
+  const abonos = (a.abonos || []).map(x => { const dd = unDay(x.fecha); return `<div class="un-item"><div><b>${unMoney(x.valor)}</b><small>${dd.d} ${dd.m}</small></div>${a.estado === 'apartado' ? `<button class="un-x" aria-label="Quitar abono" onclick="unDelAbono('${a.id}','${x.id}')"><i data-lucide="x"></i></button>` : ''}</div>`; }).join('');
+  const estado = a.estado === 'entregado' ? '<span class="un-pill ok">Entregado</span>' : a.estado === 'cancelado' ? '<span class="un-pill gray">Cancelado</span>' : saldo === 0 ? '<span class="un-pill ok">Pagado · por entregar</span>' : '<span class="un-pill">Apartado</span>';
+  const dd = cjParts(a.fecha);
+  const acciones = a.estado === 'apartado'
+    ? `<div class="un-actions"><button class="un-btn" onclick="unOpenAp('${a.id}')"><i data-lucide="pencil"></i>Editar</button><button class="un-btn ok" onclick="unEntregar('${a.id}')"><i data-lucide="package-check"></i>Entregar</button></div>
+       <div class="un-actions" style="margin-top:8px"><button class="un-btn danger" onclick="unCancelar('${a.id}')"><i data-lucide="ban"></i>Cancelar apartado</button></div>`
+    : `<div class="un-actions"><button class="un-btn" onclick="unReabrir('${a.id}')"><i data-lucide="rotate-ccw"></i>Volver a apartado</button><button class="un-btn danger" onclick="unDelAp('${a.id}')"><i data-lucide="trash-2"></i>Eliminar</button></div>`;
+  unOpenSheet(`
+    <h4>${unEsc(a.cliente)}</h4>
+    <div class="un-h-sub" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${estado}<span>${UN_COLEGIOS[col]} · ${dd.d} ${unDay(a.fecha).m} ${dd.y}</span></div>
+    ${a.estudiante || a.curso ? `<div style="font-size:13.5px;margin-bottom:10px">Estudiante: <b>${unEsc(a.estudiante || '—')}</b>${a.curso ? ` · curso <b>${unEsc(a.curso)}</b>` : ''}</div>` : ''}
+    ${tel ? `<div class="un-contact"><a class="un-btn soft" href="tel:${tel}"><i data-lucide="phone"></i>${unEsc(a.telefono)}</a><a class="un-btn soft" href="https://wa.me/${wa}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp</a></div>` : ''}
+    <div class="un-items" style="margin-top:10px">${items}</div>
+    <div class="un-kv"><div><small>Total</small><b>${unMoney(total)}</b></div><div><small>Abonado</small><b>${unMoney(ab)}</b></div><div class="c"><small>Saldo</small><b>${unMoney(saldo)}</b></div></div>
+    <div class="un-bar ${pct >= 100 ? 'full' : ''}" style="margin-bottom:14px"><span style="width:${Math.min(100, pct)}%"></span></div>
+    ${a.nota ? `<div class="un-hint" style="margin:-4px 0 12px"><i data-lucide="sticky-note"></i>${unEsc(a.nota)}</div>` : ''}
+    <div class="un-lbl" style="margin-bottom:8px">Abonos</div>
+    ${abonos ? `<div class="un-items">${abonos}</div>` : '<div class="un-hint" style="margin:0 0 12px">Sin abonos todavía.</div>'}
+    ${a.estado === 'apartado' && saldo > 0 ? `<div class="un-addline" style="margin-bottom:6px"><div class="un-field price"><label for="unAbVal">Nuevo abono</label><input id="unAbVal" class="un-input" inputmode="numeric" placeholder="$ 0" oninput="unFmtIn(this)"></div><button class="un-btn soft" onclick="unAddAbono('${a.id}',unNum(document.getElementById('unAbVal').value))"><i data-lucide="hand-coins"></i>Abonar</button><button class="un-btn" onclick="unAddAbono('${a.id}',${saldo})">Pagar saldo</button></div>` : ''}
+    ${acciones}`, { wide: true });
+}
+function unAddAbono(id, valor){
+  const a = unDocs.find(d => d.id === id); if(!a || !valor) return;
+  a.abonos = a.abonos || [];
+  a.abonos.push({ id: cjUid('ab'), fecha: cjToday(), valor });
+  unTouch(a); unRender(); unOpenApDetalle(id);
+  showToast('Abono registrado', unMoney(valor), 'success');
+}
+function unDelAbono(id, abId){
+  const a = unDocs.find(d => d.id === id); if(!a) return;
+  a.abonos = (a.abonos || []).filter(x => x.id !== abId);
+  unTouch(a); unRender(); unOpenApDetalle(id);
+}
+function unEntregar(id){
+  const a = unDocs.find(d => d.id === id); if(!a) return;
+  const saldo = Math.max(0, unApTotal(a) - unApAbonado(a));
+  unConfirm('¿Entregar el pedido?', `Las prendas se descuentan del inventario de ${UN_COLEGIOS[a.colegio]}.${saldo ? `<br><b>Aún debe ${unMoney(saldo)}.</b>` : ''}`, () => {
+    a.estado = 'entregado'; a.entregado = cjToday();
+    unTouch(a); unRender(); showToast('Pedido entregado', a.cliente, 'success');
+  }, 'Entregar', 'ok');
+}
+function unCancelar(id){
+  const a = unDocs.find(d => d.id === id); if(!a) return;
+  unConfirm('¿Cancelar este apartado?', 'Las prendas reservadas vuelven a quedar disponibles.', () => {
+    a.estado = 'cancelado'; unTouch(a); unRender(); showToast('Apartado cancelado', a.cliente, 'info');
+  }, 'Cancelar apartado');
+}
+function unReabrir(id){
+  const a = unDocs.find(d => d.id === id); if(!a) return;
+  a.estado = 'apartado'; delete a.entregado; unTouch(a); unRender(); unOpenApDetalle(id);
+}
+function unDelAp(id){
+  unConfirm('¿Eliminar este apartado?', 'Se borra del todo (también sus abonos).', async () => { await unDeleteDoc(id); unRender(); showToast('Apartado eliminado', '', 'info'); });
+}
+
+function initUniformes(){ unLoadLocal(); }
 
 // ── Abrir / cerrar / navegar (con botón atrás del celular) ──
 function openCaja(){
@@ -10163,11 +11595,12 @@ document.addEventListener('keydown', e => {
       if(document.querySelector('#cjSheetHost .cj-sheet-ov')) cjCloseSheet(); else cjExit();
       return;
     }
+    if(document.getElementById('uniApp')?.classList.contains('open')){ unEscape(); return; }
     if(kbTyping(document.activeElement)) document.activeElement.blur();
     return;
   }
   const pages = { '1': 'home', '2': 'add', '3': 'products', '4': 'invoices' };
-  const busy = document.querySelector('.modal-overlay:not(#kbHelp), .loader-ov, #cajaApp.open');
+  const busy = document.querySelector('.modal-overlay:not(#kbHelp), .loader-ov, #cajaApp.open, #uniApp.open');
   if(e.altKey && !e.ctrlKey && !e.metaKey && pages[e.key]){       // Alt+número: funciona aunque estés escribiendo
     if(busy) return; e.preventDefault(); help?.remove(); kbGo(pages[e.key]); return;
   }
@@ -10470,6 +11903,7 @@ async function init(){
     updateStats();
     initFormDraft();
     initCaja();
+    initUniformes();
     setTimeout(preloadLoaderVideos, 3500);
     initTicketGesture();
     setInterval(refreshFromSupabase, 8000);
