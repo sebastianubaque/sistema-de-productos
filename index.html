@@ -1749,6 +1749,8 @@
     .un-det-sub { font-size: 13px; color: var(--u-ink2); margin: 2px 0 14px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
     /* Matriz prenda × talla */
+    .un-mx-grp { font-size: 11.5px; font-weight: 800; color: var(--u-ink3); text-transform: uppercase; letter-spacing: 0.05em; margin: 12px 4px 6px; }
+    .un-mx-grp:first-of-type { margin-top: 4px; }
     .un-matrix-wrap { background: var(--u-card); border: 1px solid var(--u-line); border-radius: 20px; padding: 6px; overflow-x: auto; }
     .un-matrix { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
     .un-matrix col.c0 { width: 22%; }
@@ -1983,7 +1985,9 @@
     .un-step input { width: 46px; text-align: center; border: none; background: none; font-size: 17px; font-weight: 700; outline: none; }
     .un-builder { border: 1.5px solid var(--u-line); border-radius: 20px; padding: 12px; margin-bottom: 14px; background: #FBFBFE; }
     .un-builder .un-chips { padding-bottom: 8px; }
-    .un-tallas { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin-bottom: 10px; }
+    .un-tallas { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 6px; margin-bottom: 10px; }
+    .un-tallas .un-talla:nth-child(7) { grid-column-start: 1; }
+    @media (min-width: 900px) { .un-tallas { grid-template-columns: repeat(10, minmax(0,1fr)); } .un-tallas .un-talla:nth-child(7) { grid-column-start: auto; } }
     .un-talla { border: 1.5px solid var(--u-line); background: #fff; border-radius: 12px; min-height: 52px; padding: 4px 2px; font-size: 12.5px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--u-ink) !important; }
     .un-talla small { font-size: 10px; font-weight: 600; color: var(--u-ink3); }
     .un-talla.on { border-color: var(--u-c); background: var(--u-c); color: #fff !important; }
@@ -8501,7 +8505,11 @@ function initCaja(){
 //   · cfg      → precios de venta y costos editados (si no, se usan los de las tablas de precios).
 const UN_TABLE = 'jahdiel_uniformes';
 const UN_KEY = 'jahdiel_uniformes', UN_SYNCED_KEY = 'jahdiel_uniformes_sync', UN_DELETED_KEY = 'jahdiel_uniformes_del';
-const UN_TALLAS = ['6 - 8', '10 - 12', '14 - 16', 'S - M', 'L - XL'];
+const UN_TALLAS = ['6', '8', '10', '12', '14', '16', 'S', 'M', 'L', 'XL'];
+// Grupos para mostrar las tablas (niño 6-16 / adulto S-XL)
+const UN_GRUPOS = [{ nombre: 'Tallas niño', idx: [0, 1, 2, 3, 4, 5] }, { nombre: 'Tallas adulto', idx: [6, 7, 8, 9] }];
+// Las tablas de precios venían por pares (6-8, 10-12…): cada talla suelta arranca con el precio de su par
+const unDup = a => a.flatMap(v => [v, v]);
 const UN_COLEGIOS = { Normal: 'Normal', Industrial: 'Industrial' };
 const UN_TIPOS = ['fisica', 'nina', 'nino'];
 const UN_TIPO = {
@@ -8509,7 +8517,7 @@ const UN_TIPO = {
   nina:   { nombre: 'Diario niña',      corto: 'Diario niña', para: 'Niña' },
   nino:   { nombre: 'Diario niño',      corto: 'Diario niño', para: 'Niño' },
 };
-const UN_NUL = [null, null, null, null, null];
+const UN_NUL = [null, null, null, null, null, null, null, null, null, null];
 // Precios de venta de las tablas "Precios de venta Normal / Industrial" (tallas 6-8, 10-12, 14-16, S-M, L-XL)
 const UN_BASE = {
   Industrial: {
@@ -8530,6 +8538,7 @@ const UN_CONJ = {
   Industrial: { fisica: [137000,145000,154000,163000,172000], nina: [113000,120000,126000,138000,147000], nino: [109000,113000,117000,123000,128000] },
   Normal:     { fisica: [114000,120000,127000,135000,144000], nina: [117000,123000,129000,138000,143000], nino: [111000,115000,120000,126000,130000] },
 };
+for(const col in UN_BASE) for(const t in UN_BASE[col]){ for(const p in UN_BASE[col][t]) if(UN_BASE[col][t][p].length === 5) UN_BASE[col][t][p] = unDup(UN_BASE[col][t][p]); UN_CONJ[col][t] = unDup(UN_CONJ[col][t]); }
 const UN_CONJ_NAME = 'Conjunto';
 const UN_ESTADOS = { apartado: 'Apartado', entregado: 'Entregado', cancelado: 'Cancelado' };
 
@@ -8546,7 +8555,7 @@ function unFoto(col, tipo){ return `uniformes/${col.toLowerCase()}-${tipo}.jpg`;
 function unPrendas(col, tipo){ return Object.keys(UN_BASE[col][tipo]); }
 function unConjPrendas(col, tipo){ return unPrendas(col, tipo).filter(p => !/gala/i.test(p)); }
 function unTalla(tipo, prenda, i){
-  if(tipo === 'nino' && prenda === 'Pantalón' && i >= 3) return ['28 - 30', '32 - 34'][i - 3];   // pantalón de niño en tallas grandes va por cintura
+  if(tipo === 'nino' && prenda === 'Pantalón' && i >= 6) return ['28', '30', '32', '34'][i - 6];   // pantalón de niño en tallas grandes va por cintura
   return UN_TALLAS[i];
 }
 function unNum(v){ return Math.max(0, parseInt(String(v ?? '').replace(/[^0-9]/g, ''), 10) || 0); }
@@ -8569,7 +8578,7 @@ function unPrecio(col, tipo, prenda){
 function unSetPrecio(col, tipo, prenda, campo, i, valor){
   const c = unCfg(), k = `${col}|${tipo}|${prenda}`;
   c.precios[k] = c.precios[k] || {};
-  c.precios[k][campo] = c.precios[k][campo] || [null, null, null, null, null];
+  c.precios[k][campo] = c.precios[k][campo] || UN_TALLAS.map(() => null);
   c.precios[k][campo][i] = valor;
 }
 // Prendas que salen del inventario por una línea del pedido (el conjunto = todas sus prendas)
@@ -8608,6 +8617,26 @@ function unItemLabel(it){ return it.prenda === UN_CONJ_NAME ? `Conjunto ${UN_TIP
 function unLoadLocal(){
   try{ unDocs = JSON.parse(localStorage.getItem(UN_KEY) || '[]'); }catch{ unDocs = []; }
   if(!Array.isArray(unDocs)) unDocs = [];
+}
+// Antes las tallas iban por pares (5): se pasan a tallas sueltas (10). La talla vieja queda en la primera del par (6-8 → 6).
+function unMigrarDocs(){
+  unDocs.forEach(d => {
+    let cambio = false;
+    if((d.kind === 'apartado' || d.kind === 'entrada') && d.tv !== 2){
+      (d.items || []).forEach(it => { if(typeof it.talla === 'number') it.talla *= 2; });
+      d.tv = 2; cambio = true;
+    }
+    if(d.kind === 'cfg') Object.values(d.precios || {}).forEach(o => ['venta', 'costo'].forEach(k => { if(Array.isArray(o[k]) && o[k].length === 5){ o[k] = unDup(o[k]); cambio = true; } }));
+    if(cambio) unTouch(d);
+  });
+}
+function unMigrarFacturas(){
+  const mig = (u, obj) => { if(!u || u.tv === 2 || typeof u.talla !== 'number') return false; u.talla *= 2; u.tv = 2; obj.talla = unTalla(u.tipo, u.prenda, u.talla); return true; };
+  let inv = false, prod = false;
+  (typeof invoices !== 'undefined' && Array.isArray(invoices) ? invoices : []).forEach(f => (f.items || []).forEach(it => { if(mig(it.uni, it)) inv = true; }));
+  (typeof currentProducts !== 'undefined' && Array.isArray(currentProducts) ? currentProducts : []).forEach(p => { if(mig(p.uni, p)) prod = true; });
+  if(prod){ saveToLocalStorage(); queueSupabaseSync('products'); }
+  if(inv) saveInvoices();
 }
 function unSaveLocal(){ try{ localStorage.setItem(UN_KEY, JSON.stringify(unDocs)); }catch{ showToast('Error', 'No se pudo guardar en el dispositivo.', 'error'); } }
 function unTouch(d){
@@ -8675,6 +8704,7 @@ async function unPull(){
   cjPutSet(UN_DELETED_KEY, deleted); cjPutSet(UN_SYNCED_KEY, synced);
   const cambio = JSON.stringify(merged) !== JSON.stringify(unDocs);
   unDocs = merged;
+  unMigrarDocs();
   unSaveLocal();
   unSetSync('ok');
   if(unDirty.size) unPush();
@@ -8880,9 +8910,9 @@ function unViewInv(){
 function unViewTipo(){
   const col = un.colegio, t = un.tipo, st = unStock(col);
   const prendas = unPrendas(col, t);
-  const fila = p => {
+  const fila = (p, idx) => {
     const px = unPrecio(col, t, p);
-    return `<tr><td>${p}</td>${UN_TALLAS.map((_, i) => {
+    return `<tr><td>${p}</td>${idx.map(i => {
       const c = unCell(st, t, p, i);
       const cls = c.disp < 0 ? 'neg' : c.disp === 0 ? 'zero' : c.disp <= 2 ? 'low' : 'has';
       const tl = unTalla(t, p, i) !== UN_TALLAS[i] ? `<small>T ${unTalla(t, p, i)}</small>` : '';
@@ -8890,7 +8920,7 @@ function unViewTipo(){
     }).join('')}</tr>`;
   };
   const conjPx = unPrecio(col, t, UN_CONJ_NAME);
-  const conj = `<tr class="conj"><td>Conjunto<small>${unConjPrendas(col, t).length} prendas</small></td>${UN_TALLAS.map((_, i) => {
+  const conj = idx => `<tr class="conj"><td>Conjunto<small>${unConjPrendas(col, t).length} prendas</small></td>${idx.map(i => {
     const n = Math.max(0, unDispLinea(st, col, t, UN_CONJ_NAME, i));
     return `<td><div class="un-cell"><b>${n}</b><small>${conjPx.venta[i] ? cjShort(conjPx.venta[i]) : '—'}</small></div></td>`;
   }).join('')}</tr>`;
@@ -8901,10 +8931,10 @@ function unViewTipo(){
       <div>
         <div class="un-det-title">${UN_TIPO[t].nombre}</div>
         <div class="un-det-sub"><span class="un-pill">${UN_COLEGIOS[col]}</span><span class="un-pill gray">${UN_TIPO[t].para}</span></div>
-        <div class="un-matrix-wrap"><table class="un-matrix"><colgroup><col class="c0">${UN_TALLAS.map(() => '<col>').join('')}</colgroup>
-          <thead><tr><th>Prenda</th>${UN_TALLAS.map(x => `<th>${x}</th>`).join('')}</tr></thead>
-          <tbody>${prendas.map(fila).join('')}${conj}</tbody>
-        </table></div>
+        ${UN_GRUPOS.map(g => `<div class="un-mx-grp">${g.nombre}</div><div class="un-matrix-wrap"><table class="un-matrix"><colgroup><col class="c0">${g.idx.map(() => '<col>').join('')}</colgroup>
+          <thead><tr><th>Prenda</th>${g.idx.map(i => `<th>${UN_TALLAS[i]}</th>`).join('')}</tr></thead>
+          <tbody>${prendas.map(p => fila(p, g.idx)).join('')}${conj(g.idx)}</tbody>
+        </table></div>`).join('')}
         <div class="un-legend">
           <span><i style="background:var(--u-soft)"></i>Disponibles</span>
           <span><i style="background:#FFF6DE"></i>Quedan pocas</span>
@@ -9027,7 +9057,7 @@ function unRenderCarga(first){
     const px = unPrecio(col, t, p);
     const qty = UN_TALLAS.map((_, i) => { const n = unCarga.qty[`${t}|${p}|${i}`] || ''; return `<td><input inputmode="numeric" aria-label="${p} talla ${unTalla(t, p, i)}" class="${n ? 'filled' : ''}" value="${n}" oninput="unCargaQty(this,'${t}','${p}',${i})"></td>`; }).join('');
     const cost = UN_TALLAS.map((_, i) => { const k = `${t}|${p}|${i}`; const v = unCarga.costo[k] ?? px.costo[i]; return `<td><input class="money" inputmode="numeric" aria-label="Costo ${p} talla ${unTalla(t, p, i)}" placeholder="costo" value="${v ? Number(v).toLocaleString('es-CO') : ''}" oninput="unFmtIn(this);unCarga.costo['${k}']=unNum(this.value)||null;unCargaFoot()"></td>`; }).join('');
-    const tallasEsp = t === 'nino' && p === 'Pantalón' ? '<small>S-M = 28-30 · L-XL = 32-34</small>' : '';
+    const tallasEsp = t === 'nino' && p === 'Pantalón' ? '<small>S = 28 · M = 30 · L = 32 · XL = 34</small>' : '';
     return `<tr class="sep"><td>${p}${tallasEsp}</td>${qty}</tr><tr><td><small>Costo c/u</small></td>${cost}</tr>`;
   }).join('');
   const html = `
@@ -9073,7 +9103,7 @@ function unSaveCarga(){
   let cfgCambio = false;
   Object.entries(unCarga.costo).forEach(([k, v]) => { if(v){ const [t, p, i] = k.split('|'); unSetPrecio(col, t, p, 'costo', Number(i), v); cfgCambio = true; } });
   if(cfgCambio) unTouch(unCfg());
-  const doc = { id: cjUid('une'), kind: 'entrada', colegio: col, fecha: unCarga.fecha || cjToday(), ref: unCarga.ref.trim(), items, createdAt: new Date().toISOString() };
+  const doc = { id: cjUid('une'), tv: 2, kind: 'entrada', colegio: col, fecha: unCarga.fecha || cjToday(), ref: unCarga.ref.trim(), items, createdAt: new Date().toISOString() };
   unDocs.push(doc);
   unTouch(doc);
   unCloseSheet();
@@ -9122,7 +9152,9 @@ function unProdInfo(col, tipo, prenda, i){
 function unInvoices(col){ return (typeof invoices !== 'undefined' && Array.isArray(invoices) ? invoices : []).filter(inv => inv && inv.uniformes === col); }
 function unInvUnits(inv){ return (inv.items || []).reduce((s, it) => s + (Number(it.qty) || 0), 0); }
 function unOnInvoicesChanged(){
-  if(typeof un === 'undefined' || !un.open) return;
+  if(typeof un === 'undefined') return;
+  if(!unOnInvoicesChanged.mig){ unOnInvoicesChanged.mig = true; try{ unMigrarFacturas(); }finally{ unOnInvoicesChanged.mig = false; } }
+  if(!un.open) return;
   clearTimeout(unOnInvoicesChanged.t);
   unOnInvoicesChanged.t = setTimeout(() => {
     const ov = document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)');
@@ -9244,7 +9276,7 @@ function unFxCommit(paraTodos){
     items: [], status: 'pending', createdAt: now, uniformes: col };
   unFx.lines.forEach((l, k) => {
     const info = unProdInfo(col, l.tipo, l.prenda, l.talla);
-    const uni = { colegio: col, tipo: l.tipo, prenda: l.prenda, talla: l.talla };
+    const uni = { colegio: col, tipo: l.tipo, prenda: l.prenda, talla: l.talla, tv: 2 };
     const prod = { id: `PROD_${Date.now()}_${k}_${Math.floor(Math.random() * 9999)}`, tipo: 'variation', ...info, cantidad: l.cant,
       precioCompra: l.costo, precioVenta: l.venta, fechaCreacion: now, categoria: generateCategory(info.descripcion, info.genero), uni };
     currentProducts.push(prod);
@@ -9292,17 +9324,17 @@ function unRenderPrecios(first){
   const col = un.colegio, t = unPx.tipo;
   const fila = (p, label) => {
     const px = unPrecio(col, t, p);
-    const ins = campo => UN_TALLAS.map((_, i) => `<td><input class="money" inputmode="numeric" aria-label="${campo} ${label} talla ${UN_TALLAS[i]}" placeholder="—" value="${px[campo][i] ? Number(px[campo][i]).toLocaleString('es-CO') : ''}" onchange="unFmtIn(this);unPxSet('${t}','${p}','${campo}',${i},this.value)" oninput="unFmtIn(this)"></td>`).join('');
-    return `<tr class="sep"><td>${label}</td>${ins('venta')}</tr>${p === UN_CONJ_NAME ? '' : `<tr><td><small>Costo</small></td>${ins('costo')}</tr>`}`;
+    const ins = (campo, idx) => idx.map(i => `<td><input class="money" inputmode="numeric" aria-label="${campo} ${label} talla ${UN_TALLAS[i]}" placeholder="—" value="${px[campo][i] ? Number(px[campo][i]).toLocaleString('es-CO') : ''}" onchange="unFmtIn(this);unPxSet('${t}','${p}','${campo}',${i},this.value)" oninput="unFmtIn(this)"></td>`).join('');
+    return idx => `<tr class="sep"><td>${label}</td>${ins('venta', idx)}</tr>${p === UN_CONJ_NAME ? '' : `<tr><td><small>Costo</small></td>${ins('costo', idx)}</tr>`}`;
   };
   const html = `
     <h4><i data-lucide="tag"></i>Precios y costos</h4>
     <div class="un-h-sub">${UN_COLEGIOS[col]} · precio de venta (arriba) y costo (abajo) por talla. Los cambios se guardan solos.</div>
     ${unTipoChips(t, 'unPxTipo')}
-    <div class="un-mx-scroll"><table class="un-emx">
-      <thead><tr><th>Venta / costo</th>${UN_TALLAS.map(x => `<th>${x}</th>`).join('')}</tr></thead>
-      <tbody>${unPrendas(col, t).map(p => fila(p, p)).join('')}${fila(UN_CONJ_NAME, 'Conjunto')}</tbody>
-    </table></div>
+    ${UN_GRUPOS.map(g => `<div class="un-mx-grp">${g.nombre}</div><div class="un-mx-scroll"><table class="un-emx">
+      <thead><tr><th>Venta / costo</th>${g.idx.map(i => `<th>${UN_TALLAS[i]}</th>`).join('')}</tr></thead>
+      <tbody>${unPrendas(col, t).map(p => fila(p, p)(g.idx)).join('')}${fila(UN_CONJ_NAME, 'Conjunto')(g.idx)}</tbody>
+    </table></div>`).join('')}
     <div class="un-hint"><i data-lucide="info"></i>El conjunto completo trae: ${unConjPrendas(col, t).join(', ').toLowerCase()}.</div>
     <div class="un-actions"><button class="un-btn primary" onclick="unCloseSheet();unRender()"><i data-lucide="check"></i>Listo</button></div>`;
   if(first) unOpenSheet(html, { wide: true }); else unReplaceSheet(html);
@@ -9395,7 +9427,7 @@ function unSaveAp(){
     doc = unDocs.find(d => d.id === data.id);
     Object.assign(doc, data);
   } else {
-    doc = { ...data, id: cjUid('una'), kind: 'apartado', createdAt: new Date().toISOString() };
+    doc = { ...data, tv: 2, id: cjUid('una'), kind: 'apartado', createdAt: new Date().toISOString() };
     if(abonoIni) doc.abonos = [{ id: cjUid('ab'), fecha: cjToday(), valor: abonoIni }];
     unDocs.push(doc);
   }
@@ -9468,7 +9500,7 @@ function unDelAp(id){
   unConfirm('¿Eliminar este apartado?', 'Se borra del todo (también sus abonos).', async () => { await unDeleteDoc(id); unRender(); showToast('Apartado eliminado', '', 'info'); });
 }
 
-function initUniformes(){ unLoadLocal(); }
+function initUniformes(){ unLoadLocal(); unMigrarDocs(); try{ unMigrarFacturas(); }catch(e){ console.warn(e); } }
 
 // ── Abrir / cerrar / navegar (con botón atrás del celular) ──
 function openCaja(){
