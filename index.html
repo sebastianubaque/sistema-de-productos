@@ -1771,6 +1771,10 @@
     .un-love-card b { font-size: 22px; font-weight: 800; color: #17172B; letter-spacing: -0.01em; }
     .un-love-card small { font-size: 12.5px; font-weight: 600; color: #6B6B85; display: inline-flex; align-items: center; gap: 5px; }
     .un-love-card small svg { width: 14px; height: 14px; color: #8B5A2B; }
+    .un-love-card b { transition: opacity .18s ease, transform .18s ease; }
+    .un-love-card b.swap { opacity: 0; transform: translateY(-8px); }
+    .un-love-card b.in { animation: unLoveTxt 0.45s cubic-bezier(.2,1.4,.4,1) both; }
+    @keyframes unLoveTxt { from { opacity: 0; transform: translateY(10px) scale(0.9); } }
     @keyframes unLoveBg { from { opacity: 0; } }
     @keyframes unLoveBgOut { to { opacity: 0; } }
     @keyframes unLovePop { from { opacity: 0; transform: translateY(14px) scale(0.85); } }
@@ -1980,16 +1984,16 @@
     .un-ap-thumbs img { width: 26px; height: 34px; object-fit: contain; background: #F6F7FB; border-radius: 8px; padding: 2px; }
     .un-ap-thumbs span { font-size: 11.5px; color: var(--u-ink2); margin-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
     .un-ap-money .saldo { text-align: right; }
-    .un-fxs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .un-fx { border: 1px solid var(--u-line); background: var(--u-card); border-radius: 18px; padding: 12px; text-align: left; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .un-fx-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
-    .un-fx-num { font: 700 11.5px 'Space Grotesk', sans-serif; letter-spacing: .05em; padding: 3px 8px; border-radius: 8px; background: var(--u-soft); color: var(--u-c); }
-    .un-fx b { font-size: 14px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .un-fx small { font-size: 11.5px; color: var(--u-ink2); }
-    .un-fx-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
-    .un-fx-thumbs { display: flex; gap: 3px; }
-    .un-fx-thumbs img { width: 22px; height: 28px; object-fit: contain; background: #F6F7FB; border-radius: 6px; }
-    .un-fx-tot { font-weight: 800; font-size: 14px; }
+    .un-fxs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .un-fx { border: 1px solid var(--u-line); background: var(--u-card); border-radius: 20px; padding: 16px 18px; text-align: left; display: flex; flex-direction: column; gap: 5px; min-width: 0; width: 100%; }
+    .un-fx-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .un-fx-num { font: 700 12.5px 'Space Grotesk', sans-serif; letter-spacing: .05em; padding: 4px 10px; border-radius: 8px; background: var(--u-soft); color: var(--u-c); }
+    .un-fx b { font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+    .un-fx small { font-size: 13px; color: var(--u-ink2); }
+    .un-fx-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--u-line); }
+    .un-fx-thumbs { display: flex; gap: 6px; }
+    .un-fx-thumbs img { width: 32px; height: 40px; object-fit: contain; background: #F6F7FB; border-radius: 8px; border: 1px solid var(--u-line); }
+    .un-fx-tot { font: 800 19px 'Space Grotesk', sans-serif; }
     .un-chg { color: var(--u-c); font-weight: 800; }
     .un-chglist { margin: 0 0 12px 18px; font-size: 13.5px; line-height: 1.7; }
     .un-code { font-family: 'Space Grotesk', monospace; font-weight: 700; color: var(--u-c); }
@@ -8904,10 +8908,15 @@ function unLoveOpen(){
   ov.innerHTML = '<div class="un-love-card"><span class="un-love-heart"><i data-lucide="heart"></i></span><b>Tú me encantas</b><small><i data-lucide="coffee"></i>mi tinto</small></div>';
   document.body.appendChild(ov);
   if(window.lucide) lucide.createIcons();
-  let done = false;
-  const go = () => { if(done) return; done = true; clearTimeout(t); ov.classList.add("out"); setTimeout(() => { ov.remove(); openUniformes(); }, 260); };
-  const t = setTimeout(go, 1300);
-  ov.addEventListener("click", go);
+  let paso = 0, t;
+  const go = () => { if(paso === 2) return; paso = 2; clearTimeout(t); ov.classList.add("out"); setTimeout(() => { ov.remove(); openUniformes(); }, 260); };
+  // Segundo mensaje: "y muchoooo"
+  const mas = () => { if(paso) return; paso = 1; clearTimeout(t);
+    const card = ov.querySelector(".un-love-card"), b = card.querySelector("b"), h = card.querySelector(".un-love-heart");
+    b.classList.add("swap"); setTimeout(() => { b.textContent = "y muchoooo"; b.classList.remove("swap"); b.classList.add("in"); h.style.animation = "none"; void h.offsetWidth; h.style.animation = ""; }, 180);
+    t = setTimeout(go, 1500); };
+  t = setTimeout(mas, 1300);
+  ov.addEventListener("click", () => paso ? go() : mas());
 }
 function openUniformes(){
   un.open = true; un.tipo = null;
