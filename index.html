@@ -2180,6 +2180,15 @@
     .un-item b { display: block; font-size: 13.5px; }
     .un-item small { display: block; font-size: 11.5px; color: var(--u-ink2); }
     .un-item .amt { font-weight: 700; font-size: 14px; white-space: nowrap; }
+    .un-item.ed { flex-wrap: wrap; row-gap: 8px; }
+    .un-item.ed > div.nm { flex: 1 1 140px; }
+    .un-item.ed > .un-item-ctl { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; justify-content: space-between; padding-top: 8px; border-top: 1px dashed var(--u-line); }
+    .un-item-ctl .un-step button { width: 36px; height: 36px; font-size: 18px; }
+    .un-item-ctl .un-step input { width: 38px; font-size: 15px; }
+    .un-item-ctl .pv { width: 110px; height: 38px; padding: 0 10px; font-size: 14px; font-weight: 700; border: 1.5px solid var(--u-line); border-radius: 12px; background: #FAFAFD; color: var(--u-ink); outline: none; }
+    .un-item-ctl .pv:focus { border-color: var(--u-c); }
+    .un-item-ctl .amt { margin-left: auto; min-width: 92px; text-align: right; }
+    @media (min-width: 700px){ .un-item.ed { flex-wrap: nowrap; } .un-item.ed > div.nm { flex: 1 1 auto; } .un-item.ed > .un-item-ctl { flex: 0 0 auto; border-top: none; padding-top: 0; } }
     .un-x { width: 36px; height: 36px; border-radius: 10px; border: none; background: #F3F4F8; display: flex; align-items: center; justify-content: center; color: var(--u-ink2) !important; flex-shrink: 0; }
     .un-x svg { width: 16px; height: 16px; }
     .un-total { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 16px; background: var(--u-soft); color: var(--u-c); font-weight: 700; margin-bottom: 12px; }
@@ -9748,6 +9757,18 @@ function unOpenFactura(tipo){
   unFx = { colegio: un.colegio, name: '', fecha: cjToday(), lines: [], sel: { tipo: tipo || un.tipo || 'fisica', prenda: UN_CONJ_NAME, talla: null, cant: 1, venta: null } };
   unRenderFactura(true);
 }
+function unOpenFacturaEditar(id){
+  const inv = (invoices || []).find(i => i.id === id); if(!inv) return;
+  const lines = [];
+  (inv.items || []).forEach(it => { const x = it.uni; if(!x) return;
+    lines.push({ tipo: x.tipo, prenda: x.prenda, talla: x.talla, cant: Number(it.qty) || 0, venta: Number(it.precioVenta) || 0, costo: (Number(it.precioVenta) || 0) - unGan(Number(it.precioVenta) || 0), productId: it.productId }); });
+  const t0 = lines[0] ? lines[0].tipo : 'fisica';
+  unFx = { editId: inv.id, number: inv.number, colegio: inv.uniformes, name: inv.name || '', fecha: inv.date || cjToday(), lines, sel: { tipo: t0, prenda: UN_CONJ_NAME, talla: null, cant: 1, venta: null } };
+  unRenderFactura(false);
+  const ov = document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)'); if(ov){ delete ov.dataset.fx; [ov, ...ov.querySelectorAll('*')].forEach(e => { if(e.scrollTop) e.scrollTop = 0; }); }
+}
+function unFxLineCant(k, v){ const l = unFx.lines[k]; if(!l) return; v = Math.max(0, Math.round(Number(v) || 0)); if(v === 0){ unFxDel(k); return; } l.cant = v; unRenderFactura(false); }
+function unFxLineVenta(k, el){ const l = unFx.lines[k]; if(!l) return; const v = unNum(el.value); if(!v){ el.value = Number(l.venta).toLocaleString('es-CO'); return; } l.venta = v; l.costo = v - unGan(v); unRenderFactura(false); }
 function unFxDefaults(){
   const s = unFx.sel, col = unFx.colegio;
   if(s.talla == null) return { venta: null, gan: null };
@@ -9779,17 +9800,20 @@ function unRenderFactura(first){
   const lines = unFx.lines.map((l, k) => {
     const base = unPrecio(col, l.tipo, l.prenda).venta[l.talla];
     const cambio = base != null && l.venta !== base;
-    return `<div class="un-item"><img src="${unFoto(col, l.tipo)}" alt=""><div><b>${l.cant}× ${l.prenda}</b><small>${UN_TIPO[l.tipo].corto} · talla ${unTalla(l.tipo, l.prenda, l.talla)} · venta <span class="${cambio ? 'un-chg' : ''}">${unMoney(l.venta)}</span> · ganancia ${unMoney(unGan(l.venta))}</small></div><span class="amt">${unMoney(l.venta * l.cant)}</span><button type="button" class="un-x" aria-label="Quitar" onclick="unFxDel(${k})"><i data-lucide="x"></i></button></div>`;
+    return `<div class="un-item ed"><img src="${unFoto(col, l.tipo)}" alt=""><div class="nm"><b>${l.prenda} · talla ${unTalla(l.tipo, l.prenda, l.talla)}</b><small>${UN_TIPO[l.tipo].corto} · ganancia <span class="${cambio ? 'un-chg' : ''}">${unMoney(unGan(l.venta) * l.cant)}</span></small></div>
+      <div class="un-item-ctl"><div class="un-step"><button type="button" onclick="unFxLineCant(${k},${l.cant - 1})" aria-label="Menos">−</button><input inputmode="numeric" aria-label="Cantidad" value="${l.cant}" onchange="unFxLineCant(${k},unNum(this.value))"><button type="button" onclick="unFxLineCant(${k},${l.cant + 1})" aria-label="Más">+</button></div>
+      <input class="pv${cambio ? ' un-chg' : ''}" inputmode="numeric" aria-label="Precio de venta c/u" value="${Number(l.venta).toLocaleString('es-CO')}" oninput="unFmtIn(this)" onchange="unFxLineVenta(${k},this)">
+      <span class="amt">${unMoney(l.venta * l.cant)}</span><button type="button" class="un-x" aria-label="Quitar" onclick="unFxDel(${k})"><i data-lucide="x"></i></button></div></div>`;
   }).join('');
   const u = unFx.lines.reduce((a, l) => a + l.cant, 0), tot = unFx.lines.reduce((a, l) => a + l.cant * l.venta, 0), totGan = unFx.lines.reduce((a, l) => a + l.cant * unGan(l.venta), 0);
   const html = `
-    <h4><i data-lucide="receipt"></i>Nueva factura · ${UN_COLEGIOS[col]}</h4>
+    <h4><i data-lucide="${unFx.editId ? 'pencil' : 'receipt'}"></i>${unFx.editId ? `Editar factura #${String(unFx.number).padStart(4, '0')}` : 'Nueva factura'} · ${UN_COLEGIOS[col]}</h4>
     <div class="un-h-sub">Se guarda en Facturas con la etiqueta <b>Uniformes</b>. La ganancia se calcula sola: <b>15% del precio de venta</b>.</div>
     <div class="un-grid2">
       <div class="un-field"><label for="unFxName">Nombre de la factura</label><input id="unFxName" class="un-input" placeholder="UNIFORMES ${col.toUpperCase()}" value="${unEsc(unFx.name)}" oninput="unFx.name=this.value"></div>
       <div class="un-field"><label for="unFxFecha">Fecha</label><input id="unFxFecha" type="date" class="un-input" value="${unFx.fecha}" onchange="unFx.fecha=this.value"></div>
     </div>
-    <div class="un-lbl" style="margin:4px 0 8px">Agregar prendas</div>
+    <div class="un-lbl" style="margin:4px 0 8px">${unFx.editId ? 'Agregar más prendas' : 'Agregar prendas'}</div>
     <div class="un-builder">
       ${unTipoChips(s.tipo, 'unFxTipo')}
       <div class="un-chips un-prendas">${prendaChips}</div>
@@ -9804,7 +9828,7 @@ function unRenderFactura(first){
     </div>
     ${lines ? `<div class="un-items">${lines}</div>` : ''}
     <div class="un-total"><span>${u} prenda${u !== 1 ? 's' : ''} · venta total<small>Ganancia ${unMoney(totGan)} · inversión ${unMoney(tot - totGan)}</small></span><b>${unMoney(tot)}</b></div>
-    <div class="un-actions"><button class="un-btn" onclick="unCloseSheet()">Cancelar</button><button class="un-btn primary" ${unFx.lines.length ? '' : 'disabled'} onclick="unFxSave()"><i data-lucide="check"></i>Crear factura</button></div>`;
+    <div class="un-actions"><button class="un-btn" onclick="${unFx.editId ? `unOpenFxDetalle('${unFx.editId}',true)` : 'unCloseSheet()'}">Cancelar</button><button class="un-btn primary" ${unFx.lines.length ? '' : 'disabled'} onclick="unFxSave()"><i data-lucide="check"></i>${unFx.editId ? 'Guardar cambios' : 'Crear factura'}</button></div>`;
   if(first) unOpenSheet(html, { wide: true }); else unReplaceSheet(html);
 }
 function unFxTipo(t){ unFx.sel = { tipo: t, prenda: UN_CONJ_NAME, talla: unFx.sel.talla, cant: 1, venta: null }; unRenderFactura(false); }
@@ -9850,6 +9874,7 @@ function unFxCommit(paraTodos){
     currentProducts.forEach(p => { const u = p.uni; if(u && u.colegio === col && u.tipo === l.tipo && u.prenda === l.prenda && u.talla === l.talla){ p.precioVenta = l.venta; p.precioCompra = l.venta - unGan(l.venta); } });
   });
   if(paraTodos) unTouch(unCfg());
+  if(unFx.editId){ unFxGuardarEdicion(); return; }
   const now = new Date().toISOString();
   const inv = { id: `INV_${Date.now()}`, number: invoiceCounter++, name: (unFx.name.trim() || `UNIFORMES ${col}`).toUpperCase(), date: unFx.fecha || localISODate(),
     items: [], status: 'pending', createdAt: now, uniformes: col };
@@ -9871,6 +9896,41 @@ function unFxCommit(paraTodos){
   unRender();
   SFX.create && SFX.create();
   showToast('Factura creada', `#${String(inv.number).padStart(4, '0')} ${inv.name} · ${unInvUnits(inv)} prendas`, 'success');
+}
+// Guarda los cambios de una factura existente: actualiza sus ítems y los productos ligados
+function unFxGuardarEdicion(){
+  const inv = (invoices || []).find(i => i.id === unFx.editId); if(!inv){ unCloseSheet(); return; }
+  const col = unFx.colegio, now = new Date().toISOString();
+  const usados = new Set(), items = [];
+  unFx.lines.forEach((l, k) => {
+    const info = unProdInfo(col, l.tipo, l.prenda, l.talla);
+    const uni = { colegio: col, tipo: l.tipo, prenda: l.prenda, talla: l.talla, tv: 2 };
+    const costo = l.venta - unGan(l.venta);
+    let prod = l.productId && !usados.has(l.productId) ? currentProducts.find(p => p.id === l.productId) : null;
+    if(prod){ Object.assign(prod, info, { cantidad: l.cant, precioCompra: costo, precioVenta: l.venta, uni, categoria: generateCategory(info.descripcion, info.genero) }); }
+    else { prod = { id: `PROD_${Date.now()}_${k}_${Math.floor(Math.random() * 9999)}`, tipo: 'variation', ...info, cantidad: l.cant, precioCompra: costo, precioVenta: l.venta, fechaCreacion: now, categoria: generateCategory(info.descripcion, info.genero), uni };
+      currentProducts.push(prod); }
+    usados.add(prod.id);
+    items.push({ productId: prod.id, ...info, precioCompra: costo, precioVenta: l.venta, qty: l.cant, uni: { ...uni } });
+  });
+  // productos de líneas que se quitaron
+  const quitados = (inv.items || []).map(it => it.productId).filter(id => id && !usados.has(id));
+  if(quitados.length){ currentProducts = currentProducts.filter(p => !quitados.includes(p.id));
+    quitados.forEach(id => { try{ deleteFromSupabase(SUPABASE_TABLES.products, id, 'products').catch(() => {}); }catch{} }); }
+  inv.items = items;
+  inv.name = (unFx.name.trim() || `UNIFORMES ${col}`).toUpperCase();
+  inv.date = unFx.fecha || inv.date;
+  inv.updatedAt = now;
+  filteredProducts = [...currentProducts];
+  saveToLocalStorage();
+  queueSupabaseSync('products');
+  saveInvoices();
+  try{ updateProductsDisplay(); updateCounter(); populateFilterOptions(); updateStats(); refreshAllInvoiceBars(); renderInvoices(); }catch(e){ console.warn(e); }
+  const id = inv.id;
+  unFx = null;
+  unOpenFxDetalle(id, true);
+  unRender();
+  showToast('Factura actualizada', `#${String(inv.number).padStart(4, '0')} ${inv.name} · ${unInvUnits(inv)} prendas`, 'success');
 }
 function unOpenFxDetalle(id, refresh){
   const inv = (invoices || []).find(i => i.id === id); if(!inv){ if(refresh) unCloseSheet(); return; }
@@ -9904,7 +9964,7 @@ function unOpenFxDetalle(id, refresh){
     <div class="un-h-sub">#${String(inv.number).padStart(4, '0')} · ${UN_COLEGIOS[col] || ''} · ${dd.d} ${unDay(inv.date).m} ${dd.y} · ${u} prenda${u !== 1 ? 's' : ''}</div>
     <div class="un-kv"><div><small>Venta</small><b>${unMoney(venta)}</b></div><div><small>Inversión</small><b>${unMoney(venta - gan)}</b></div><div class="g"><small>Ganancia 15%</small><b>${unMoney(gan)}</b></div></div>
     <div class="un-fxis">${items}</div>
-    <div class="un-actions" style="margin-top:8px"><button class="un-btn" onclick="openInvoiceDetail('${inv.id}')"><i data-lucide="list"></i>Editar en Facturas</button><button class="un-btn danger" onclick="unCloseSheet();deleteInvoice('${inv.id}')"><i data-lucide="trash-2"></i>Eliminar</button></div>`;
+    <div class="un-actions" style="margin-top:8px"><button class="un-btn" onclick="unOpenFacturaEditar('${inv.id}')"><i data-lucide="pencil"></i>Editar factura</button><button class="un-btn danger" onclick="unCloseSheet();deleteInvoice('${inv.id}')"><i data-lucide="trash-2"></i>Eliminar</button></div>`;
   const ov = refresh ? (unReplaceSheet(html), document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)')) : unOpenSheet(html, { wide: true });
   if(ov) ov.dataset.fx = inv.id;
 }
