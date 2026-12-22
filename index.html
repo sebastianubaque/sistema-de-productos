@@ -1329,6 +1329,7 @@
     .ivc-actions .inv-btn { flex: 1; min-height: 40px; font-size: 12.5px; }
     .ivc-opts { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 40px; gap: 8px; }
     .ivc-opts.uni { grid-template-columns: minmax(0,1fr) 40px; }
+    .ivc-actions.uni { display: grid; grid-template-columns: minmax(0,1fr) 44px; gap: 8px; }
     .ivc-opts .inv-tg, .ivc-opts .inv-btn { min-height: 36px; font-size: 11.5px; }
     @media (min-width: 1024px) { #page-invoices { max-width: 1400px; } .ivg { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; } }
     .ivc.ivc-new { animation: ivcIn .4s cubic-bezier(.2,.9,.3,1) both; animation-delay: var(--d, 0ms); }
@@ -1601,6 +1602,129 @@
       transition-delay: 0.1s, 0.1s, 0s;
     }
     .fab-uni i, .fab-uni svg { width: 23px; height: 23px; color: #fff; }
+    #uniApp.sc-reg { --u-c: #2F5BD3; --u-c2: #1B2F7A; --u-soft: #E8EEFD; --u-glow: rgba(47,91,211,0.30); }
+    #uniApp.sc-reg .un-school { display: none; }
+    #uniApp .un-dock-add { transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), opacity 0.25s ease, background 0.3s; }
+    #uniApp.sc-reg .un-dock-add { transform: scale(0.3); opacity: 0; pointer-events: none; }
+    .un-input.un-ro { display: flex; align-items: center; background: var(--u-soft); border-color: transparent; color: var(--u-c); font-weight: 800; }
+    .un-total small { display: block; font-size: 12px; font-weight: 600; color: var(--u-ink3); margin-top: 2px; }
+    .un-emx tr.gan-row td { font-size: 11.5px; font-weight: 700; color: #0E8A5F; text-align: center; padding-bottom: 8px; }
+    .un-emx tr.gan-row td:first-child { text-align: left; color: var(--u-ink3); }
+    .un-pagos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .un-pago { border: 1.5px solid var(--u-line); background: #fff; border-radius: 999px; min-height: 40px; padding: 0 13px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; color: var(--u-ink) !important; box-shadow: 0 1px 2px rgba(23,23,43,0.06), 0 3px 10px rgba(23,23,43,0.05); transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s; }
+    .un-pago svg { width: 16px; height: 16px; }
+    .un-pago.on { background: var(--u-c); border-color: var(--u-c); color: #fff !important; box-shadow: 0 6px 16px var(--u-glow); }
+    .un-pago:active { transform: scale(0.96); }
+    .un-pago-tag { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--u-soft); color: var(--u-ink2); font-weight: 700; font-size: 11px; vertical-align: middle; }
+    .un-pago-tag svg { width: 12px; height: 12px; }
+    /* Registros */
+    .un-r-head { display: flex; align-items: flex-end; justify-content: space-between; margin: 2px 2px 10px; }
+    .un-r-title { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .un-r-sub { font-size: 13px; color: var(--u-ink3); }
+    .un-r-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; vertical-align: middle; margin-right: 6px; }
+    .un-r-dot.nor { background: #EF5A6F; } .un-r-dot.ind { background: #0E6B3B; }
+    .un-r-grid { display: grid; gap: 12px; grid-template-columns: minmax(0,1fr); }
+    @media (min-width: 900px) { .un-r-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .un-r-card.wide { grid-column: 1 / -1; } }
+    .un-r-hero { display: flex; flex-direction: column; border-radius: 24px; padding: 18px; color: #fff; background: linear-gradient(135deg, #2F5BD3, #1B2F7A); box-shadow: 0 14px 30px rgba(47,91,211,0.30); }
+    .un-r-hero small { font-size: 13px; opacity: 0.85; }
+    .un-r-hero .big { font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin: 2px 0 14px; }
+    @media (min-width: 900px) { .un-r-hero .big { font-size: 46px; } }
+    .un-r-split { margin-top: auto; display: flex; gap: 2px; height: 12px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,0.15); }
+    .un-r-split span { min-width: 4px; transition: flex 0.6s cubic-bezier(.2,.8,.2,1); }
+    .un-r-split .nor { background: #EF5A6F; } .un-r-split .ind { background: #3DBB7A; } .un-r-split .none { flex: 1; min-width: 0; }
+    .un-r-hero .un-r-legend { color: #fff; margin-top: 10px; }
+    .un-r-hero .un-r-dot.ind { background: #3DBB7A; }
+    .un-r-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--u-ink2); }
+    .un-r-legend b { font-weight: 800; }
+    .un-r-legend.sm { margin: -4px 0 8px; font-size: 12px; }
+    .un-r-kpis { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .un-r-kpi { background: var(--u-card); border: 1px solid var(--u-line); border-radius: 18px; padding: 12px 13px; min-width: 0; box-shadow: 0 3px 12px rgba(23,23,43,0.05); }
+    .un-r-kpi .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--u-soft); color: var(--u-c); margin-bottom: 8px; }
+    .un-r-kpi .ic svg { width: 17px; height: 17px; }
+    .un-r-kpi small { display: block; font-size: 12px; color: var(--u-ink2); font-weight: 600; }
+    .un-r-kpi b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+    .un-r-kpi em { display: block; font-style: normal; font-size: 11px; color: var(--u-ink3); margin-top: 2px; }
+    .un-r-card { background: var(--u-card); border: 1px solid var(--u-line); border-radius: 22px; padding: 14px; min-width: 0; box-shadow: 0 3px 12px rgba(23,23,43,0.05); }
+    .un-r-ch { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .un-r-ch h3 { font-size: 15.5px; font-weight: 700; }
+    .un-r-ch > span { font-size: 13px; font-weight: 700; color: var(--u-ink2); }
+    .un-r-seg { display: flex; background: #F1F2F7; border-radius: 999px; padding: 3px; }
+    .un-r-seg button { border: none; background: transparent; border-radius: 999px; min-height: 34px; padding: 0 12px; font-size: 12.5px; font-weight: 700; color: var(--u-ink2) !important; transition: background 0.2s, color 0.2s; }
+    .un-r-seg button.on { background: #fff; color: var(--u-ink) !important; box-shadow: 0 2px 8px rgba(23,23,43,0.1); }
+    .un-r-tip { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 12.5px; color: var(--u-ink2); background: #F6F7FB; border-radius: 12px; padding: 8px 10px; margin-bottom: 10px; min-height: 36px; }
+    .un-r-tip b { color: var(--u-ink); font-weight: 800; }
+    .un-r-tip .tot { margin-left: auto; font-weight: 800; color: var(--u-ink); }
+    .un-r-plot { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0,1fr)); gap: 2px; height: 170px; align-items: end; border-bottom: 1px solid var(--u-line); }
+    .un-r-col { height: 100%; border: none; background: transparent; padding: 0 1px 18px; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; position: relative; border-radius: 8px; cursor: pointer; min-width: 0; }
+    .un-r-col::before { content: ''; position: absolute; inset: 0 0 18px; border-radius: 8px; background: transparent; transition: background 0.2s; }
+    .un-r-col.sel::before { background: rgba(47,91,211,0.08); }
+    .un-r-col small { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 10.5px; color: var(--u-ink3); white-space: nowrap; font-weight: 600; }
+    .un-r-col.sel small { color: var(--u-ink); font-weight: 800; }
+    .un-r-stack { position: relative; display: flex; flex-direction: column-reverse; gap: 2px; width: min(100%, 26px); margin: 0 auto; transform-origin: bottom; }
+    .un-r-stack i { display: block; min-height: 2px; background: #EF5A6F; }
+    .un-r-stack i.ind { background: #0E6B3B; }
+    .un-r-stack i:last-child { border-radius: 4px 4px 0 0; }
+    .un-r-col.sel .un-r-stack { filter: drop-shadow(0 4px 8px rgba(23,23,43,0.18)); }
+    .un-r-plot-empty { position: absolute; inset: 0 0 18px; display: grid; place-items: center; font-size: 13px; color: var(--u-ink3); pointer-events: none; }
+    #unBody.un-anim .un-r-stack { animation: unGrow 0.6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(0.15s + var(--i, 0) * 0.018s); }
+    @keyframes unGrow { from { transform: scaleY(0); } }
+    .un-r-merc { display: flex; gap: 16px; align-items: center; }
+    .un-r-ring { position: relative; width: 120px; height: 120px; flex: none; }
+    .un-r-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .un-r-ring circle { fill: none; stroke-width: 11; }
+    .un-r-ring .bg { stroke: #EEF0F6; }
+    .un-r-ring .fg { stroke: #2F5BD3; stroke-linecap: round; stroke-dashoffset: var(--off); transition: stroke-dashoffset 0.8s cubic-bezier(.2,.8,.2,1); }
+    #unBody.un-anim .un-r-ring .fg { animation: unRing 1s cubic-bezier(.2,.8,.2,1) 0.2s both; }
+    @keyframes unRing { from { stroke-dashoffset: 276.5; } }
+    .un-r-ring > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .un-r-ring b { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; line-height: 1; }
+    .un-r-ring b::after { content: '%'; font-size: 14px; margin-left: 1px; }
+    .un-r-ring small { font-size: 10.5px; color: var(--u-ink3); margin-top: 4px; }
+    .un-r-mlist { flex: 1; min-width: 0; display: grid; gap: 12px; }
+    .un-r-mtop { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+    .un-r-mrow small { display: block; font-size: 11.5px; color: var(--u-ink3); margin-top: 4px; }
+    .un-r-track { display: block; height: 10px; border-radius: 999px; background: #EEF0F6; overflow: hidden; }
+    .un-r-track > span { display: block; height: 100%; border-radius: 999px; transform-origin: left; }
+    .un-r-track .nor { background: #EF5A6F; } .un-r-track .ind { background: #0E6B3B; } .un-r-track .pay { background: #2F5BD3; }
+    #unBody.un-anim .un-r-track > span { animation: unGrowX 0.7s cubic-bezier(.2,.8,.2,1) 0.25s both; }
+    @keyframes unGrowX { from { transform: scaleX(0); } }
+    .un-r-hrow { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 7px 0; }
+    .un-r-hrow + .un-r-hrow { border-top: 1px solid #F1F2F7; }
+    .un-r-hrow .lbl { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; min-width: 0; flex-wrap: wrap; }
+    .un-r-hrow .lbl .un-r-dot { margin-right: 0; }
+    .un-r-hrow .lbl svg { width: 16px; height: 16px; color: var(--u-ink2); }
+    .un-r-hrow .lbl em { flex-basis: 100%; font-style: normal; font-size: 11px; font-weight: 600; color: var(--u-ink3); padding-left: 16px; }
+    .un-r-hrow > b { font-size: 13.5px; font-weight: 800; text-align: right; white-space: nowrap; }
+    .un-r-hrow > b small { display: block; font-size: 10.5px; color: var(--u-ink3); font-weight: 600; }
+    .un-r-empty { font-size: 13px; color: var(--u-ink3); padding: 10px 2px; }
+    .un-r-mov { width: 100%; display: flex; align-items: center; gap: 10px; border: none; background: transparent; padding: 8px 2px; text-align: left; border-radius: 12px; color: var(--u-ink) !important; }
+    .un-r-mov + .un-r-mov { border-top: 1px solid #F1F2F7; }
+    .un-r-mov .ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; flex: none; background: #E8EEFD; color: #2F5BD3; }
+    .un-r-mov .ic.venta { background: #E3F4EA; color: #0E6B3B; }
+    .un-r-mov .ic svg { width: 18px; height: 18px; }
+    .un-r-mov .t { flex: 1; min-width: 0; }
+    .un-r-mov .t b { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .un-r-mov .t small { display: block; font-size: 11.5px; color: var(--u-ink3); line-height: 1.35; }
+    .un-r-mov .t .un-r-dot { width: 8px; height: 8px; margin-right: 5px; }
+    .un-r-mov .v { font-size: 14px; font-weight: 800; white-space: nowrap; }
+    .un-r-per { margin-bottom: 12px; }
+    /* Contraste: tarjetas y botones con borde y sombra visibles sobre el fondo */
+    #uniApp :is(.un-card, .un-fx, .un-ap, .un-stat:not(.main), .un-r-kpi, .un-r-card, .un-matrix-wrap, .un-search, .un-school, .un-back-row button, .un-round, .un-sync) { border: 1px solid var(--u-line); box-shadow: var(--u-elev); }
+    #uniApp :is(.un-chip, .un-talla, .un-pago, .un-btn:not(.primary):not(.ok):not(.danger):not(.soft)) { border: 1px solid var(--u-line); box-shadow: 0 1px 2px rgba(20,22,45,0.10), 0 3px 10px rgba(20,22,45,0.08); }
+    #uniApp :is(.un-chip, .un-talla, .un-pago).on { border-color: var(--u-c); box-shadow: 0 6px 16px var(--u-glow); }
+    #uniApp .un-item { border: 1px solid var(--u-line); box-shadow: 0 1px 2px rgba(20,22,45,0.06); }
+    #uniApp .un-builder { border-color: var(--u-line); background: #F3F4F9; }
+    #uniApp .un-input { border-color: var(--u-line); }
+    #uniApp .un-r-track { background: #DEE1EB; }
+    #uniApp .un-r-ring .bg { stroke: #DEE1EB; }
+    #uniApp .un-r-tip { background: #EEF0F6; border: 1px solid #E0E3EC; }
+    #uniApp .un-r-seg { background: #E4E7EF; border: 1px solid #D6DAE5; }
+    #uniApp .un-r-seg button.on { box-shadow: 0 2px 8px rgba(20,22,45,0.16); }
+    #uniApp .un-r-hrow + .un-r-hrow, #uniApp .un-r-mov + .un-r-mov { border-top-color: #E4E6EE; }
+    #uniApp .un-r-plot { border-bottom: 1.5px solid #C9CDDB; background: linear-gradient(to top, transparent calc(25% - 1px), #E6E8EF calc(25% - 1px), #E6E8EF 25%, transparent 25%, transparent calc(50% - 1px), #E6E8EF calc(50% - 1px), #E6E8EF 50%, transparent 50%, transparent calc(75% - 1px), #E6E8EF calc(75% - 1px), #E6E8EF 75%, transparent 75%) 0 0 / 100% calc(100% - 18px) no-repeat; }
+    #uniApp .un-r-col.sel::before { background: rgba(47,91,211,0.12); box-shadow: inset 0 0 0 1px rgba(47,91,211,0.25); }
+    #uniApp .un-r-kpi .ic { box-shadow: inset 0 0 0 1px rgba(47,91,211,0.15); }
+    #uniApp .un-r-split { background: rgba(255,255,255,0.22); }
     .un-love { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; background: rgba(10,14,40,0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: unLoveBg 0.3s ease both; cursor: pointer; }
     .un-love.out { animation: unLoveBgOut 0.28s ease both; }
     .un-love-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 34px 22px; border-radius: 28px; background: #fff; box-shadow: 0 24px 60px rgba(10,14,40,0.35); animation: unLovePop 0.5s cubic-bezier(.2,1.4,.4,1) both; }
@@ -1624,7 +1748,8 @@
     @media (prefers-reduced-motion: reduce) { .fab-uni, .fab-uni.fab-out { transform: none; transition: opacity 0.2s, visibility 0s linear 0.2s; } }
 
     #uniApp {
-      --u-bg: #F3F4F8; --u-card: #FFFFFF; --u-ink: #17172B; --u-ink2: #5C5F76; --u-ink3: #9597AE; --u-line: #E5E6EF;
+      --u-bg: #E6E8F0; --u-card: #FFFFFF; --u-ink: #14152A; --u-ink2: #45485F; --u-ink3: #6A6D85; --u-line: #CFD3E1;
+      --u-elev: 0 1px 2px rgba(20,22,45,0.10), 0 6px 18px rgba(20,22,45,0.09);
       --u-c: #C8102E; --u-c2: #9C0B22; --u-soft: #FDECEF; --u-glow: rgba(200,16,46,0.30); --u-ok: #0E9F6E; --u-warn: #C98A00; --u-bad: #D93636;
       position: fixed; inset: 0; z-index: 1300; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch;
       background: var(--u-bg); color: var(--u-ink); font-family: 'Inter', sans-serif;
@@ -1891,6 +2016,14 @@
     /* Barra: dos pestañas de ancho fijo; la píldora (.un-dock-ind) se mueve con la MISMA curva que las pestañas */
     #uniApp { --dk-on: 158px; --dk-off: 158px; --dk-ease: cubic-bezier(.5,0,.2,1); --dk-t: 0.42s; }
     @media (max-width: 560px) { #uniApp { --dk-on: 134px; --dk-off: 134px; } }
+    .un-dock-bar.tab-reg .un-dock-ind { transform: translateX(calc((var(--dk-off) + 4px) * 2)); }
+    @media (max-width: 560px) {
+      #uniApp { --dk-on: 96px; --dk-off: 96px; }
+      #uniApp .un-dock-bar button { flex-direction: column; padding: 0 4px; min-height: 56px; }
+      #uniApp .un-dock-bar button span { margin: 3px 0 0; font-size: 11px; max-width: none; }
+      #uniApp .un-dock-bar .un-count { top: 2px; right: 10px; }
+    }
+    @media (max-width: 380px) { #uniApp { --dk-on: 86px; --dk-off: 86px; } }
     .un-dock-ind { position: absolute; left: 6px; top: 6px; bottom: 6px; width: var(--dk-on); border-radius: 999px; background: var(--u-c); box-shadow: 0 6px 16px var(--u-glow);
       transform: translateX(0); transition: transform var(--dk-t) var(--dk-ease), background 0.3s ease; will-change: transform; }
     .un-dock-bar.tab-aps .un-dock-ind { transform: translateX(calc(var(--dk-off) + 4px)); }
@@ -5411,6 +5544,7 @@ async function syncLocalToSheets(){
     const existingIds=new Set(existing.map(p=>String(p.ID||'')).filter(Boolean));
     const newP=[],updP=[];
     for(const p of currentProducts){
+      if(p.uni) continue;   // los uniformes no van a Sheets
       const id=String(p.id||'').trim();
       if(!id||!existingIds.has(id)) newP.push(p); else updP.push(p);
     }
@@ -6248,7 +6382,7 @@ function removeProductFromInvoice(invId, idx) {
 function openInvoiceSwitcher() {
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay'; overlay.style.zIndex = '2000';
-  const listHTML = invoices.length ? [...invoices].reverse().map(inv => {
+  const listHTML = invoices.some(i => !i.uniformes) ? [...invoices].filter(i => !i.uniformes).reverse().map(inv => {
     const total = invoiceCost(inv);
     const isActive = inv.id === activeInvoiceId;
     return `
@@ -6621,12 +6755,16 @@ function renderInvoicesList() {
       + '<div class="ivc-top"><span class="ivc-num">#' + String(inv.number).padStart(4, '0') + '</span>'
       + (active ? '<span class="ivc-active"><i data-lucide="zap"></i>Activa</span>' : '')
       + (inv.uniformes ? '<span class="ivc-uni ' + (inv.uniformes === 'Industrial' ? 'ind' : 'nor') + '"><i data-lucide="shirt"></i>Uniformes · ' + esc(inv.uniformes) + '</span>' : '')
-      + '<span class="invoice-badge ' + (sent ? 'sent' : 'pending') + '">' + (sent ? 'Enviada' : 'Pendiente') + '</span></div>'
+      + (inv.uniformes ? '' : '<span class="invoice-badge ' + (sent ? 'sent' : 'pending') + '">' + (sent ? 'Enviada' : 'Pendiente') + '</span>') + '</div>'
       + '<button type="button" class="ivc-main" onclick="openInvoiceDetail(\'' + inv.id + '\')" title="Ver detalle">'
       + '<span class="ivc-name">' + esc(inv.name || 'Sin nombre') + '</span>'
       + '<span class="ivc-stats"><span><small>Productos</small><b>' + inv.items.length + '</b></span><span><small>Unidades</small><b>' + uds + '</b></span><span class="tot"><small>Total</small><b>' + money(total) + '</b></span></span>'
       + '</button>'
-      + '<div class="ivc-actions">'
+      + (inv.uniformes ? '<div class="ivc-actions uni">'
+        + '<button type="button" class="inv-btn ghost" onclick="openInvoiceDetail(\'' + inv.id + '\')"><i data-lucide="list"></i><span>Detalle</span></button>'
+        + '<button class="inv-btn danger" onclick="deleteInvoice(\'' + inv.id + '\')" aria-label="Eliminar factura" title="Eliminar factura"><i data-lucide="trash-2"></i></button>'
+        + '</div></article>' : '')
+      + (inv.uniformes ? '' : '<div class="ivc-actions">'
       + (active ? '' : '<button type="button" class="inv-btn ghost" onclick="setActiveInvoice(\'' + inv.id + '\');renderInvoices();showToast(\'Factura activa\',\'#' + String(inv.number).padStart(4, '0') + '\',\'success\',1800)" title="Usar esta factura para agregar productos"><i data-lucide="zap"></i><span>Activar</span></button>')
       + '<button type="button" class="inv-btn ghost" onclick="openInvoiceDetail(\'' + inv.id + '\')"><i data-lucide="list"></i><span>Detalle</span></button>'
       + '<button type="button" class="inv-btn ' + (sent ? 'sent' : 'send') + '" onclick="confirmSendInvoice(\'' + inv.id + '\')"><i data-lucide="' + (sent ? 'refresh-cw' : 'upload-cloud') + '"></i><span>' + (sent ? 'Re-enviar' : 'Enviar') + '</span></button>'
@@ -6635,7 +6773,7 @@ function renderInvoicesList() {
       + '<button class="inv-tg qty ' + (inv.withQty !== false ? 'on' : '') + '" id="btn-qty-' + inv.id + '" onclick="toggleInvoiceQty(\'' + inv.id + '\')" aria-pressed="' + (inv.withQty !== false) + '" title="Enviar con cantidad o con 0"><i data-lucide="package"></i><span class="inv-tg-label">' + (inv.withQty !== false ? 'Con cantidad' : 'Sin cantidad') + '</span></button>'
       + (inv.uniformes ? '' : '<button class="inv-tg shoe ' + (inv.shoeDelivered ? 'on' : '') + '" id="btn-shoe-' + inv.id + '" onclick="toggleShoeStatus(\'' + inv.id + '\')" aria-pressed="' + !!inv.shoeDelivered + '" title="¿Se entregaron los zapatos?"><i data-lucide="footprints"></i><span>Zapatos: <b class="inv-tg-state">' + (inv.shoeDelivered ? 'Sí' : 'No') + '</b></span></button>')
       + '<button class="inv-btn danger" onclick="deleteInvoice(\'' + inv.id + '\')" aria-label="Eliminar factura" title="Eliminar factura"><i data-lucide="trash-2"></i></button>'
-      + '</div></article>';
+      + '</div></article>');
   };
 
   // Agrupar por día
@@ -6834,8 +6972,8 @@ function renderInvoiceDetailContent(overlay, inv) {
             <div class="inv-sheet-meta">
               <label class="inv-date-edit" title="Cambiar la fecha de la factura"><i data-lucide="calendar"></i><span>${dateStr}</span><i data-lucide="pencil" class="inv-date-pen"></i>
                 <input type="date" value="${inv.date || ''}" aria-label="Fecha de la factura" onclick="try{this.showPicker()}catch(e){}" onchange="changeInvoiceDate('${inv.id}', this.value)"></label>
-              <span class="invoice-badge ${sent ? 'sent' : 'pending'}">${sent ? 'Enviada' : 'Pendiente'}</span>
-              <span class="inv-flag qty ${inv.withQty !== false ? 'on' : ''}"><i data-lucide="package"></i>${inv.withQty !== false ? 'Con cantidad' : 'Sin cantidad'}</span>
+              ${inv.uniformes ? `<span class="ivc-uni ${inv.uniformes === 'Industrial' ? 'ind' : 'nor'}"><i data-lucide="shirt"></i>Uniformes · ${esc(inv.uniformes)}</span>` : `<span class="invoice-badge ${sent ? 'sent' : 'pending'}">${sent ? 'Enviada' : 'Pendiente'}</span>
+              <span class="inv-flag qty ${inv.withQty !== false ? 'on' : ''}"><i data-lucide="package"></i>${inv.withQty !== false ? 'Con cantidad' : 'Sin cantidad'}</span>`}
               ${inv.uniformes ? '' : `<span class="inv-flag shoe ${inv.shoeDelivered ? 'on' : ''}"><i data-lucide="footprints"></i>Zapatos: ${inv.shoeDelivered ? 'Sí' : 'No'}</span>`}
             </div>
           </div>
@@ -6853,9 +6991,9 @@ function renderInvoiceDetailContent(overlay, inv) {
         </div>` : ''}
         <div class="inv-actions-main">
           <button class="inv-btn ghost" onclick="this.closest('.modal-overlay').remove()"><span>Cerrar</span></button>
-          <button class="inv-btn ${sent ? 'sent' : 'send'}" onclick="confirmSendInvoice('${inv.id}')">
+          ${inv.uniformes ? '' : `<button class="inv-btn ${sent ? 'sent' : 'send'}" onclick="confirmSendInvoice('${inv.id}')">
             <i data-lucide="${sent ? 'refresh-cw' : 'upload-cloud'}"></i><span>${sent ? 'Re-enviar a Sheets' : 'Enviar a Sheets'}</span>
-          </button>
+          </button>`}
         </div>
       </div>
     </div>`;
@@ -7016,6 +7154,7 @@ function deleteInvoice(invId) {
 // ── Confirmación antes de enviar ──
 function confirmSendInvoice(invId) {
   const inv = invoices.find(i => i.id === invId); if (!inv) return;
+  if (inv.uniformes) { showToast('No se envía', 'Las facturas de uniformes no van a Sheets.', 'info'); return; }
   const conQty = inv.withQty !== false;
   const qtyLabel = conQty ? '✅ Con cantidad' : '⚠️ Sin cantidad (0)';
   showConfirmation(
@@ -7150,6 +7289,7 @@ async function asignarCodigos(inv){
 
 async function sendInvoiceToSheets(invId) {
   const inv = invoices.find(i => i.id === invId); if (!inv) return;
+  if (inv.uniformes) { showToast('No se envía', 'Las facturas de uniformes no van a Sheets.', 'info'); return; }
   if (!inv.items.length) { showToast('Factura vacía','Agrega productos antes de enviar.','warning'); return; }
 
   const loader = showLoader('enviar');
@@ -8540,6 +8680,13 @@ const UN_CONJ = {
 };
 for(const col in UN_BASE) for(const t in UN_BASE[col]){ for(const p in UN_BASE[col][t]) if(UN_BASE[col][t][p].length === 5) UN_BASE[col][t][p] = unDup(UN_BASE[col][t][p]); UN_CONJ[col][t] = unDup(UN_CONJ[col][t]); }
 const UN_CONJ_NAME = 'Conjunto';
+// La ganancia de los uniformes es el 15% del precio de venta (no se maneja costo): inversión = venta − ganancia
+const UN_GAN = 0.15;
+function unGan(v){ return Math.round((Number(v) || 0) * UN_GAN); }
+const UN_PAGOS = { efectivo: { n: 'Efectivo', i: 'banknote' }, nequi: { n: 'Nequi', i: 'smartphone' }, daviplata: { n: 'Daviplata', i: 'wallet' }, transferencia: { n: 'Transferencia', i: 'landmark' }, tarjeta: { n: 'Tarjeta', i: 'credit-card' } };
+// Colores de las gráficas de Registros (mismo rojo/verde de cada colegio, con luz distinta para que se distingan también con daltonismo)
+const UN_CHART = { Normal: '#EF5A6F', Industrial: '#0E6B3B' };
+let unAbMet = 'efectivo';
 const UN_ESTADOS = { apartado: 'Apartado', entregado: 'Entregado', cancelado: 'Cancelado' };
 
 let unDocs = [];
@@ -8762,7 +8909,8 @@ function unSetColegio(c){
 }
 function unSetTab(t){
   if(t === un.tab && !un.tipo) return;
-  const dir = t === un.tab ? 'l' : (t === 'aps' ? 'r' : 'l');
+  const orden = ['inv', 'aps', 'reg'];
+  const dir = t === un.tab ? 'l' : (orden.indexOf(t) > orden.indexOf(un.tab) ? 'r' : 'l');
   un.tab = t; un.tipo = null;
   unRender(dir);
   document.getElementById('uniApp').scrollTo({ top: 0, behavior: UN_RM() ? 'auto' : 'smooth' });
@@ -8791,6 +8939,7 @@ function unShell(){
       <div class="un-dock-bar" role="tablist"><span class="un-dock-ind" aria-hidden="true"></span>
         <button role="tab" data-t="inv" onclick="unSetTab('inv')"><i data-lucide="boxes"></i><span>Inventario</span></button>
         <button role="tab" data-t="aps" onclick="unSetTab('aps')"><i data-lucide="clipboard-list"></i><span>Apartados</span><b class="un-count" hidden></b></button>
+        <button role="tab" data-t="reg" onclick="unSetTab('reg')"><i data-lucide="chart-column"></i><span>Registros</span></button>
       </div>
       <button class="un-dock-add" id="unDockAdd" onclick="un.tab === 'aps' ? unOpenAp() : unOpenFactura()"><i data-lucide="plus"></i></button>
     </nav>`;
@@ -8801,7 +8950,7 @@ function unCountUp(root){
   root.querySelectorAll('[data-count]').forEach(el => {
     const end = Number(el.dataset.count) || 0, fmt = el.dataset.fmt;
     if(!end) return;
-    const show = v => el.textContent = fmt === 'short' ? cjShort(v) : String(v);
+    const show = v => el.textContent = fmt === 'short' ? cjShort(v) : fmt === 'money' ? unMoney(v) : String(v);
     const t0 = performance.now(), dur = 750;
     show(0);
     const step = now => { const p = Math.min(1, (now - t0) / dur); show(Math.round(end * (1 - Math.pow(1 - p, 3)))); if(p < 1) requestAnimationFrame(step); };
@@ -8814,11 +8963,15 @@ function unRender(anim){
   if(!app) return;
   unShell();
   const col = un.colegio;
-  app.classList.toggle('sc-industrial', col === 'Industrial');
-  app.classList.toggle('sc-normal', col === 'Normal');
+  const reg = un.tab === 'reg';
+  app.classList.toggle('sc-industrial', !reg && col === 'Industrial');
+  app.classList.toggle('sc-normal', !reg && col === 'Normal');
+  app.classList.toggle('sc-reg', reg);
   app.querySelectorAll('.un-school button').forEach(b => { const on = b.dataset.c === col; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   app.querySelectorAll('.un-dock-bar button').forEach(b => { const on = b.dataset.t === un.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   app.querySelector('.un-dock-bar').classList.toggle('tab-aps', un.tab === 'aps');
+  app.querySelector('.un-dock-bar').classList.toggle('tab-reg', reg);
+  document.getElementById('unDockAdd').tabIndex = reg ? -1 : 0;
   const activos = unDocs.filter(d => d.kind === 'apartado' && d.colegio === col && d.estado === 'apartado').length;
   const cnt = app.querySelector('.un-dock-bar .un-count');
   cnt.hidden = !activos; cnt.textContent = activos || '';
@@ -8830,8 +8983,9 @@ function unRender(anim){
   slot.innerHTML = unSyncBadge(); lucide.createIcons({ nodes: [slot] });
 
   const body = document.getElementById('unBody');
-  body.innerHTML = un.tab === 'inv' ? (un.tipo ? unViewTipo() : unViewInv()) : unViewAps();
+  body.innerHTML = un.tab === 'inv' ? (un.tipo ? unViewTipo() : unViewInv()) : un.tab === 'reg' ? unViewReg() : unViewAps();
   lucide.createIcons({ nodes: [body] });
+  if(un.tab === 'reg') unRegTip();
   body.className = '';
   if(anim && !UN_RM()){
     void body.offsetWidth;
@@ -8846,14 +9000,14 @@ function unRender(anim){
 
 function unViewInv(){
   const col = un.colegio, st = unStock(col);
-  let disp = 0, bodega = 0, res = 0, valVenta = 0, valCosto = 0;
+  let disp = 0, bodega = 0, res = 0, valVenta = 0, valGan = 0;
   UN_TIPOS.forEach(t => unPrendas(col, t).forEach(p => {
     const px = unPrecio(col, t, p);
     UN_TALLAS.forEach((_, i) => {
       const c = unCell(st, t, p, i);
       bodega += Math.max(0, c.bodega); res += c.res; disp += Math.max(0, c.disp);
       valVenta += Math.max(0, c.bodega) * (px.venta[i] || 0);
-      valCosto += Math.max(0, c.bodega) * (px.costo[i] || 0);
+      valGan += Math.max(0, c.bodega) * unGan(px.venta[i]);
     });
   }));
   const cards = UN_TIPOS.map(t => {
@@ -8877,13 +9031,13 @@ function unViewInv(){
       return `<button class="un-fx" onclick="unOpenEntrada('${e.id}')"><div class="un-fx-top"><span class="un-fx-num">Carga</span><span class="un-pill gray">Manual</span></div>
         <b>${unEsc(e.ref || 'Carga de inventario')}</b><small>${dd.d} ${dd.m} · ${u} prenda${u !== 1 ? 's' : ''}</small></button>`;
     }
-    const inv = f.inv, u = unInvUnits(inv), dd = unDay(inv.date), sent = inv.status === 'sent';
+    const inv = f.inv, u = unInvUnits(inv), dd = unDay(inv.date), vta = unInvVenta(inv);
     const tipos = [...new Set((inv.items || []).map(it => it.uni && it.uni.tipo).filter(Boolean))];
     return `<button class="un-fx" onclick="unOpenFxDetalle('${inv.id}')">
-      <div class="un-fx-top"><span class="un-fx-num">#${String(inv.number).padStart(4, '0')}</span><span class="un-pill ${sent ? 'ok' : 'warn'}">${sent ? 'Enviada' : 'Pendiente'}</span></div>
+      <div class="un-fx-top"><span class="un-fx-num">#${String(inv.number).padStart(4, '0')}</span><span class="un-pill ok">+${cjShort(unGan(vta))} ganancia</span></div>
       <b>${unEsc(inv.name || 'Factura')}</b>
       <small>${dd.d} ${dd.m} · ${u} prenda${u !== 1 ? 's' : ''}</small>
-      <div class="un-fx-foot"><span class="un-fx-thumbs">${tipos.map(t => `<img src="${unFoto(col, t)}" alt="">`).join('')}</span><span class="un-fx-tot">${unMoney(invoiceCost(inv))}</span></div>
+      <div class="un-fx-foot"><span class="un-fx-thumbs">${tipos.map(t => `<img src="${unFoto(col, t)}" alt="">`).join('')}</span><span class="un-fx-tot">${unMoney(vta)}</span></div>
     </button>`;
   }).join('') : `<div class="un-empty" style="grid-column:1/-1"><i data-lucide="receipt"></i><div>Aún no hay facturas de ${UN_COLEGIOS[col]}.<br>Toca <b>+</b> para crear la primera.</div></div>`;
   return `<div class="un-inv"><div>
@@ -8894,12 +9048,12 @@ function unViewInv(){
         <div><small>En bodega</small><b data-count="${bodega}">${bodega}</b></div>
         <div><small>Apartadas</small><b data-count="${res}">${res}</b></div>
         <div><small>Valor venta</small><b data-count="${valVenta}" data-fmt="short">${cjShort(valVenta)}</b></div>
-        <div><small>Costo</small><b>${valCosto ? cjShort(valCosto) : '—'}</b></div>
+        <div><small>Ganancia 15%</small><b data-count="${valGan}" data-fmt="short">${cjShort(valGan)}</b></div>
       </div>
     </section>
     <div class="un-btns">
       <button class="un-btn primary grow" onclick="unOpenFactura()"><i data-lucide="receipt"></i>Nueva factura</button>
-      <button class="un-btn" onclick="unOpenPrecios()"><i data-lucide="tag"></i>Precios y costos</button>
+      <button class="un-btn" onclick="unOpenPrecios()"><i data-lucide="tag"></i>Precios</button>
     </div>
     <div class="un-sec"><h3>Uniformes</h3><span>Toca uno para ver tallas</span></div>
     <div class="un-cards">${cards}</div></div>
@@ -8989,6 +9143,169 @@ function unViewAps(){
     <label class="un-search"><i data-lucide="search"></i><input type="search" placeholder="Buscar cliente o teléfono" value="${unEsc(un.q)}" oninput="un.q=this.value;unRefreshAps()" aria-label="Buscar apartados"></label>
     <div class="un-chips">${Object.entries(filtros).map(([k, n]) => `<button class="un-chip ${un.filtro === k ? 'on' : ''}" onclick="un.filtro='${k}';unRender()">${n}</button>`).join('')}</div>
     <div class="un-aps" id="unApsGrid">${cards}</div>`;
+}
+// ── Registros: ventas, ganancia, inversión y mercancía vendida de los dos colegios ──
+// Venta = apartado entregado (fecha de entrega). Ganancia = 15% de la venta. Inversión = facturas de uniformes. Recaudado = abonos.
+const UN_COLS = ['Normal', 'Industrial'];
+const UN_PERIODOS = { hoy: 'Hoy', '7d': '7 días', mes: 'Este mes', todo: 'Todo' };
+const UN_METRICAS = { ventas: 'Ventas', gan: 'Ganancia', rec: 'Recaudado' };
+function unIso(d){ return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function unRegData(){
+  const per = un.per || 'todo', hoy = cjToday();
+  const base = new Date(hoy + 'T12:00:00');
+  let d0 = '';
+  if(per === 'hoy') d0 = hoy;
+  if(per === '7d'){ const d = new Date(base); d.setDate(d.getDate() - 6); d0 = unIso(d); }
+  if(per === 'mes') d0 = hoy.slice(0, 8) + '01';
+  const en = f => !!f && (per === 'todo' || (f >= d0 && f <= hoy));
+  const R = { per, ventas: 0, rec: 0, inv: 0, uds: 0, porCobrar: 0, activos: 0, pagos: {}, top: {}, movs: [], ev: [], cols: {} };
+  UN_COLS.forEach(c => R.cols[c] = { ventas: 0, rec: 0, inv: 0, uds: 0, ingresadas: 0, vendidas: 0 });
+  unDocs.forEach(d => {
+    const c = R.cols[d.colegio]; if(!c) return;
+    if(d.kind === 'entrada') (d.items || []).forEach(it => { c.ingresadas += Number(it.cant) || 0; if(en(d.fecha)) c.inv += (Number(it.costo) || 0) * (Number(it.cant) || 0); });
+    if(d.kind !== 'apartado' || d.estado === 'cancelado') return;
+    const tot = unApTotal(d);
+    const prendas = (d.items || []).flatMap(it => unExpand(it, d.colegio));
+    const uds = prendas.reduce((s, x) => s + (Number(x.cant) || 0), 0);
+    if(d.estado === 'entregado'){
+      const f = d.entregado || d.fecha;
+      c.vendidas += uds;
+      R.ev.push({ f, col: d.colegio, ventas: tot, rec: 0 });
+      if(en(f)){
+        c.ventas += tot; c.uds += uds;
+        R.movs.push({ f, tipo: 'venta', col: d.colegio, cli: d.cliente, v: tot, id: d.id, o: d.updatedAt || '' });
+        prendas.forEach(x => { const k = `${d.colegio}|${x.tipo}|${x.prenda}`; R.top[k] = (R.top[k] || 0) + (Number(x.cant) || 0); });
+      }
+    } else { R.activos++; R.porCobrar += Math.max(0, tot - unApAbonado(d)); }
+    (d.abonos || []).forEach(x => {
+      const v = Number(x.valor) || 0;
+      R.ev.push({ f: x.fecha, col: d.colegio, ventas: 0, rec: v });
+      if(!en(x.fecha)) return;
+      c.rec += v;
+      const m = UN_PAGOS[x.metodo] ? x.metodo : 'otro';
+      R.pagos[m] = (R.pagos[m] || 0) + v;
+      R.movs.push({ f: x.fecha, tipo: 'abono', col: d.colegio, cli: d.cliente, v, m: x.metodo, id: d.id, o: x.id || '' });
+    });
+  });
+  UN_COLS.forEach(col => unInvoices(col).forEach(inv => { const c = R.cols[col]; c.ingresadas += unInvUnits(inv); if(en(inv.date)) c.inv += invoiceCost(inv); }));
+  UN_COLS.forEach(col => { const c = R.cols[col]; R.ventas += c.ventas; R.rec += c.rec; R.inv += c.inv; R.uds += c.uds; });
+  R.gan = unGan(R.ventas);
+  R.movs.sort((a, b) => b.f.localeCompare(a.f) || String(b.o).localeCompare(String(a.o)));
+  // Barras de la gráfica: días (hoy / 7 días / mes) o meses (todo)
+  const met = un.regMet || 'ventas';
+  const val = e => met === 'rec' ? e.rec : met === 'gan' ? unGan(e.ventas) : e.ventas;
+  const mesTxt = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  let buckets = [];
+  if(per === 'todo'){
+    const fechas = R.ev.map(e => e.f).filter(Boolean).sort();
+    const ini = new Date((fechas[0] || hoy).slice(0, 7) + '-01T12:00:00'), fin = new Date(hoy.slice(0, 7) + '-01T12:00:00');
+    const desde = new Date(fin); desde.setMonth(desde.getMonth() - 5);
+    for(let d = new Date(Math.min(ini, desde)); d <= fin; d.setMonth(d.getMonth() + 1)) buckets.push({ k: unIso(d).slice(0, 7), short: mesTxt[d.getMonth()], label: `${mesTxt[d.getMonth()]} ${d.getFullYear()}` });
+    buckets = buckets.slice(-12);
+  } else {
+    const n = per === 'mes' ? base.getDate() : 7;
+    for(let k = n - 1; k >= 0; k--){ const d = new Date(base); d.setDate(d.getDate() - k); buckets.push({ k: unIso(d), short: String(d.getDate()), label: `${d.getDate()} ${mesTxt[d.getMonth()]}` }); }
+  }
+  const largo = buckets[0] ? buckets[0].k.length : 10;
+  buckets.forEach(b => { b.Normal = 0; b.Industrial = 0; });
+  const idx = new Map(buckets.map((b, i) => [b.k, i]));
+  R.ev.forEach(e => { if(!e.f) return; const i = idx.get(e.f.slice(0, largo)); if(i != null) buckets[i][e.col] += val(e); });
+  R.buckets = buckets; R.met = met;
+  return R;
+}
+function unViewReg(){
+  const R = unRegData();
+  const cN = R.cols.Normal, cI = R.cols.Industrial;
+  const pctN = cjPct(cN.ventas, R.ventas), pctI = R.ventas ? 100 - pctN : 0;
+  const kpi = (lbl, v, ic, sub) => `<div class="un-r-kpi"><span class="ic"><i data-lucide="${ic}"></i></span><small>${lbl}</small><b data-count="${v}" data-fmt="money">${unMoney(v)}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
+  // Gráfica de barras apiladas por colegio
+  const B = R.buckets, max = Math.max(1, ...B.map(b => b.Normal + b.Industrial));
+  const sel = Math.min(un.regSel ?? B.length - 1, B.length - 1);
+  const cada = B.length > 14 ? 5 : 1;
+  const barras = B.map((b, i) => {
+    const t = b.Normal + b.Industrial, h = t ? Math.max(3, t / max * 100) : 0;
+    const seg = UN_COLS.filter(c => b[c] > 0).map(c => `<i class="${c === 'Normal' ? 'nor' : 'ind'}" style="flex:${b[c]}"></i>`).join('');
+    const ver = i % cada === 0 || i === B.length - 1;
+    return `<button type="button" class="un-r-col ${i === sel ? 'sel' : ''}" style="--i:${i}" onclick="unRegSel(${i})" onmouseenter="unRegSel(${i})" aria-label="${b.label}: Normal ${unMoney(b.Normal)}, Industrial ${unMoney(b.Industrial)}">
+      <span class="un-r-stack" style="height:${h}%">${seg}</span><small>${ver ? b.short : ''}</small></button>`;
+  }).join('');
+  const vacio = !B.some(b => b.Normal + b.Industrial);
+  // Mercancía vendida por colegio
+  // si se vendió algo que no estaba en una factura, el total no puede ser menor que lo vendido
+  UN_COLS.forEach(c => { const x = R.cols[c]; x.base = Math.max(x.ingresadas, x.vendidas); });
+  const ingT = cN.base + cI.base, venT = cN.vendidas + cI.vendidas, pctT = cjPct(venT, ingT);
+  const merc = UN_COLS.map(c => { const x = R.cols[c], p = cjPct(x.vendidas, x.base);
+    return `<div class="un-r-mrow"><div class="un-r-mtop"><span><i class="un-r-dot ${c === 'Normal' ? 'nor' : 'ind'}"></i>${UN_COLEGIOS[c]}</span><b>${p}%</b></div>
+      <div class="un-r-track"><span class="${c === 'Normal' ? 'nor' : 'ind'}" style="width:${Math.min(100, p)}%"></span></div><small>${x.vendidas} de ${x.base} prendas vendidas</small></div>`; }).join('');
+  const R2 = 44, C = 2 * Math.PI * R2;
+  // Métodos de pago
+  const pagos = Object.entries(R.pagos).sort((a, b) => b[1] - a[1]);
+  const maxP = Math.max(1, ...pagos.map(p => p[1]));
+  const pagosHtml = pagos.length ? pagos.map(([m, v]) => { const p = UN_PAGOS[m] || { n: 'Sin método', i: 'circle-help' };
+    return `<div class="un-r-hrow"><span class="lbl"><i data-lucide="${p.i}"></i>${p.n}</span><span class="un-r-track"><span class="pay" style="width:${v / maxP * 100}%"></span></span><b>${cjShort(v)}<small>${cjPct(v, R.rec)}%</small></b></div>`; }).join('')
+    : '<div class="un-r-empty">Aún no hay abonos en este periodo.</div>';
+  // Lo más vendido
+  const top = Object.entries(R.top).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const maxT = Math.max(1, ...top.map(t => t[1]));
+  const topHtml = top.length ? top.map(([k, n]) => { const [c, t, p] = k.split('|');
+    return `<div class="un-r-hrow"><span class="lbl"><i class="un-r-dot ${c === 'Normal' ? 'nor' : 'ind'}"></i>${p}<em>${UN_TIPO[t].corto} · ${UN_COLEGIOS[c]}</em></span><span class="un-r-track"><span class="${c === 'Normal' ? 'nor' : 'ind'}" style="width:${n / maxT * 100}%"></span></span><b>${n}<small>uds.</small></b></div>`; }).join('')
+    : '<div class="un-r-empty">Aún no hay ventas entregadas en este periodo.</div>';
+  // Movimientos
+  const movs = R.movs.slice(0, 8).map(m => { const dd = unDay(m.f);
+    return `<button type="button" class="un-r-mov" onclick="unOpenApDetalle('${m.id}')"><span class="ic ${m.tipo}"><i data-lucide="${m.tipo === 'venta' ? 'package-check' : 'hand-coins'}"></i></span>
+      <span class="t"><b>${unEsc(m.cli || 'Cliente')}</b><small><i class="un-r-dot ${m.col === 'Normal' ? 'nor' : 'ind'}"></i>${UN_COLEGIOS[m.col]} · ${m.tipo === 'venta' ? 'Venta entregada' : 'Abono' + (UN_PAGOS[m.m] ? ' · ' + UN_PAGOS[m.m].n : '')} · ${dd.d} ${dd.m}</small></span><b class="v">${unMoney(m.v)}</b></button>`; }).join('');
+  return `
+    <div class="un-r-head"><div><div class="un-r-title">Registros</div><div class="un-r-sub">Normal e Industrial juntos</div></div></div>
+    <div class="un-chips un-r-per" role="tablist" aria-label="Periodo">${Object.entries(UN_PERIODOS).map(([k, n]) => `<button role="tab" aria-selected="${R.per === k}" class="un-chip ${R.per === k ? 'on' : ''}" onclick="unRegPer('${k}')">${n}</button>`).join('')}</div>
+    <div class="un-r-grid">
+      <section class="un-r-hero">
+        <small>Ventas</small>
+        <div class="big" data-count="${R.ventas}" data-fmt="money">${unMoney(R.ventas)}</div>
+        <div class="un-r-split" aria-hidden="true">${R.ventas ? `<span class="nor" style="flex:${cN.ventas || 0.0001}"></span><span class="ind" style="flex:${cI.ventas || 0.0001}"></span>` : '<span class="none"></span>'}</div>
+        <div class="un-r-legend">
+          <span><i class="un-r-dot nor"></i>Normal <b>${unMoney(cN.ventas)}</b> · ${pctN}%</span>
+          <span><i class="un-r-dot ind"></i>Industrial <b>${unMoney(cI.ventas)}</b> · ${pctI}%</span>
+        </div>
+      </section>
+      <div class="un-r-kpis">
+        ${kpi('Ganancia (15%)', R.gan, 'trending-up', `de ${R.uds} prenda${R.uds !== 1 ? 's' : ''} vendida${R.uds !== 1 ? 's' : ''}`)}
+        ${kpi('Inversión total', R.inv, 'wallet', 'facturas de uniformes')}
+        ${kpi('Recaudado', R.rec, 'hand-coins', 'abonos recibidos')}
+        ${kpi('Por cobrar', R.porCobrar, 'clock', `${R.activos} apartado${R.activos !== 1 ? 's' : ''} activo${R.activos !== 1 ? 's' : ''}`)}
+      </div>
+      <section class="un-r-card wide">
+        <div class="un-r-ch"><h3>${UN_METRICAS[R.met]} en el tiempo</h3>
+          <div class="un-r-seg" role="tablist" aria-label="Qué ver">${Object.entries(UN_METRICAS).map(([k, n]) => `<button role="tab" aria-selected="${R.met === k}" class="${R.met === k ? 'on' : ''}" onclick="unRegMet('${k}')">${n}</button>`).join('')}</div></div>
+        <div class="un-r-legend sm"><span><i class="un-r-dot nor"></i>Normal</span><span><i class="un-r-dot ind"></i>Industrial</span></div>
+        <div class="un-r-tip" id="unRegTip"></div>
+        <div class="un-r-plot ${vacio ? 'is-empty' : ''}" style="--n:${B.length}">${barras}${vacio ? '<div class="un-r-plot-empty">Sin movimientos en este periodo</div>' : ''}</div>
+      </section>
+      <section class="un-r-card">
+        <div class="un-r-ch"><h3>Mercancía vendida</h3></div>
+        <div class="un-r-merc">
+          <div class="un-r-ring" role="img" aria-label="${pctT}% de la mercancía vendida">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R2}" class="bg"/><circle cx="50" cy="50" r="${R2}" class="fg" style="stroke-dasharray:${C};--off:${C * (1 - Math.min(100, pctT) / 100)}"/></svg>
+            <div><b data-count="${pctT}">${pctT}</b><small>${venT} de ${ingT}</small></div>
+          </div>
+          <div class="un-r-mlist">${merc}</div>
+        </div>
+      </section>
+      <section class="un-r-card"><div class="un-r-ch"><h3>Métodos de pago</h3><span>${unMoney(R.rec)}</span></div>${pagosHtml}</section>
+      <section class="un-r-card"><div class="un-r-ch"><h3>Lo más vendido</h3></div>${topHtml}</section>
+      <section class="un-r-card"><div class="un-r-ch"><h3>Últimos movimientos</h3></div>${movs || '<div class="un-r-empty">Aún no hay movimientos en este periodo.</div>'}</section>
+    </div>`;
+}
+function unRegPer(k){ if(un.per === k) return; un.per = k; un.regSel = null; unRender('school'); }
+function unRegMet(k){ if(un.regMet === k) return; un.regMet = k; un.regSel = null; unRender(); }
+function unRegSel(i){
+  un.regSel = i;
+  document.querySelectorAll('#unBody .un-r-col').forEach((b, k) => b.classList.toggle('sel', k === i));
+  unRegTip();
+}
+function unRegTip(){
+  const el = document.getElementById('unRegTip'); if(!el) return;
+  const R = unRegData(), B = R.buckets, i = Math.min(un.regSel ?? B.length - 1, B.length - 1), b = B[i]; if(!b) return;
+  el.innerHTML = `<b>${b.label}</b><span><i class="un-r-dot nor"></i>Normal ${unMoney(b.Normal)}</span><span><i class="un-r-dot ind"></i>Industrial ${unMoney(b.Industrial)}</span><span class="tot">Total ${unMoney(b.Normal + b.Industrial)}</span>`;
 }
 // Al buscar se refresca solo la lista (para no perder el foco del buscador)
 function unRefreshAps(){
@@ -9150,6 +9467,7 @@ function unProdInfo(col, tipo, prenda, i){
   };
 }
 function unInvoices(col){ return (typeof invoices !== 'undefined' && Array.isArray(invoices) ? invoices : []).filter(inv => inv && inv.uniformes === col); }
+function unInvVenta(inv){ return (inv.items || []).reduce((s, it) => s + (Number(it.precioVenta) || 0) * (Number(it.qty) || 0), 0); }
 function unInvUnits(inv){ return (inv.items || []).reduce((s, it) => s + (Number(it.qty) || 0), 0); }
 function unOnInvoicesChanged(){
   if(typeof un === 'undefined') return;
@@ -9164,24 +9482,32 @@ function unOnInvoicesChanged(){
 }
 
 function unOpenFactura(tipo){
-  unFx = { colegio: un.colegio, name: '', fecha: cjToday(), lines: [], sel: { tipo: tipo || un.tipo || 'fisica', prenda: UN_CONJ_NAME, talla: null, cant: 1, costo: null, venta: null } };
+  unFx = { colegio: un.colegio, name: '', fecha: cjToday(), lines: [], sel: { tipo: tipo || un.tipo || 'fisica', prenda: UN_CONJ_NAME, talla: null, cant: 1, venta: null } };
   unRenderFactura(true);
 }
 function unFxDefaults(){
   const s = unFx.sel, col = unFx.colegio;
-  if(s.talla == null) return { costo: null, venta: null };
+  if(s.talla == null) return { venta: null, gan: null };
   if(s.prenda === UN_CONJ_NAME){
-    const costos = unConjPrendas(col, s.tipo).map(p => unPrecio(col, s.tipo, p).costo[s.talla]);
-    return { costo: costos.every(c => c) ? costos.reduce((a, b) => a + b, 0) : null, venta: unPrecio(col, s.tipo, UN_CONJ_NAME).venta[s.talla] };
+    // el conjunto entra como sus prendas, cada una con su precio: la ganancia es la suma de las de cada prenda
+    const ventas = unConjPrendas(col, s.tipo).map(p => unPrecio(col, s.tipo, p).venta[s.talla] || 0);
+    return { venta: ventas.reduce((a, b) => a + b, 0), gan: ventas.reduce((a, v) => a + unGan(v), 0) };
   }
-  const px = unPrecio(col, s.tipo, s.prenda);
-  return { costo: px.costo[s.talla], venta: px.venta[s.talla] };
+  const v = unPrecio(col, s.tipo, s.prenda).venta[s.talla];
+  return { venta: v, gan: v ? unGan(v) : null };
+}
+function unFxVentaIn(el){
+  unFmtIn(el);
+  unFx.sel.venta = unNum(el.value) || null;
+  const g = document.getElementById('unFxGan');
+  if(g) g.textContent = unFx.sel.venta ? unMoney(unGan(unFx.sel.venta)) : '—';
 }
 function unRenderFactura(first){
   const col = unFx.colegio, s = unFx.sel, st = unStock(col);
   const esConj = s.prenda === UN_CONJ_NAME;
   const def = unFxDefaults();
-  const costo = s.costo ?? def.costo, venta = esConj ? def.venta : (s.venta ?? def.venta);
+  const venta = esConj ? def.venta : (s.venta ?? def.venta);
+  const gan = esConj ? def.gan : (venta ? unGan(venta) : null);
   const prendaChips = [UN_CONJ_NAME, ...unPrendas(col, s.tipo)].map(p => `<button type="button" class="un-chip ${s.prenda === p ? 'on' : ''}" onclick="unFxSel('prenda','${p}')">${p === UN_CONJ_NAME ? 'Conjunto completo' : p}</button>`).join('');
   const tallas = UN_TALLAS.map((_, i) => {
     const b = esConj ? Math.min(...unConjPrendas(col, s.tipo).map(p => unCell(st, s.tipo, p, i).bodega)) : unCell(st, s.tipo, s.prenda, i).bodega;
@@ -9190,12 +9516,12 @@ function unRenderFactura(first){
   const lines = unFx.lines.map((l, k) => {
     const base = unPrecio(col, l.tipo, l.prenda).venta[l.talla];
     const cambio = base != null && l.venta !== base;
-    return `<div class="un-item"><img src="${unFoto(col, l.tipo)}" alt=""><div><b>${l.cant}× ${l.prenda}</b><small>${UN_TIPO[l.tipo].corto} · talla ${unTalla(l.tipo, l.prenda, l.talla)} · costo ${unMoney(l.costo)} · venta <span class="${cambio ? 'un-chg' : ''}">${unMoney(l.venta)}</span></small></div><span class="amt">${unMoney(l.costo * l.cant)}</span><button type="button" class="un-x" aria-label="Quitar" onclick="unFxDel(${k})"><i data-lucide="x"></i></button></div>`;
+    return `<div class="un-item"><img src="${unFoto(col, l.tipo)}" alt=""><div><b>${l.cant}× ${l.prenda}</b><small>${UN_TIPO[l.tipo].corto} · talla ${unTalla(l.tipo, l.prenda, l.talla)} · venta <span class="${cambio ? 'un-chg' : ''}">${unMoney(l.venta)}</span> · ganancia ${unMoney(unGan(l.venta))}</small></div><span class="amt">${unMoney(l.venta * l.cant)}</span><button type="button" class="un-x" aria-label="Quitar" onclick="unFxDel(${k})"><i data-lucide="x"></i></button></div>`;
   }).join('');
-  const u = unFx.lines.reduce((a, l) => a + l.cant, 0), tot = unFx.lines.reduce((a, l) => a + l.cant * l.costo, 0);
+  const u = unFx.lines.reduce((a, l) => a + l.cant, 0), tot = unFx.lines.reduce((a, l) => a + l.cant * l.venta, 0), totGan = unFx.lines.reduce((a, l) => a + l.cant * unGan(l.venta), 0);
   const html = `
     <h4><i data-lucide="receipt"></i>Nueva factura · ${UN_COLEGIOS[col]}</h4>
-    <div class="un-h-sub">Se crea en Facturas con la etiqueta <b>Uniformes</b> y se envía a Sheets como las demás (con código único).</div>
+    <div class="un-h-sub">Se guarda en Facturas con la etiqueta <b>Uniformes</b>. La ganancia se calcula sola: <b>15% del precio de venta</b>.</div>
     <div class="un-grid2">
       <div class="un-field"><label for="unFxName">Nombre de la factura</label><input id="unFxName" class="un-input" placeholder="UNIFORMES ${col.toUpperCase()}" value="${unEsc(unFx.name)}" oninput="unFx.name=this.value"></div>
       <div class="un-field"><label for="unFxFecha">Fecha</label><input id="unFxFecha" type="date" class="un-input" value="${unFx.fecha}" onchange="unFx.fecha=this.value"></div>
@@ -9207,48 +9533,39 @@ function unRenderFactura(first){
       <div class="un-tallas">${tallas}</div>
       <div class="un-addline">
         <div class="un-field"><label>Cantidad</label><div class="un-step"><button type="button" onclick="unFxSel('cant',Math.max(1,unFx.sel.cant-1))" aria-label="Menos">−</button><input inputmode="numeric" aria-label="Cantidad" value="${s.cant}" onchange="unFxSel('cant',Math.max(1,unNum(this.value)))"><button type="button" onclick="unFxSel('cant',unFx.sel.cant+1)" aria-label="Más">+</button></div></div>
-        <div class="un-field price"><label for="unFxCosto">Costo c/u${esConj ? ' (conjunto)' : ''}</label><input id="unFxCosto" class="un-input" inputmode="numeric" placeholder="${s.talla == null ? 'elige talla' : '$ costo'}" value="${costo ? Number(costo).toLocaleString('es-CO') : ''}" oninput="unFmtIn(this);unFx.sel.costo=unNum(this.value)||null"></div>
-        <div class="un-field price"><label for="unFxVenta">Precio venta${esConj ? ' (por prenda)' : ''}</label><input id="unFxVenta" class="un-input" inputmode="numeric" ${esConj ? 'disabled' : ''} placeholder="${s.talla == null ? 'elige talla' : '$ venta'}" value="${venta ? Number(venta).toLocaleString('es-CO') : ''}" oninput="unFmtIn(this);unFx.sel.venta=unNum(this.value)||null"></div>
+        <div class="un-field price"><label for="unFxVenta">Precio venta${esConj ? ' (conjunto)' : ''}</label><input id="unFxVenta" class="un-input" inputmode="numeric" ${esConj ? 'disabled' : ''} placeholder="${s.talla == null ? 'elige talla' : '$ venta'}" value="${venta ? Number(venta).toLocaleString('es-CO') : ''}" oninput="unFxVentaIn(this)"></div>
+        <div class="un-field price"><label>Ganancia 15%</label><div class="un-input un-ro" id="unFxGan" aria-live="polite">${gan ? unMoney(gan) : '—'}</div></div>
         <button type="button" class="un-btn primary" ${s.talla == null ? 'disabled' : ''} onclick="unFxAdd()"><i data-lucide="plus"></i>Agregar</button>
       </div>
-      ${esConj && s.talla != null ? `<div class="un-hint"><i data-lucide="info"></i>El conjunto entra como ${unConjPrendas(col, s.tipo).length} prendas separadas, cada una con su precio de la tabla; el costo se reparte entre ellas.</div>` : ''}
+      ${esConj && s.talla != null ? `<div class="un-hint"><i data-lucide="info"></i>El conjunto entra como ${unConjPrendas(col, s.tipo).length} prendas separadas, cada una con su precio de la tabla y su 15% de ganancia.</div>` : ''}
     </div>
     ${lines ? `<div class="un-items">${lines}</div>` : ''}
-    <div class="un-total"><span>${u} prenda${u !== 1 ? 's' : ''} · costo de la factura</span><b>${unMoney(tot)}</b></div>
+    <div class="un-total"><span>${u} prenda${u !== 1 ? 's' : ''} · venta total<small>Ganancia ${unMoney(totGan)} · inversión ${unMoney(tot - totGan)}</small></span><b>${unMoney(tot)}</b></div>
     <div class="un-actions"><button class="un-btn" onclick="unCloseSheet()">Cancelar</button><button class="un-btn primary" ${unFx.lines.length ? '' : 'disabled'} onclick="unFxSave()"><i data-lucide="check"></i>Crear factura</button></div>`;
   if(first) unOpenSheet(html, { wide: true }); else unReplaceSheet(html);
 }
-function unFxTipo(t){ unFx.sel = { tipo: t, prenda: UN_CONJ_NAME, talla: unFx.sel.talla, cant: 1, costo: null, venta: null }; unRenderFactura(false); }
-function unFxSel(k, v){ unFx.sel[k] = v; if(k !== 'cant'){ unFx.sel.costo = null; unFx.sel.venta = null; } unRenderFactura(false); }
+function unFxTipo(t){ unFx.sel = { tipo: t, prenda: UN_CONJ_NAME, talla: unFx.sel.talla, cant: 1, venta: null }; unRenderFactura(false); }
+function unFxSel(k, v){ unFx.sel[k] = v; if(k !== 'cant') unFx.sel.venta = null; unRenderFactura(false); }
 function unFxDel(k){ unFx.lines.splice(k, 1); unRenderFactura(false); }
 function unFxPush(line){
-  const igual = unFx.lines.find(l => l.tipo === line.tipo && l.prenda === line.prenda && l.talla === line.talla && l.costo === line.costo && l.venta === line.venta);
+  line.costo = line.venta - unGan(line.venta);   // inversión = venta − 15%
+  const igual = unFx.lines.find(l => l.tipo === line.tipo && l.prenda === line.prenda && l.talla === line.talla && l.venta === line.venta);
   if(igual) igual.cant += line.cant; else unFx.lines.push(line);
 }
 function unFxAdd(){
   const s = unFx.sel, col = unFx.colegio;
   if(s.talla == null) return;
-  const def = unFxDefaults();
-  const costo = s.costo ?? def.costo;
-  if(!costo){ showToast('Falta el costo', 'Escribe cuánto te costó cada una.', 'warning'); document.getElementById('unFxCosto')?.focus(); return; }
   if(s.prenda === UN_CONJ_NAME){
     const ps = unConjPrendas(col, s.tipo);
     const ventas = ps.map(p => unPrecio(col, s.tipo, p).venta[s.talla] || 0);
-    const cfgCostos = ps.map(p => unPrecio(col, s.tipo, p).costo[s.talla]);
-    const usarCfg = def.costo && costo === def.costo && cfgCostos.every(c => c);
-    const sumV = ventas.reduce((a, b) => a + b, 0) || ps.length;
-    let resto = costo;
-    ps.forEach((p, k) => {
-      let c = usarCfg ? cfgCostos[k] : (k === ps.length - 1 ? resto : Math.round(costo * (ventas[k] || 1) / sumV));
-      resto -= c;
-      unFxPush({ tipo: s.tipo, prenda: p, talla: s.talla, cant: s.cant, costo: c, venta: ventas[k] || 0 });
-    });
+    if(ventas.some(v => !v)){ showToast('Falta un precio', 'Alguna prenda del conjunto no tiene precio de venta en la tabla.', 'warning'); return; }
+    ps.forEach((p, k) => unFxPush({ tipo: s.tipo, prenda: p, talla: s.talla, cant: s.cant, venta: ventas[k] }));
   } else {
-    const venta = s.venta ?? def.venta;
+    const venta = s.venta ?? unFxDefaults().venta;
     if(!venta){ showToast('Falta el precio de venta', 'Esta prenda no tiene precio en la tabla: escríbelo.', 'warning'); document.getElementById('unFxVenta')?.focus(); return; }
-    unFxPush({ tipo: s.tipo, prenda: s.prenda, talla: s.talla, cant: s.cant, costo, venta });
+    unFxPush({ tipo: s.tipo, prenda: s.prenda, talla: s.talla, cant: s.cant, venta });
   }
-  unFx.sel = { ...s, cant: 1, costo: null, venta: null };
+  unFx.sel = { ...s, cant: 1, venta: null };
   unRenderFactura(false);
 }
 function unFxSave(){
@@ -9267,10 +9584,9 @@ function unFxCommit(paraTodos){
   const col = unFx.colegio;
   if(paraTodos) unFxCambios.forEach(l => {
     unSetPrecio(col, l.tipo, l.prenda, 'venta', l.talla, l.venta);
-    currentProducts.forEach(p => { const u = p.uni; if(u && u.colegio === col && u.tipo === l.tipo && u.prenda === l.prenda && u.talla === l.talla) p.precioVenta = l.venta; });
+    currentProducts.forEach(p => { const u = p.uni; if(u && u.colegio === col && u.tipo === l.tipo && u.prenda === l.prenda && u.talla === l.talla){ p.precioVenta = l.venta; p.precioCompra = l.venta - unGan(l.venta); } });
   });
-  unFx.lines.forEach(l => unSetPrecio(col, l.tipo, l.prenda, 'costo', l.talla, l.costo));   // el último costo queda como referencia
-  unTouch(unCfg());
+  if(paraTodos) unTouch(unCfg());
   const now = new Date().toISOString();
   const inv = { id: `INV_${Date.now()}`, number: invoiceCounter++, name: (unFx.name.trim() || `UNIFORMES ${col}`).toUpperCase(), date: unFx.fecha || localISODate(),
     items: [], status: 'pending', createdAt: now, uniformes: col };
@@ -9295,21 +9611,20 @@ function unFxCommit(paraTodos){
 }
 function unOpenFxDetalle(id, refresh){
   const inv = (invoices || []).find(i => i.id === id); if(!inv){ if(refresh) unCloseSheet(); return; }
-  const col = inv.uniformes, sent = inv.status === 'sent';
-  const u = unInvUnits(inv), costo = invoiceCost(inv), venta = (inv.items || []).reduce((s, it) => s + (Number(it.precioVenta) || 0) * (Number(it.qty) || 0), 0);
+  const col = inv.uniformes;
+  const u = unInvUnits(inv), venta = unInvVenta(inv), gan = (inv.items || []).reduce((s, it) => s + unGan(it.precioVenta) * (Number(it.qty) || 0), 0);
   const items = (inv.items || []).map(it => {
     const x = it.uni;
     const nombre = x ? x.prenda : (it.descripcion || '');
     const talla = x ? unTalla(x.tipo, x.prenda, x.talla) : (it.talla || '');
-    return `<div class="un-item">${x ? `<img src="${unFoto(col, x.tipo)}" alt="">` : ''}<div><b>${it.qty}× ${unEsc(nombre)}</b><small>${x ? UN_TIPO[x.tipo].corto + ' · ' : ''}talla ${unEsc(talla)} · ${it.codigo ? `<span class="un-code">${unEsc(it.codigo)}</span>` : 'sin código'}</small></div><span class="amt">${unMoney(invoiceItemCost(it) * it.qty)}</span></div>`;
+    return `<div class="un-item">${x ? `<img src="${unFoto(col, x.tipo)}" alt="">` : ''}<div><b>${it.qty}× ${unEsc(nombre)}</b><small>${x ? UN_TIPO[x.tipo].corto + ' · ' : ''}talla ${unEsc(talla)} · ${unMoney(it.precioVenta)} c/u · ganancia ${unMoney(unGan(it.precioVenta) * it.qty)}</small></div><span class="amt">${unMoney((Number(it.precioVenta) || 0) * it.qty)}</span></div>`;
   }).join('');
   const dd = cjParts(inv.date);
   const html = `
     <h4><i data-lucide="receipt"></i>${unEsc(inv.name || 'Factura')}</h4>
-    <div class="un-h-sub" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="un-pill ${sent ? 'ok' : 'warn'}">${sent ? 'Enviada a Sheets' : 'Pendiente de enviar'}</span><span>#${String(inv.number).padStart(4, '0')} · ${UN_COLEGIOS[col] || ''} · ${dd.d} ${unDay(inv.date).m} ${dd.y}</span></div>
-    <div class="un-kv"><div><small>Prendas</small><b>${u}</b></div><div><small>Costo</small><b>${unMoney(costo)}</b></div><div class="c"><small>Venta</small><b>${unMoney(venta)}</b></div></div>
+    <div class="un-h-sub">#${String(inv.number).padStart(4, '0')} · ${UN_COLEGIOS[col] || ''} · ${dd.d} ${unDay(inv.date).m} ${dd.y} · ${u} prenda${u !== 1 ? 's' : ''}</div>
+    <div class="un-kv"><div><small>Venta</small><b>${unMoney(venta)}</b></div><div><small>Inversión</small><b>${unMoney(venta - gan)}</b></div><div class="c"><small>Ganancia 15%</small><b>${unMoney(gan)}</b></div></div>
     <div class="un-items">${items}</div>
-    <div class="un-actions"><button class="un-btn primary" onclick="unCloseSheet();confirmSendInvoice('${inv.id}')"><i data-lucide="${sent ? 'refresh-cw' : 'upload-cloud'}"></i>${sent ? 'Re-enviar a Sheets' : 'Enviar a Sheets'}</button></div>
     <div class="un-actions" style="margin-top:8px"><button class="un-btn" onclick="openInvoiceDetail('${inv.id}')"><i data-lucide="list"></i>Editar en Facturas</button><button class="un-btn danger" onclick="unCloseSheet();deleteInvoice('${inv.id}')"><i data-lucide="trash-2"></i>Eliminar</button></div>`;
   const ov = refresh ? (unReplaceSheet(html), document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)')) : unOpenSheet(html, { wide: true });
   if(ov) ov.dataset.fx = inv.id;
@@ -9324,15 +9639,16 @@ function unRenderPrecios(first){
   const col = un.colegio, t = unPx.tipo;
   const fila = (p, label) => {
     const px = unPrecio(col, t, p);
+    const gan = idx => idx.map(i => `<td class="gan" data-g="${t}|${p}|${i}">${px.venta[i] ? cjShort(unGan(px.venta[i])) : '—'}</td>`).join('');
     const ins = (campo, idx) => idx.map(i => `<td><input class="money" inputmode="numeric" aria-label="${campo} ${label} talla ${UN_TALLAS[i]}" placeholder="—" value="${px[campo][i] ? Number(px[campo][i]).toLocaleString('es-CO') : ''}" onchange="unFmtIn(this);unPxSet('${t}','${p}','${campo}',${i},this.value)" oninput="unFmtIn(this)"></td>`).join('');
-    return idx => `<tr class="sep"><td>${label}</td>${ins('venta', idx)}</tr>${p === UN_CONJ_NAME ? '' : `<tr><td><small>Costo</small></td>${ins('costo', idx)}</tr>`}`;
+    return idx => `<tr class="sep"><td>${label}</td>${ins('venta', idx)}</tr><tr class="gan-row"><td><small>Ganancia 15%</small></td>${gan(idx)}</tr>`;
   };
   const html = `
-    <h4><i data-lucide="tag"></i>Precios y costos</h4>
-    <div class="un-h-sub">${UN_COLEGIOS[col]} · precio de venta (arriba) y costo (abajo) por talla. Los cambios se guardan solos.</div>
+    <h4><i data-lucide="tag"></i>Precios de venta</h4>
+    <div class="un-h-sub">${UN_COLEGIOS[col]} · precio de venta por talla. Debajo ves la ganancia (15%), que se calcula sola. Los cambios se guardan solos.</div>
     ${unTipoChips(t, 'unPxTipo')}
     ${UN_GRUPOS.map(g => `<div class="un-mx-grp">${g.nombre}</div><div class="un-mx-scroll"><table class="un-emx">
-      <thead><tr><th>Venta / costo</th>${g.idx.map(i => `<th>${UN_TALLAS[i]}</th>`).join('')}</tr></thead>
+      <thead><tr><th>Prenda</th>${g.idx.map(i => `<th>${UN_TALLAS[i]}</th>`).join('')}</tr></thead>
       <tbody>${unPrendas(col, t).map(p => fila(p, p)(g.idx)).join('')}${fila(UN_CONJ_NAME, 'Conjunto')(g.idx)}</tbody>
     </table></div>`).join('')}
     <div class="un-hint"><i data-lucide="info"></i>El conjunto completo trae: ${unConjPrendas(col, t).join(', ').toLowerCase()}.</div>
@@ -9344,12 +9660,21 @@ function unPxSet(t, p, campo, i, v){
   const n = unNum(v) || null;
   unSetPrecio(un.colegio, t, p, campo, i, n);
   unTouch(unCfg());
+  const g = document.querySelector(`#unSheetHost [data-g="${t}|${p}|${i}"]`);
+  if(g){ const v = unPrecio(un.colegio, t, p).venta[i]; g.textContent = v ? cjShort(unGan(v)) : '—'; }
 }
 
 // ── Apartados ──
+function unPagoChips(sel, fn){
+  return `<div class="un-pagos" role="radiogroup" aria-label="Método de pago">${Object.entries(UN_PAGOS).map(([k, m]) => `<button type="button" role="radio" aria-checked="${sel === k}" class="un-pago ${sel === k ? 'on' : ''}" onclick="${fn}('${k}',this)"><i data-lucide="${m.i}"></i>${m.n}</button>`).join('')}</div>`;
+}
+function unPickPago(btn){ btn.parentElement.querySelectorAll('.un-pago').forEach(b => { const on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); }
+function unApMet(k, btn){ unAp.metodoIni = k; unPickPago(btn); }
+function unAbMetSel(k, btn){ unAbMet = k; unPickPago(btn); }
+function unPagoTxt(m){ const p = UN_PAGOS[m]; return p ? `<span class="un-pago-tag"><i data-lucide="${p.i}"></i>${p.n}</span>` : ''; }
 function unOpenAp(id, tipo){
   const a = id ? unDocs.find(d => d.id === id) : null;
-  unAp = a ? JSON.parse(JSON.stringify(a)) : { id: null, colegio: un.colegio, fecha: cjToday(), cliente: '', telefono: '', estudiante: '', curso: '', nota: '', items: [], abonos: [], estado: 'apartado', abonoIni: '' };
+  unAp = a ? JSON.parse(JSON.stringify(a)) : { id: null, colegio: un.colegio, fecha: cjToday(), cliente: '', telefono: '', estudiante: '', curso: '', nota: '', items: [], abonos: [], estado: 'apartado', abonoIni: '', metodoIni: 'efectivo' };
   unAp.sel = { tipo: tipo || un.tipo || 'fisica', prenda: UN_CONJ_NAME, talla: null, cant: 1, precio: null };
   unRenderAp(true);
 }
@@ -9398,7 +9723,7 @@ function unRenderAp(first){
     </div>
     ${items ? `<div class="un-items">${items}</div>` : ''}
     <div class="un-total"><span>Total del pedido</span><b>${unMoney(total)}</b></div>
-    ${unAp.id ? '' : `<div class="un-field"><label for="unApAbono">Abono inicial</label><input id="unApAbono" class="un-input" inputmode="numeric" placeholder="$ 0" value="${unAp.abonoIni ? Number(unAp.abonoIni).toLocaleString('es-CO') : ''}" oninput="unFmtIn(this);unAp.abonoIni=unNum(this.value)"></div>`}
+    ${unAp.id ? '' : `<div class="un-field"><label for="unApAbono">Abono inicial</label><input id="unApAbono" class="un-input" inputmode="numeric" placeholder="$ 0" value="${unAp.abonoIni ? Number(unAp.abonoIni).toLocaleString('es-CO') : ''}" oninput="unFmtIn(this);unAp.abonoIni=unNum(this.value)"></div><div class="un-field"><label>Método de pago del abono</label>${unPagoChips(unAp.metodoIni || 'efectivo', 'unApMet')}</div>`}
     <div class="un-field"><label for="unApNota">Nota</label><textarea id="unApNota" class="un-input" placeholder="Ej. entregar el sábado, bordar nombre…" oninput="unAp.nota=this.value">${unEsc(unAp.nota)}</textarea></div>
     <div class="un-actions"><button class="un-btn" onclick="unCloseSheet()">Cancelar</button><button class="un-btn primary" onclick="unSaveAp()"><i data-lucide="check"></i>${unAp.id ? 'Guardar cambios' : 'Guardar apartado'}</button></div>`;
   if(first) unOpenSheet(html, { wide: true }); else unReplaceSheet(html);
@@ -9420,7 +9745,7 @@ function unApDel(k){ unAp.items.splice(k, 1); unRenderAp(false); }
 function unSaveAp(){
   if(!unAp.cliente.trim()){ showToast('Falta el cliente', 'Escribe el nombre de quien aparta.', 'warning'); document.getElementById('unApCli')?.focus(); return; }
   if(!unAp.items.length){ showToast('Pedido vacío', 'Agrega al menos una prenda o conjunto.', 'warning'); return; }
-  const { sel, abonoIni, ...data } = unAp;
+  const { sel, abonoIni, metodoIni, ...data } = unAp;
   data.cliente = data.cliente.trim(); data.telefono = (data.telefono || '').trim(); data.estudiante = (data.estudiante || '').trim(); data.curso = (data.curso || '').trim();
   let doc;
   if(data.id){
@@ -9428,7 +9753,7 @@ function unSaveAp(){
     Object.assign(doc, data);
   } else {
     doc = { ...data, tv: 2, id: cjUid('una'), kind: 'apartado', createdAt: new Date().toISOString() };
-    if(abonoIni) doc.abonos = [{ id: cjUid('ab'), fecha: cjToday(), valor: abonoIni }];
+    if(abonoIni) doc.abonos = [{ id: cjUid('ab'), fecha: cjToday(), valor: abonoIni, metodo: metodoIni || 'efectivo' }];
     unDocs.push(doc);
   }
   unTouch(doc);
@@ -9445,7 +9770,7 @@ function unOpenApDetalle(id){
   const tel = String(a.telefono || '').replace(/\D/g, '');
   const wa = tel ? (tel.length === 10 ? '57' + tel : tel) : '';
   const items = (a.items || []).map(it => `<div class="un-item"><img src="${unFoto(col, it.tipo)}" alt=""><div><b>${it.cant}× ${unItemLabel(it)}</b><small>${UN_TIPO[it.tipo].corto} · talla ${unTalla(it.tipo, it.prenda, it.talla)} · ${unMoney(it.precio)} c/u</small></div><span class="amt">${unMoney(it.precio * it.cant)}</span></div>`).join('');
-  const abonos = (a.abonos || []).map(x => { const dd = unDay(x.fecha); return `<div class="un-item"><div><b>${unMoney(x.valor)}</b><small>${dd.d} ${dd.m}</small></div>${a.estado === 'apartado' ? `<button class="un-x" aria-label="Quitar abono" onclick="unDelAbono('${a.id}','${x.id}')"><i data-lucide="x"></i></button>` : ''}</div>`; }).join('');
+  const abonos = (a.abonos || []).map(x => { const dd = unDay(x.fecha); return `<div class="un-item"><div><b>${unMoney(x.valor)}</b><small>${dd.d} ${dd.m} ${unPagoTxt(x.metodo)}</small></div>${a.estado === 'apartado' ? `<button class="un-x" aria-label="Quitar abono" onclick="unDelAbono('${a.id}','${x.id}')"><i data-lucide="x"></i></button>` : ''}</div>`; }).join('');
   const estado = a.estado === 'entregado' ? '<span class="un-pill ok">Entregado</span>' : a.estado === 'cancelado' ? '<span class="un-pill gray">Cancelado</span>' : saldo === 0 ? '<span class="un-pill ok">Pagado · por entregar</span>' : '<span class="un-pill">Apartado</span>';
   const dd = cjParts(a.fecha);
   const acciones = a.estado === 'apartado'
@@ -9463,15 +9788,15 @@ function unOpenApDetalle(id){
     ${a.nota ? `<div class="un-hint" style="margin:-4px 0 12px"><i data-lucide="sticky-note"></i>${unEsc(a.nota)}</div>` : ''}
     <div class="un-lbl" style="margin-bottom:8px">Abonos</div>
     ${abonos ? `<div class="un-items">${abonos}</div>` : '<div class="un-hint" style="margin:0 0 12px">Sin abonos todavía.</div>'}
-    ${a.estado === 'apartado' && saldo > 0 ? `<div class="un-addline" style="margin-bottom:6px"><div class="un-field price"><label for="unAbVal">Nuevo abono</label><input id="unAbVal" class="un-input" inputmode="numeric" placeholder="$ 0" oninput="unFmtIn(this)"></div><button class="un-btn soft" onclick="unAddAbono('${a.id}',unNum(document.getElementById('unAbVal').value))"><i data-lucide="hand-coins"></i>Abonar</button><button class="un-btn" onclick="unAddAbono('${a.id}',${saldo})">Pagar saldo</button></div>` : ''}
+    ${a.estado === 'apartado' && saldo > 0 ? `<div class="un-lbl" style="margin:4px 0 6px">Método de pago</div>${unPagoChips(unAbMet, 'unAbMetSel')}<div class="un-addline" style="margin-bottom:6px"><div class="un-field price"><label for="unAbVal">Nuevo abono</label><input id="unAbVal" class="un-input" inputmode="numeric" placeholder="$ 0" oninput="unFmtIn(this)"></div><button class="un-btn soft" onclick="unAddAbono('${a.id}',unNum(document.getElementById('unAbVal').value))"><i data-lucide="hand-coins"></i>Abonar</button><button class="un-btn" onclick="unAddAbono('${a.id}',${saldo})">Pagar saldo</button></div>` : ''}
     ${acciones}`, { wide: true });
 }
 function unAddAbono(id, valor){
   const a = unDocs.find(d => d.id === id); if(!a || !valor) return;
   a.abonos = a.abonos || [];
-  a.abonos.push({ id: cjUid('ab'), fecha: cjToday(), valor });
+  a.abonos.push({ id: cjUid('ab'), fecha: cjToday(), valor, metodo: unAbMet });
   unTouch(a); unRender(); unOpenApDetalle(id);
-  showToast('Abono registrado', unMoney(valor), 'success');
+  showToast('Abono registrado', unMoney(valor) + ' · ' + (UN_PAGOS[unAbMet]?.n || ''), 'success');
 }
 function unDelAbono(id, abId){
   const a = unDocs.find(d => d.id === id); if(!a) return;
