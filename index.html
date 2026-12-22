@@ -1605,7 +1605,9 @@
     #uniApp.sc-reg { --u-c: #2F5BD3; --u-c2: #1B2F7A; --u-soft: #E8EEFD; --u-glow: rgba(47,91,211,0.30); }
     #uniApp.sc-reg .un-school { display: none; }
     #uniApp .un-dock-add { transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), opacity 0.25s ease, background 0.3s; }
-    #uniApp.sc-reg .un-dock-add { transform: scale(0.3); opacity: 0; pointer-events: none; }
+    #uniApp .un-dock-add { flex: none; overflow: hidden; transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), opacity 0.25s ease, background 0.3s, width 0.4s cubic-bezier(.5,0,.2,1), margin 0.4s cubic-bezier(.5,0,.2,1); }
+    #uniApp.sc-reg .un-dock-add { transform: scale(0.3); opacity: 0; pointer-events: none; width: 0; margin-left: -10px; }
+    @media (max-width: 560px) { #uniApp.sc-reg .un-dock-add { margin-left: -8px; } }
     .un-input.un-ro { display: flex; align-items: center; background: var(--u-soft); border-color: transparent; color: var(--u-c); font-weight: 800; }
     .un-total small { display: block; font-size: 12px; font-weight: 600; color: var(--u-ink3); margin-top: 2px; }
     .un-emx tr.gan-row td { font-size: 11.5px; font-weight: 700; color: #0E8A5F; text-align: center; padding-bottom: 8px; }
@@ -1725,6 +1727,41 @@
     #uniApp .un-r-col.sel::before { background: rgba(47,91,211,0.12); box-shadow: inset 0 0 0 1px rgba(47,91,211,0.25); }
     #uniApp .un-r-kpi .ic { box-shadow: inset 0 0 0 1px rgba(47,91,211,0.15); }
     #uniApp .un-r-split { background: rgba(255,255,255,0.22); }
+    .un-kv .g { background: #E3F4EA; } .un-kv .g small { color: #0B5E33; } .un-kv .g b { color: #0B6B3A; }
+    .un-fxis { display: grid; gap: 12px; margin-bottom: 12px; }
+    @media (min-width: 900px) { .un-fxis { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; } }
+    .un-fxi { background: #fff; border: 1px solid #CFD3E1; border-radius: 18px; padding: 12px; box-shadow: 0 1px 2px rgba(20,22,45,0.10), 0 8px 22px rgba(20,22,45,0.10); }
+    .un-fxi header { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px solid #E4E6EE; }
+    .un-fxi header img { width: 46px; height: 52px; object-fit: contain; border-radius: 12px; background: #F3F4F9; border: 1px solid #E4E6EE; flex: none; }
+    .un-fxi .nm { flex: 1; min-width: 0; }
+    .un-fxi .nm b { display: block; font-size: 16px; font-weight: 800; }
+    .un-fxi .nm small { display: block; font-size: 12px; color: var(--u-ink2); font-weight: 600; }
+    .un-fxi .tt { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .un-fxi .tt > b { font-size: 16px; font-weight: 800; }
+    .un-gan-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: #E3F4EA; color: #0B6B3A; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .un-gan-pill svg { width: 13px; height: 13px; }
+    .un-fxi-head, .un-fxi-row { display: grid; grid-template-columns: 44px 42px minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr); gap: 6px; align-items: center; }
+    .un-fxi-head { font-size: 10.5px; font-weight: 700; color: var(--u-ink3); text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 4px 6px; }
+    .un-fxi-head span:last-child, .un-fxi-row > b { text-align: right; }
+    .un-fxi-row { padding: 8px 4px; border-radius: 10px; font-size: 13px; }
+    .un-fxi-row:nth-child(odd) { background: #F5F6FA; }
+    .un-fxi-row .tl { justify-self: start; min-width: 34px; text-align: center; padding: 3px 6px; border-radius: 8px; background: var(--u-soft); color: var(--u-c); font-weight: 800; font-size: 12.5px; }
+    .un-fxi-row .q { font-weight: 800; }
+    .un-fxi-row small { font-size: 10.5px; font-weight: 600; color: var(--u-ink3); margin-left: 2px; }
+    .un-fxi-row .pv { font-weight: 600; color: var(--u-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .un-fxi-row .gn { font-weight: 800; color: #0B6B3A; white-space: nowrap; }
+    .un-fxi-row > b { font-weight: 800; white-space: nowrap; }
+    @media (max-width: 380px) { .un-fxi-row .pv small { display: none; } .un-fxi-row { font-size: 12.5px; } }
+    .un-r-rep { min-height: 44px; padding: 0 16px; font-size: 14px; border-radius: 14px; }
+    #uniApp .un-chips.un-rep-rap { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); overflow: visible; gap: 8px; margin-bottom: 8px; padding: 2px 0 10px; }
+    #uniApp .un-rep-rap .un-chip { justify-content: center; }
+    @media (min-width: 700px) { #uniApp .un-chips.un-rep-rap { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    .un-rep-prev { margin: 12px 0 4px; border-radius: 18px; border: 1px solid var(--u-line); background: #E6E8F0; padding: 10px; max-height: 58vh; overflow: auto; box-shadow: inset 0 1px 3px rgba(20,22,45,0.08); }
+    .un-rep-prev img { display: block; width: 100%; max-width: 520px; margin: 0 auto; border-radius: 12px; box-shadow: 0 8px 24px rgba(20,22,45,0.18); }
+    .un-rep-load { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 160px; color: var(--u-ink2); font-weight: 600; font-size: 14px; }
+    .un-rep-load svg { width: 20px; height: 20px; animation: unSpin 0.9s linear infinite; }
+    @keyframes unSpin { to { transform: rotate(360deg); } }
+    #uniApp .un-btn:disabled { opacity: 0.5; }
     .un-love { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; background: rgba(10,14,40,0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: unLoveBg 0.3s ease both; cursor: pointer; }
     .un-love.out { animation: unLoveBgOut 0.28s ease both; }
     .un-love-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 34px 22px; border-radius: 28px; background: #fff; box-shadow: 0 24px 60px rgba(10,14,40,0.35); animation: unLovePop 0.5s cubic-bezier(.2,1.4,.4,1) both; }
@@ -9255,7 +9292,7 @@ function unViewReg(){
     return `<button type="button" class="un-r-mov" onclick="unOpenApDetalle('${m.id}')"><span class="ic ${m.tipo}"><i data-lucide="${m.tipo === 'venta' ? 'package-check' : 'hand-coins'}"></i></span>
       <span class="t"><b>${unEsc(m.cli || 'Cliente')}</b><small><i class="un-r-dot ${m.col === 'Normal' ? 'nor' : 'ind'}"></i>${UN_COLEGIOS[m.col]} · ${m.tipo === 'venta' ? 'Venta entregada' : 'Abono' + (UN_PAGOS[m.m] ? ' · ' + UN_PAGOS[m.m].n : '')} · ${dd.d} ${dd.m}</small></span><b class="v">${unMoney(m.v)}</b></button>`; }).join('');
   return `
-    <div class="un-r-head"><div><div class="un-r-title">Registros</div><div class="un-r-sub">Normal e Industrial juntos</div></div></div>
+    <div class="un-r-head"><div><div class="un-r-title">Registros</div><div class="un-r-sub">Normal e Industrial juntos</div></div><button class="un-btn primary un-r-rep" onclick="unOpenReporte()"><i data-lucide="image-down"></i>Reporte</button></div>
     <div class="un-chips un-r-per" role="tablist" aria-label="Periodo">${Object.entries(UN_PERIODOS).map(([k, n]) => `<button role="tab" aria-selected="${R.per === k}" class="un-chip ${R.per === k ? 'on' : ''}" onclick="unRegPer('${k}')">${n}</button>`).join('')}</div>
     <div class="un-r-grid">
       <section class="un-r-hero">
@@ -9307,6 +9344,248 @@ function unRegTip(){
   const R = unRegData(), B = R.buckets, i = Math.min(un.regSel ?? B.length - 1, B.length - 1), b = B[i]; if(!b) return;
   el.innerHTML = `<b>${b.label}</b><span><i class="un-r-dot nor"></i>Normal ${unMoney(b.Normal)}</span><span><i class="un-r-dot ind"></i>Industrial ${unMoney(b.Industrial)}</span><span class="tot">Total ${unMoney(b.Normal + b.Industrial)}</span>`;
 }
+// ── Reporte para el proveedor: imagen vertical (PNG) con inventario y ventas de un rango de fechas ──
+let unRep = null, unRepTimer = null;
+const UN_MES_L = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function unFechaLarga(iso){ const p = cjParts(iso); return `${p.d} de ${UN_MES_L[p.m]} de ${p.y}`; }
+function unRangoRapido(k){
+  const hoy = new Date(cjToday() + 'T12:00:00'), d = new Date(hoy), h = new Date(hoy);
+  const lunes = x => { const y = new Date(x); y.setDate(y.getDate() - ((y.getDay() + 6) % 7)); return y; };
+  if(k === 'semana'){ return [unIso(lunes(hoy)), unIso(hoy)]; }
+  if(k === 'pasada'){ const l = lunes(hoy); l.setDate(l.getDate() - 7); const dm = new Date(l); dm.setDate(dm.getDate() + 6); return [unIso(l), unIso(dm)]; }
+  if(k === '7d'){ d.setDate(d.getDate() - 6); return [unIso(d), unIso(h)]; }
+  if(k === 'mes'){ d.setDate(1); return [unIso(d), unIso(h)]; }
+}
+function unOpenReporte(){
+  const [a, b] = unRangoRapido('semana');
+  unRep = { desde: a, hasta: b, rapido: 'semana', blob: null, url: null };
+  const rap = { semana: 'Esta semana', pasada: 'Semana pasada', '7d': 'Últimos 7 días', mes: 'Este mes' };
+  unOpenSheet(`
+    <h4><i data-lucide="image-down"></i>Reporte para el proveedor</h4>
+    <div class="un-h-sub">Elige las fechas. Se arma una imagen con el inventario y las ventas de los dos colegios, lista para mandar por WhatsApp.</div>
+    <div class="un-chips un-rep-rap">${Object.entries(rap).map(([k, n]) => `<button type="button" class="un-chip ${k === 'semana' ? 'on' : ''}" data-k="${k}" onclick="unRepRapido('${k}')">${n}</button>`).join('')}</div>
+    <div class="un-grid2">
+      <div class="un-field"><label for="unRepDesde">Desde</label><input id="unRepDesde" type="date" class="un-input" value="${a}" onchange="unRepFecha()"></div>
+      <div class="un-field"><label for="unRepHasta">Hasta</label><input id="unRepHasta" type="date" class="un-input" value="${b}" onchange="unRepFecha()"></div>
+    </div>
+    <div class="un-rep-prev" id="unRepPrev"><div class="un-rep-load"><i data-lucide="loader-circle"></i>Armando el reporte…</div></div>
+    <div class="un-actions"><button class="un-btn primary" id="unRepShare" onclick="unRepCompartir()" disabled><i data-lucide="share-2"></i>Compartir</button><button class="un-btn" onclick="unRepCopiar()" id="unRepCopy" disabled><i data-lucide="copy"></i>Copiar imagen</button></div>
+    <div class="un-actions" style="margin-top:8px"><button class="un-btn" onclick="unRepDescargar()" id="unRepDown" disabled><i data-lucide="download"></i>Descargar</button></div>
+    <div class="un-hint" style="margin-top:10px"><i data-lucide="info"></i>En el celular, <b>Compartir</b> abre WhatsApp y los demás chats. En el computador, <b>Copiar imagen</b> y la pegas en el chat (Ctrl+V).</div>`, { wide: true });
+  unRepGenerar();
+}
+function unRepRapido(k){
+  const [a, b] = unRangoRapido(k);
+  unRep.rapido = k; document.getElementById('unRepDesde').value = a; document.getElementById('unRepHasta').value = b;
+  document.querySelectorAll('#unSheetHost .un-rep-rap .un-chip').forEach(c => c.classList.toggle('on', c.dataset.k === k));
+  unRepFecha(true);
+}
+function unRepFecha(rapido){
+  let a = document.getElementById('unRepDesde').value, b = document.getElementById('unRepHasta').value;
+  if(!a || !b) return;
+  if(a > b){ [a, b] = [b, a]; document.getElementById('unRepDesde').value = a; document.getElementById('unRepHasta').value = b; }
+  unRep.desde = a; unRep.hasta = b;
+  if(!rapido) document.querySelectorAll('#unSheetHost .un-rep-rap .un-chip').forEach(c => c.classList.remove('on'));
+  clearTimeout(unRepTimer); unRepTimer = setTimeout(unRepGenerar, 150);
+}
+// Números del reporte: inventario al cierre (hasta) y movimiento del rango
+function unRepDatos(desde, hasta){
+  const en = f => !!f && f >= desde && f <= hasta, hasta_ = f => !!f && f <= hasta;
+  const R = { cols: {}, dias: [], prendas: {}, tallas: {} };
+  UN_COLS.forEach(c => R.cols[c] = { recibido: 0, vendidas: 0, venta: 0, bodega: 0, apartadas: 0, porTipo: { fisica: 0, nina: 0, nino: 0 }, pedidos: 0 });
+  const st = {};   // colegio|tipo|prenda|talla → ent, sal
+  const g = k => st[k] || (st[k] = { ent: 0, sal: 0, res: 0 });
+  UN_COLS.forEach(col => unInvoices(col).forEach(inv => (inv.items || []).forEach(it => { const u = it.uni; if(!u) return;
+    const q = Number(it.qty) || 0;
+    if(hasta_(inv.date)) g(`${col}|${u.tipo}|${u.prenda}|${u.talla}`).ent += q;
+    if(en(inv.date)) R.cols[col].recibido += q;
+  })));
+  unDocs.forEach(d => {
+    const c = R.cols[d.colegio]; if(!c) return;
+    if(d.kind === 'entrada') (d.items || []).forEach(it => { const q = Number(it.cant) || 0; if(hasta_(d.fecha)) g(`${d.colegio}|${it.tipo}|${it.prenda}|${it.talla}`).ent += q; if(en(d.fecha)) c.recibido += q; });
+    if(d.kind !== 'apartado' || d.estado === 'cancelado') return;
+    const prendas = (d.items || []).flatMap(it => unExpand(it, d.colegio));
+    if(d.estado === 'entregado'){
+      const f = d.entregado || d.fecha;
+      if(hasta_(f)) prendas.forEach(x => g(`${d.colegio}|${x.tipo}|${x.prenda}|${x.talla}`).sal += Number(x.cant) || 0);
+      if(en(f)){
+        const tot = unApTotal(d), uds = prendas.reduce((s, x) => s + (Number(x.cant) || 0), 0);
+        c.venta += tot; c.vendidas += uds; c.pedidos++;
+        R.dias.push({ f, col: d.colegio, v: tot });
+        prendas.forEach(x => { const k = `${d.colegio}|${x.tipo}|${x.prenda}`; R.prendas[k] = (R.prendas[k] || 0) + (Number(x.cant) || 0); });
+      }
+    } else if(hasta_(d.fecha)) prendas.forEach(x => { g(`${d.colegio}|${x.tipo}|${x.prenda}|${x.talla}`).res += Number(x.cant) || 0; c.apartadas += Number(x.cant) || 0; });
+  });
+  Object.entries(st).forEach(([k, v]) => { const [col, tipo, prenda, talla] = k.split('|'); const b = Math.max(0, v.ent - v.sal);
+    R.cols[col].bodega += b; R.cols[col].porTipo[tipo] += b;
+    const kk = `${col}|${tipo}|${prenda}`; R.tallas[kk] = R.tallas[kk] || Array(UN_TALLAS.length).fill(0); R.tallas[kk][Number(talla)] += b; });
+  return R;
+}
+async function unRepGenerar(){
+  const prev = document.getElementById('unRepPrev'); if(!prev || !unRep) return;
+  ['unRepShare', 'unRepCopy', 'unRepDown'].forEach(id => { const b = document.getElementById(id); if(b) b.disabled = true; });
+  try{
+    const canvas = await unRepCanvas(unRep.desde, unRep.hasta);
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    if(!unRep) return;
+    if(unRep.url) URL.revokeObjectURL(unRep.url);
+    unRep.blob = blob; unRep.url = URL.createObjectURL(blob);
+    prev.innerHTML = `<img src="${unRep.url}" alt="Vista previa del reporte">`;
+    ['unRepShare', 'unRepCopy', 'unRepDown'].forEach(id => { const b = document.getElementById(id); if(b) b.disabled = false; });
+  }catch(e){ console.warn(e); prev.innerHTML = '<div class="un-rep-load">No se pudo armar el reporte.</div>'; }
+}
+function unRepNombre(){ return `reporte-uniformes-${unRep.desde}-a-${unRep.hasta}.png`; }
+async function unRepCompartir(){
+  if(!unRep?.blob) return;
+  const file = new File([unRep.blob], unRepNombre(), { type: 'image/png' });
+  if(navigator.canShare && navigator.canShare({ files: [file] })){
+    try{ await navigator.share({ files: [file], title: 'Reporte de uniformes', text: `Reporte de uniformes Jahdiel · ${unFechaLarga(unRep.desde)} al ${unFechaLarga(unRep.hasta)}` }); }
+    catch(e){ if(e.name !== 'AbortError') showToast('No se pudo compartir', 'Usa Descargar o Copiar imagen.', 'warning'); }
+  } else {
+    const ok = await unRepCopiar(true);
+    if(!ok) unRepDescargar();
+    showToast(ok ? 'Imagen copiada' : 'Imagen descargada', ok ? 'Pégala en el chat de WhatsApp con Ctrl+V.' : 'Adjúntala en el chat de WhatsApp.', 'info', 4000);
+  }
+}
+async function unRepCopiar(silencio){
+  if(!unRep?.blob) return false;
+  try{ await navigator.clipboard.write([new ClipboardItem({ 'image/png': unRep.blob })]); if(silencio !== true) showToast('Imagen copiada', 'Pégala en el chat con Ctrl+V.', 'success'); return true; }
+  catch(e){ if(silencio !== true) showToast('No se pudo copiar', 'Usa Descargar.', 'warning'); return false; }
+}
+function unRepDescargar(){
+  if(!unRep?.url) return;
+  const a = document.createElement('a'); a.href = unRep.url; a.download = unRepNombre(); document.body.appendChild(a); a.click(); a.remove();
+}
+// Dibujo del reporte (canvas 1080 px de ancho; el alto se ajusta al contenido)
+async function unRepCanvas(desde, hasta){
+  try{ await Promise.all(['700 40px "Space Grotesk"', '800 30px Inter', '600 26px Inter', '500 24px Inter'].map(f => document.fonts.load(f))); }catch{}
+  const logo = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '/favicon.png'; });
+  const fotos = {};
+  await Promise.all(UN_COLS.flatMap(c => UN_TIPOS.map(t => new Promise(res => { const i = new Image(); i.onload = () => { fotos[c + t] = i; res(); }; i.onerror = res; i.src = unFoto(c, t); }))));
+  const D = unRepDatos(desde, hasta);
+  const W = 1080, P = 56, CW = W - P * 2;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = 7000;
+  const x = cv.getContext('2d');
+  const C = { bg: '#E6E8F0', card: '#FFFFFF', line: '#CFD3E1', ink: '#14152A', ink2: '#45485F', ink3: '#6A6D85', navy: '#1B2F7A', blue: '#2F5BD3', nor: '#EF5A6F', ind: '#0E6B3B', norT: '#C8102E', indT: '#0B6B3A', soft: '#F3F4F9' };
+  const F = (w, s, fam) => `${w} ${s}px ${fam === 'g' ? '"Space Grotesk"' : 'Inter'}, sans-serif`;
+  const rr = (X, Y, w, h, r) => { x.beginPath(); x.roundRect(X, Y, w, h, r); };
+  const card = (Y, h) => { x.save(); x.shadowColor = 'rgba(20,22,45,0.12)'; x.shadowBlur = 24; x.shadowOffsetY = 6; rr(P, Y, CW, h, 28); x.fillStyle = C.card; x.fill(); x.restore(); rr(P, Y, CW, h, 28); x.strokeStyle = C.line; x.lineWidth = 2; x.stroke(); };
+  const txt = (t, X, Y, f, col, al = 'left') => { x.font = f; x.fillStyle = col; x.textAlign = al; x.textBaseline = 'alphabetic'; x.fillText(t, X, Y); };
+  const titulo = (t, sub, Y) => { txt(t, P + 32, Y + 58, F(700, 34, 'g'), C.ink); if(sub) txt(sub, W - P - 32, Y + 58, F(600, 22), C.ink3, 'right'); };
+  const money = n => unMoney(n);
+  const num = n => Number(n || 0).toLocaleString('es-CO');
+  // Fondo
+  x.fillStyle = C.bg; x.fillRect(0, 0, W, cv.height);
+  // Encabezado
+  const HH = 340;
+  const gr = x.createLinearGradient(0, 0, W, HH); gr.addColorStop(0, '#2F5BD3'); gr.addColorStop(1, '#1B2F7A');
+  x.fillStyle = gr; x.fillRect(0, 0, W, HH);
+  x.globalAlpha = 0.08; x.fillStyle = '#fff'; x.beginPath(); x.arc(W - 90, 40, 220, 0, Math.PI * 2); x.fill(); x.beginPath(); x.arc(W - 260, HH + 40, 140, 0, Math.PI * 2); x.fill(); x.globalAlpha = 1;
+  rr(P, 52, 112, 112, 28); x.fillStyle = '#fff'; x.fill();
+  if(logo){ x.save(); rr(P + 6, 58, 100, 100, 24); x.clip(); x.drawImage(logo, P + 6, 58, 100, 100); x.restore(); }
+  txt('JAHDIEL', P + 140, 102, F(700, 44, 'g'), '#fff');
+  txt('Tienda de ropa', P + 140, 142, F(600, 26), 'rgba(255,255,255,0.85)');
+  txt('Reporte de uniformes', P, 236, F(700, 50, 'g'), '#fff');
+  txt(`${unFechaLarga(desde)}  —  ${unFechaLarga(hasta)}`, P, 284, F(600, 27), 'rgba(255,255,255,0.9)');
+  // etiquetas de colegios
+  let px0 = W - P;
+  [['Industrial', C.ind], ['Normal', C.nor]].forEach(([n, c]) => { x.font = F(700, 22); const w = x.measureText(n).width + 64; px0 -= w; rr(px0, 92, w - 12, 46, 23); x.fillStyle = 'rgba(255,255,255,0.14)'; x.fill(); x.fillStyle = c; x.beginPath(); x.arc(px0 + 24, 115, 9, 0, Math.PI * 2); x.fill(); txt(n, px0 + 42, 123, F(700, 22), '#fff'); });
+  let y = HH + 36;
+  // Resumen (4 tarjetas)
+  const tot = k => D.cols.Normal[k] + D.cols.Industrial[k];
+  const kpis = [['Mercancía en bodega', num(tot('bodega')), 'prendas al cierre'], ['Prendas vendidas', num(tot('vendidas')), `${tot('pedidos')} pedido${tot('pedidos') !== 1 ? 's' : ''} entregado${tot('pedidos') !== 1 ? 's' : ''}`], ['Valor vendido', money(tot('venta')), 'en el periodo'], ['Mercancía recibida', num(tot('recibido')), 'prendas en el periodo']];
+  const kw = (CW - 24) / 2, kh = 172;
+  kpis.forEach((k, i) => { const X = P + (i % 2) * (kw + 24), Y = y + Math.floor(i / 2) * (kh + 24);
+    x.save(); x.shadowColor = 'rgba(20,22,45,0.12)'; x.shadowBlur = 20; x.shadowOffsetY = 5; rr(X, Y, kw, kh, 26); x.fillStyle = '#fff'; x.fill(); x.restore(); rr(X, Y, kw, kh, 26); x.strokeStyle = C.line; x.lineWidth = 2; x.stroke();
+    rr(X, Y, 10, kh, [26, 0, 0, 26]); x.fillStyle = C.blue; x.fill();
+    txt(k[0], X + 34, Y + 52, F(700, 24), C.ink2); txt(k[1], X + 34, Y + 112, F(700, 50, 'g'), C.ink); txt(k[2], X + 34, Y + 148, F(500, 21), C.ink3); });
+  y += kh * 2 + 24 + 32;
+  // Por colegio
+  const ch = 360; card(y, ch); titulo('Por colegio', '', y);
+  const colw = (CW - 64 - 24) / 2;
+  UN_COLS.forEach((col, i) => { const c = D.cols[col], X = P + 32 + i * (colw + 24), Y = y + 92, color = col === 'Normal' ? C.nor : C.ind, colT = col === 'Normal' ? C.norT : C.indT;
+    rr(X, Y, colw, 238, 22); x.fillStyle = C.soft; x.fill(); x.strokeStyle = '#E0E3EC'; x.lineWidth = 2; x.stroke();
+    x.fillStyle = color; x.beginPath(); x.arc(X + 32, Y + 40, 11, 0, Math.PI * 2); x.fill();
+    txt(UN_COLEGIOS[col], X + 54, Y + 50, F(700, 30, 'g'), colT);
+    const filas = [['En bodega', num(c.bodega) + ' prendas'], ['Vendidas', num(c.vendidas) + ' prendas'], ['Valor vendido', money(c.venta)], ['Recibidas', num(c.recibido) + ' prendas'], ['Apartadas', num(c.apartadas) + ' prendas']];
+    filas.forEach((f, k) => { const yy = Y + 92 + k * 32; txt(f[0], X + 24, yy, F(600, 21), C.ink2); txt(f[1], X + colw - 24, yy, F(800, 21), C.ink, 'right'); });
+  });
+  y += ch + 32;
+  // Ventas por día (barras apiladas)
+  const dias = []; for(let d = new Date(desde + 'T12:00:00'); unIso(d) <= hasta && dias.length < 62; d.setDate(d.getDate() + 1)) dias.push(unIso(d));
+  const porDia = dias.map(f => ({ f, Normal: 0, Industrial: 0 }));
+  const idx = new Map(dias.map((f, i) => [f, i]));
+  D.dias.forEach(e => { const i = idx.get(e.f); if(i != null) porDia[i][e.col] += e.v; });
+  const gh = 470; card(y, gh); titulo('Ventas por día', 'Valor vendido', y);
+  txt('●', P + 32, y + 104, F(700, 22), C.nor); txt('Normal', P + 58, y + 104, F(600, 22), C.ink2);
+  txt('●', P + 170, y + 104, F(700, 22), C.ind); txt('Industrial', P + 196, y + 104, F(600, 22), C.ink2);
+  const gx = P + 32, gy = y + 140, gw = CW - 64, gH = 250;
+  const max = Math.max(1, ...porDia.map(d => d.Normal + d.Industrial));
+  x.strokeStyle = '#E4E6EE'; x.lineWidth = 2;
+  [0.25, 0.5, 0.75, 1].forEach(t => { x.beginPath(); x.moveTo(gx, gy + gH - gH * t); x.lineTo(gx + gw, gy + gH - gH * t); x.stroke(); });
+  if(porDia.length > 14) txt(cjShort(max), gx, gy - 8, F(600, 18), C.ink3);
+  x.strokeStyle = '#C9CDDB'; x.beginPath(); x.moveTo(gx, gy + gH); x.lineTo(gx + gw, gy + gH); x.stroke();
+  const bw = gw / porDia.length, bar = Math.min(56, bw * 0.62), cada = porDia.length > 16 ? Math.ceil(porDia.length / 10) : 1;
+  porDia.forEach((d, i) => { const cx = gx + bw * i + bw / 2; let top = gy + gH;
+    const hN = d.Normal / max * gH, hI = d.Industrial / max * gH;
+    if(hN > 0){ top -= hN; x.fillStyle = C.nor; rr(cx - bar / 2, top, bar, hN, hI > 0 ? 0 : [6, 6, 0, 0]); x.fill(); }
+    if(hI > 0){ top -= hI + (hN > 0 ? 3 : 0); x.fillStyle = C.ind; rr(cx - bar / 2, top, bar, hI, [6, 6, 0, 0]); x.fill(); }
+    const t = d.Normal + d.Industrial;
+    if(t && porDia.length <= 14) txt(cjShort(t), cx, top - 10, F(700, 18), C.ink, 'center');
+    if(i % cada === 0 || i === porDia.length - 1){ const p = cjParts(d.f); txt(String(p.d), cx, gy + gH + 30, F(600, 19), C.ink3, 'center'); if(porDia.length <= 8) txt(['dom','lun','mar','mié','jue','vie','sáb'][new Date(d.f + 'T12:00:00').getDay()], cx, gy + gH + 54, F(500, 17), C.ink3, 'center'); }
+  });
+  if(!D.dias.length) txt('Sin ventas entregadas en estas fechas', W / 2, gy + gH / 2, F(600, 24), C.ink3, 'center');
+  y += gh + 32;
+  // Lo vendido por prenda
+  const vend = Object.entries(D.prendas).sort((a, b) => b[1] - a[1]);
+  const vh = 120 + Math.max(1, vend.length) * 66 + 20; card(y, vh); titulo('Lo vendido por prenda', 'Unidades', y);
+  const maxV = Math.max(1, ...vend.map(v => v[1]));
+  if(!vend.length) txt('Aún no hay ventas entregadas en estas fechas.', P + 32, y + 140, F(500, 23), C.ink3);
+  vend.forEach(([k, n], i) => { const [col, t, p] = k.split('|'), Y = y + 104 + i * 66, color = col === 'Normal' ? C.nor : C.ind;
+    if(i % 2 === 0){ rr(P + 20, Y - 8, CW - 40, 60, 14); x.fillStyle = C.soft; x.fill(); }
+    x.fillStyle = color; x.beginPath(); x.arc(P + 44, Y + 22, 9, 0, Math.PI * 2); x.fill();
+    txt(p, P + 64, Y + 20, F(700, 23), C.ink); txt(`${UN_TIPO[t].corto} · ${UN_COLEGIOS[col]}`, P + 64, Y + 44, F(500, 18), C.ink3);
+    const bx = P + 420, bwid = CW - 420 - 130; rr(bx, Y + 12, bwid, 18, 9); x.fillStyle = '#DEE1EB'; x.fill(); rr(bx, Y + 12, Math.max(18, bwid * n / maxV), 18, 9); x.fillStyle = color; x.fill();
+    txt(num(n), W - P - 32, Y + 30, F(800, 26, 'g'), C.ink, 'right'); });
+  y += vh + 32;
+  // Inventario por talla (al cierre)
+  UN_COLS.forEach(col => {
+    const filas = UN_TIPOS.flatMap(t => unPrendas(col, t).map(p => ({ t, p, v: D.tallas[`${col}|${t}|${p}`] }))).filter(r => r.v && r.v.some(n => n > 0));
+    const colT = col === 'Normal' ? C.norT : C.indT, color = col === 'Normal' ? C.nor : C.ind;
+    const th = 150 + Math.max(1, filas.length) * 54 + 20; card(y, th);
+    x.fillStyle = color; x.beginPath(); x.arc(P + 44, y + 48, 11, 0, Math.PI * 2); x.fill();
+    txt(`Inventario ${UN_COLEGIOS[col]} por talla`, P + 66, y + 58, F(700, 32, 'g'), colT);
+    txt(`${num(D.cols[col].bodega)} en bodega`, W - P - 32, y + 58, F(700, 22), C.ink2, 'right');
+    const c0 = 250, cw = (CW - 64 - c0 - 70) / UN_TALLAS.length, hy = y + 112;
+    txt('Prenda', P + 32, hy, F(700, 18), C.ink3);
+    UN_TALLAS.forEach((tl, i) => txt(tl, P + 32 + c0 + cw * i + cw / 2, hy, F(700, 18), C.ink3, 'center'));
+    txt('Total', W - P - 32, hy, F(700, 18), C.ink3, 'right');
+    if(!filas.length) txt('Sin mercancía en bodega.', P + 32, hy + 50, F(500, 22), C.ink3);
+    filas.forEach((r, k) => { const Y = hy + 22 + k * 54;
+      if(k % 2 === 0){ rr(P + 20, Y, CW - 40, 50, 12); x.fillStyle = C.soft; x.fill(); }
+      txt(r.p, P + 32, Y + 24, F(700, 20), C.ink); txt(UN_TIPO[r.t].corto, P + 32, Y + 44, F(500, 15), C.ink3);
+      r.v.forEach((n, i) => txt(n ? String(n) : '·', P + 32 + c0 + cw * i + cw / 2, Y + 33, F(n ? 700 : 500, 20), n ? C.ink : '#B4B7C7', 'center'));
+      txt(num(r.v.reduce((a, b) => a + b, 0)), W - P - 32, Y + 33, F(800, 21), C.ink, 'right'); });
+    y += th + 32;
+  });
+  // Fotos de referencia + pie de página
+  const fh = 96; let fx = P;
+  UN_COLS.forEach(c => UN_TIPOS.forEach(t => { const im = fotos[c + t]; rr(fx, y, 150, fh, 18); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = C.line; x.lineWidth = 2; x.stroke();
+    if(im){ const s = Math.min(130 / im.width, (fh - 12) / im.height); x.drawImage(im, fx + 75 - im.width * s / 2, y + fh / 2 - im.height * s / 2, im.width * s, im.height * s); }
+    fx += 161; }));
+  y += fh + 32;
+  const FH = 150;
+  x.fillStyle = C.navy; x.fillRect(0, y, W, FH);
+  if(logo){ x.save(); rr(P, y + 35, 80, 80, 20); x.fillStyle = '#fff'; x.fill(); x.clip(); x.drawImage(logo, P + 4, y + 39, 72, 72); x.restore(); }
+  txt('Tienda Jahdiel · Tienda de ropa', P + 104, y + 70, F(700, 26), '#fff');
+  const ahora = new Date();
+  txt(`Generado el ${unFechaLarga(cjToday())} a las ${String(ahora.getHours()).padStart(2, '0')}:${String(ahora.getMinutes()).padStart(2, '0')}`, P + 104, y + 106, F(500, 21), 'rgba(255,255,255,0.8)');
+  txt('Uniformes colegios', W - P, y + 88, F(700, 22), 'rgba(255,255,255,0.8)', 'right');
+  y += FH;
+  const out = document.createElement('canvas'); out.width = W; out.height = y;
+  out.getContext('2d').drawImage(cv, 0, 0);
+  return out;
+}
 // Al buscar se refresca solo la lista (para no perder el foco del buscador)
 function unRefreshAps(){
   const tmp = document.createElement('div');
@@ -9338,6 +9617,7 @@ function unReplaceSheet(html, opts = {}){
   sh.scrollTop = top;
 }
 function unCloseSheet(){
+  if(unRep && document.getElementById('unRepPrev')){ if(unRep.url) URL.revokeObjectURL(unRep.url); unRep = null; }
   const ov = document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)');
   if(!ov) return;
   if(UN_RM()){ ov.remove(); return; }
@@ -9613,18 +9893,34 @@ function unOpenFxDetalle(id, refresh){
   const inv = (invoices || []).find(i => i.id === id); if(!inv){ if(refresh) unCloseSheet(); return; }
   const col = inv.uniformes;
   const u = unInvUnits(inv), venta = unInvVenta(inv), gan = (inv.items || []).reduce((s, it) => s + unGan(it.precioVenta) * (Number(it.qty) || 0), 0);
-  const items = (inv.items || []).map(it => {
-    const x = it.uni;
-    const nombre = x ? x.prenda : (it.descripcion || '');
-    const talla = x ? unTalla(x.tipo, x.prenda, x.talla) : (it.talla || '');
-    return `<div class="un-item">${x ? `<img src="${unFoto(col, x.tipo)}" alt="">` : ''}<div><b>${it.qty}× ${unEsc(nombre)}</b><small>${x ? UN_TIPO[x.tipo].corto + ' · ' : ''}talla ${unEsc(talla)} · ${unMoney(it.precioVenta)} c/u · ganancia ${unMoney(unGan(it.precioVenta) * it.qty)}</small></div><span class="amt">${unMoney((Number(it.precioVenta) || 0) * it.qty)}</span></div>`;
+  const grupos = new Map();
+  (inv.items || []).forEach(it => {
+    const x = it.uni, k = x ? `${x.tipo}|${x.prenda}` : 'otro|' + (it.descripcion || '');
+    if(!grupos.has(k)) grupos.set(k, { x, nombre: x ? x.prenda : (it.descripcion || 'Prenda'), filas: [] });
+    grupos.get(k).filas.push(it);
+  });
+  const items = [...grupos.values()].map(g => {
+    g.filas.sort((a, b) => (a.uni?.talla ?? 0) - (b.uni?.talla ?? 0));
+    const uds = g.filas.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+    const tv = g.filas.reduce((s, it) => s + (Number(it.precioVenta) || 0) * (Number(it.qty) || 0), 0);
+    const tg = g.filas.reduce((s, it) => s + unGan(it.precioVenta) * (Number(it.qty) || 0), 0);
+    const filas = g.filas.map(it => {
+      const talla = g.x ? unTalla(g.x.tipo, g.x.prenda, it.uni.talla) : (it.talla || '—');
+      return `<div class="un-fxi-row"><span class="tl">${unEsc(talla)}</span><span class="q">${it.qty}<small>uds</small></span><span class="pv">${unMoney(it.precioVenta)}</span><span class="gn">+${unMoney(unGan(it.precioVenta) * it.qty)}</span><b>${unMoney((Number(it.precioVenta) || 0) * it.qty)}</b></div>`;
+    }).join('');
+    return `<section class="un-fxi">
+      <header>${g.x ? `<img src="${unFoto(col, g.x.tipo)}" alt="">` : ''}<div class="nm"><b>${unEsc(g.nombre)}</b><small>${g.x ? UN_TIPO[g.x.tipo].corto + ' · ' : ''}${uds} prenda${uds !== 1 ? 's' : ''}</small></div>
+        <div class="tt"><b>${unMoney(tv)}</b><span class="un-gan-pill"><i data-lucide="trending-up"></i>+${unMoney(tg)}</span></div></header>
+      <div class="un-fxi-head"><span>Talla</span><span>Cant.</span><span>Precio c/u</span><span>Ganancia</span><span>Total</span></div>
+      ${filas}
+    </section>`;
   }).join('');
   const dd = cjParts(inv.date);
   const html = `
     <h4><i data-lucide="receipt"></i>${unEsc(inv.name || 'Factura')}</h4>
     <div class="un-h-sub">#${String(inv.number).padStart(4, '0')} · ${UN_COLEGIOS[col] || ''} · ${dd.d} ${unDay(inv.date).m} ${dd.y} · ${u} prenda${u !== 1 ? 's' : ''}</div>
-    <div class="un-kv"><div><small>Venta</small><b>${unMoney(venta)}</b></div><div><small>Inversión</small><b>${unMoney(venta - gan)}</b></div><div class="c"><small>Ganancia 15%</small><b>${unMoney(gan)}</b></div></div>
-    <div class="un-items">${items}</div>
+    <div class="un-kv"><div><small>Venta</small><b>${unMoney(venta)}</b></div><div><small>Inversión</small><b>${unMoney(venta - gan)}</b></div><div class="g"><small>Ganancia 15%</small><b>${unMoney(gan)}</b></div></div>
+    <div class="un-fxis">${items}</div>
     <div class="un-actions" style="margin-top:8px"><button class="un-btn" onclick="openInvoiceDetail('${inv.id}')"><i data-lucide="list"></i>Editar en Facturas</button><button class="un-btn danger" onclick="unCloseSheet();deleteInvoice('${inv.id}')"><i data-lucide="trash-2"></i>Eliminar</button></div>`;
   const ov = refresh ? (unReplaceSheet(html), document.querySelector('#unSheetHost .un-sheet-ov:not(.closing)')) : unOpenSheet(html, { wide: true });
   if(ov) ov.dataset.fx = inv.id;
