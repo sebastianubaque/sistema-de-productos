@@ -9493,61 +9493,35 @@ async function unRepCanvas(desde, hasta){
   let y = HH + 36;
   // Resumen (4 tarjetas)
   const tot = k => D.cols.Normal[k] + D.cols.Industrial[k];
-  const kpis = [['Mercancía en bodega', num(tot('bodega')), 'prendas al cierre'], ['Prendas vendidas', num(tot('vendidas')), `${tot('pedidos')} pedido${tot('pedidos') !== 1 ? 's' : ''} entregado${tot('pedidos') !== 1 ? 's' : ''}`], ['Valor vendido', money(tot('venta')), 'en el periodo'], ['Mercancía recibida', num(tot('recibido')), 'prendas en el periodo']];
+  const kpis = [['Mercancía en bodega', num(tot('bodega')), 'prendas al cierre'], ['Mercancía recibida', num(tot('recibido')), 'prendas en el periodo'], ['Prendas vendidas', num(tot('vendidas')), `${tot('pedidos')} pedido${tot('pedidos') !== 1 ? 's' : ''} entregado${tot('pedidos') !== 1 ? 's' : ''}`], ['Valor vendido', money(tot('venta')), 'precio completo de lo vendido']];
   const kw = (CW - 24) / 2, kh = 172;
   kpis.forEach((k, i) => { const X = P + (i % 2) * (kw + 24), Y = y + Math.floor(i / 2) * (kh + 24);
     x.save(); x.shadowColor = 'rgba(20,22,45,0.12)'; x.shadowBlur = 20; x.shadowOffsetY = 5; rr(X, Y, kw, kh, 26); x.fillStyle = '#fff'; x.fill(); x.restore(); rr(X, Y, kw, kh, 26); x.strokeStyle = C.line; x.lineWidth = 2; x.stroke();
     rr(X, Y, 10, kh, [26, 0, 0, 26]); x.fillStyle = C.blue; x.fill();
     txt(k[0], X + 34, Y + 52, F(700, 24), C.ink2); txt(k[1], X + 34, Y + 112, F(700, 50, 'g'), C.ink); txt(k[2], X + 34, Y + 148, F(500, 21), C.ink3); });
-  y += kh * 2 + 24 + 32;
+  y += kh * 2 + 48;
+  // 15% del valor vendido para Jahdiel (tarjeta ancha destacada)
+  { const jh = 172, jg = x.createLinearGradient(P, y, P + CW, y + jh); jg.addColorStop(0, '#2F5BD3'); jg.addColorStop(1, '#1B2F7A');
+    x.save(); x.shadowColor = 'rgba(27,47,122,0.30)'; x.shadowBlur = 24; x.shadowOffsetY = 6; rr(P, y, CW, jh, 26); x.fillStyle = jg; x.fill(); x.restore();
+    txt('Para Jahdiel · 15% del valor vendido', P + 34, y + 52, F(700, 24), 'rgba(255,255,255,0.88)');
+    txt(money(unGan(D.cols.Normal.venta) + unGan(D.cols.Industrial.venta)), P + 34, y + 116, F(700, 56, 'g'), '#fff');
+    txt(`15% de ${money(tot('venta'))}`, P + 34, y + 150, F(500, 21), 'rgba(255,255,255,0.78)');
+    UN_COLS.forEach((col, i) => { const v = unGan(D.cols[col].venta), Yc = y + 62 + i * 52, Xr = W - P - 34;
+      txt(money(v), Xr, Yc + 8, F(800, 26, 'g'), '#fff', 'right'); x.font = F(800, 26, 'g'); const wv = x.measureText(money(v)).width;
+      txt(UN_COLEGIOS[col], Xr - wv - 18, Yc + 8, F(600, 21), 'rgba(255,255,255,0.85)', 'right'); x.font = F(600, 21); const wn = x.measureText(UN_COLEGIOS[col]).width;
+      x.fillStyle = col === 'Normal' ? C.nor : '#3FBF7F'; x.beginPath(); x.arc(Xr - wv - 18 - wn - 16, Yc, 8, 0, Math.PI * 2); x.fill(); });
+    y += jh + 32; }
   // Por colegio
-  const ch = 360; card(y, ch); titulo('Por colegio', '', y);
+  const ch = 392; card(y, ch); titulo('Por colegio', '', y);
   const colw = (CW - 64 - 24) / 2;
   UN_COLS.forEach((col, i) => { const c = D.cols[col], X = P + 32 + i * (colw + 24), Y = y + 92, color = col === 'Normal' ? C.nor : C.ind, colT = col === 'Normal' ? C.norT : C.indT;
-    rr(X, Y, colw, 238, 22); x.fillStyle = C.soft; x.fill(); x.strokeStyle = '#E0E3EC'; x.lineWidth = 2; x.stroke();
+    rr(X, Y, colw, 270, 22); x.fillStyle = C.soft; x.fill(); x.strokeStyle = '#E0E3EC'; x.lineWidth = 2; x.stroke();
     x.fillStyle = color; x.beginPath(); x.arc(X + 32, Y + 40, 11, 0, Math.PI * 2); x.fill();
     txt(UN_COLEGIOS[col], X + 54, Y + 50, F(700, 30, 'g'), colT);
-    const filas = [['En bodega', num(c.bodega) + ' prendas'], ['Vendidas', num(c.vendidas) + ' prendas'], ['Valor vendido', money(c.venta)], ['Recibidas', num(c.recibido) + ' prendas'], ['Apartadas', num(c.apartadas) + ' prendas']];
+    const filas = [['En bodega', num(c.bodega) + ' prendas'], ['Vendidas', num(c.vendidas) + ' prendas'], ['Valor vendido', money(c.venta)], ['15% Jahdiel', money(unGan(c.venta))], ['Recibidas', num(c.recibido) + ' prendas'], ['Apartadas', num(c.apartadas) + ' prendas']];
     filas.forEach((f, k) => { const yy = Y + 92 + k * 32; txt(f[0], X + 24, yy, F(600, 21), C.ink2); txt(f[1], X + colw - 24, yy, F(800, 21), C.ink, 'right'); });
   });
   y += ch + 32;
-  // Ventas por día (barras apiladas)
-  const dias = []; for(let d = new Date(desde + 'T12:00:00'); unIso(d) <= hasta && dias.length < 62; d.setDate(d.getDate() + 1)) dias.push(unIso(d));
-  const porDia = dias.map(f => ({ f, Normal: 0, Industrial: 0 }));
-  const idx = new Map(dias.map((f, i) => [f, i]));
-  D.dias.forEach(e => { const i = idx.get(e.f); if(i != null) porDia[i][e.col] += e.v; });
-  const gh = 470; card(y, gh); titulo('Ventas por día', 'Valor vendido', y);
-  txt('●', P + 32, y + 104, F(700, 22), C.nor); txt('Normal', P + 58, y + 104, F(600, 22), C.ink2);
-  txt('●', P + 170, y + 104, F(700, 22), C.ind); txt('Industrial', P + 196, y + 104, F(600, 22), C.ink2);
-  const gx = P + 32, gy = y + 140, gw = CW - 64, gH = 250;
-  const max = Math.max(1, ...porDia.map(d => d.Normal + d.Industrial));
-  x.strokeStyle = '#E4E6EE'; x.lineWidth = 2;
-  [0.25, 0.5, 0.75, 1].forEach(t => { x.beginPath(); x.moveTo(gx, gy + gH - gH * t); x.lineTo(gx + gw, gy + gH - gH * t); x.stroke(); });
-  if(porDia.length > 14) txt(cjShort(max), gx, gy - 8, F(600, 18), C.ink3);
-  x.strokeStyle = '#C9CDDB'; x.beginPath(); x.moveTo(gx, gy + gH); x.lineTo(gx + gw, gy + gH); x.stroke();
-  const bw = gw / porDia.length, bar = Math.min(56, bw * 0.62), cada = porDia.length > 16 ? Math.ceil(porDia.length / 10) : 1;
-  porDia.forEach((d, i) => { const cx = gx + bw * i + bw / 2; let top = gy + gH;
-    const hN = d.Normal / max * gH, hI = d.Industrial / max * gH;
-    if(hN > 0){ top -= hN; x.fillStyle = C.nor; rr(cx - bar / 2, top, bar, hN, hI > 0 ? 0 : [6, 6, 0, 0]); x.fill(); }
-    if(hI > 0){ top -= hI + (hN > 0 ? 3 : 0); x.fillStyle = C.ind; rr(cx - bar / 2, top, bar, hI, [6, 6, 0, 0]); x.fill(); }
-    const t = d.Normal + d.Industrial;
-    if(t && porDia.length <= 14) txt(cjShort(t), cx, top - 10, F(700, 18), C.ink, 'center');
-    if(i % cada === 0 || i === porDia.length - 1){ const p = cjParts(d.f); txt(String(p.d), cx, gy + gH + 30, F(600, 19), C.ink3, 'center'); if(porDia.length <= 8) txt(['dom','lun','mar','mié','jue','vie','sáb'][new Date(d.f + 'T12:00:00').getDay()], cx, gy + gH + 54, F(500, 17), C.ink3, 'center'); }
-  });
-  if(!D.dias.length) txt('Sin ventas entregadas en estas fechas', W / 2, gy + gH / 2, F(600, 24), C.ink3, 'center');
-  y += gh + 32;
-  // Lo vendido por prenda
-  const vend = Object.entries(D.prendas).sort((a, b) => b[1] - a[1]);
-  const vh = 120 + Math.max(1, vend.length) * 66 + 20; card(y, vh); titulo('Lo vendido por prenda', 'Unidades', y);
-  const maxV = Math.max(1, ...vend.map(v => v[1]));
-  if(!vend.length) txt('Aún no hay ventas entregadas en estas fechas.', P + 32, y + 140, F(500, 23), C.ink3);
-  vend.forEach(([k, n], i) => { const [col, t, p] = k.split('|'), Y = y + 104 + i * 66, color = col === 'Normal' ? C.nor : C.ind;
-    if(i % 2 === 0){ rr(P + 20, Y - 8, CW - 40, 60, 14); x.fillStyle = C.soft; x.fill(); }
-    x.fillStyle = color; x.beginPath(); x.arc(P + 44, Y + 22, 9, 0, Math.PI * 2); x.fill();
-    txt(p, P + 64, Y + 20, F(700, 23), C.ink); txt(`${UN_TIPO[t].corto} · ${UN_COLEGIOS[col]}`, P + 64, Y + 44, F(500, 18), C.ink3);
-    const bx = P + 420, bwid = CW - 420 - 130; rr(bx, Y + 12, bwid, 18, 9); x.fillStyle = '#DEE1EB'; x.fill(); rr(bx, Y + 12, Math.max(18, bwid * n / maxV), 18, 9); x.fillStyle = color; x.fill();
-    txt(num(n), W - P - 32, Y + 30, F(800, 26, 'g'), C.ink, 'right'); });
-  y += vh + 32;
   // Inventario por talla (al cierre)
   UN_COLS.forEach(col => {
     const filas = UN_TIPOS.flatMap(t => unPrendas(col, t).map(p => ({ t, p, v: D.tallas[`${col}|${t}|${p}`] }))).filter(r => r.v && r.v.some(n => n > 0));
